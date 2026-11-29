@@ -7,19 +7,15 @@
  * Рестайл AYOCIN (2026-11-17): Ivory Sand навигатор, карточки 10px, пилл-CTA.
  */
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import { getLines, getLineServices } from "../../../lib/lines";
+import { getLineRoutePlan, getServices, priceLabel } from "../../../lib/data";
+import type { InferGetStaticPropsType } from "astro";
 
-export function getStaticPaths() {
-  return getLines().map((line) => ({ params: { line: line.slug }, props: { line } }));
-}
+/** Route-план — из чистой функции lib/data (Pitfall 2: логика маршрутов вне page-файлов). */
+export const getStaticPaths = () => getLineRoutePlan();
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { line } = Astro.props;
-const services = getLineServices(line.slug);
-
-const priceLabel = (priceFrom: number): string =>
-  priceFrom > 0
-    ? `от ${new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(priceFrom)} ₽`
-    : "по смете";
+const line = Astro.props as Props;
+const services = getServices(line.slug);
 ---
 
 <BaseLayout
@@ -37,43 +33,50 @@ const priceLabel = (priceFrom: number): string =>
       </a>
     </header>
 
-    <!-- Навигатор-оглавление: якоря секций ниже, без JS (эвристика 6: выбор виден сразу) -->
-    <nav aria-label={`Услуги направления ${line.title}`} class="well mb-12 p-6 sm:p-7" style="border-radius: var(--radius-s)">
-      <h2 class="text-xl">
-        Что вы ищете?
-      </h2>
-      <ul class="grid gap-2">
+      <!-- Навигатор-оглавление: якоря секций ниже, без JS (эвристика 6: выбор виден сразу) -->
+      {
+        services.length > 0 && (
+          <nav aria-label={`Услуги направления ${line.title}`} class="well mb-12 p-6 sm:p-7" style="border-radius: var(--radius-s)">
+            <h2 class="text-xl">
+              Что вы ищете?
+            </h2>
+            <ul class="grid gap-2">
+              {services.map((service) => (
+                <li>
+                  <a href={`#${service.slug}`} class="price-row no-underline">
+                    <span class="small-print"> {service.title}</span>
+                    <b>{priceLabel(service.priceFrom)}</b>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+
+      <div class="flex flex-col gap-10 border-t border-line pt-10">
+        {services.length === 0 && <p class="lead">Услуги направления наполняются.</p>}
         {
           services.map((service) => (
-            <li>
-              <a href={`#${service.slug}`} class="price-row no-underline">
-                <span class="small-print"> {service.title}</span>
-                <b>{priceLabel(service.priceFrom)}</b>
+            <section id={service.slug} class="scroll-mt-28 border-t-2 border-text pt-6">
+              <div class="flex items-baseline justify-between gap-6">
+                <h2>
+                  <a href={`/services/${line.slug}/${service.slug}/`} class="text-text no-underline">
+                    {service.title}
+                  </a>
+                </h2>
+                <span class="small-print">{priceLabel(service.priceFrom)}</span>
+              </div>
+              <p class="mb-4 max-w-2xl text-text-muted">{service.summary}</p>
+              <a
+                href="/contacts/"
+                class="btn btn-secondary mt-2 inline-flex no-underline"
+              >
+                Получить расчёт
               </a>
-            </li>
+            </section>
           ))
         }
-      </ul>
-    </nav>
-
-    <div class="flex flex-col gap-10 border-t border-line pt-10">
-      {
-        services.map((service) => (
-          <section id={service.slug} class="scroll-mt-28 border-t-2 border-text pt-6">
-            <div class="flex items-baseline justify-between gap-6">
-              <h2>{service.title}</h2>
-              <span class="small-print">{priceLabel(service.priceFrom)}</span>
-            </div>
-            <p class="mb-4 max-w-2xl text-text-muted">{service.summary}</p>
-            <a
-              href="/contacts/"
-              class="btn btn-secondary mt-2 inline-flex no-underline"
-            >
-              Получить расчёт
-            </a>
-          </section>
-        ))
-      }
-    </div>
+      </div>
   </section>
 </BaseLayout>

@@ -6,14 +6,9 @@
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import siteData from "../data/site.json";
-import { getLines, getLineServices } from "../lib/lines";
+import { getLines, getServices, priceLabel } from "../lib/data";
 
-const lines = getLines().map((line) => ({ ...line, services: getLineServices(line.slug) }));
-
-const priceLabel = (priceFrom: number): string =>
-  priceFrom > 0
-    ? `от ${new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(priceFrom)} ₽`
-    : "по смете";
+const lines = getLines().map((line) => ({ ...line, services: getServices(line.slug) }));
 
 const whyValues = [
   {

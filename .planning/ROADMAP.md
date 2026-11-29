@@ -30,13 +30,13 @@
 
 Plans:
 **Wave 1**
-- [ ] 01-01-PLAN.md — гейт vitest (npm test) + контрактный слой lib/data.ts: zod-схемы §4.1–§4.6, инварианты D-02/D-06/D-07, тест добавляемости на чистых функциях (checkpoint: легитимность vitest)
+- [x] 01-01-PLAN.md — гейт vitest (npm test) + контрактный слой lib/data.ts: zod-схемы §4.1–§4.6, инварианты D-02/D-06/D-07, тест добавляемости на чистых функциях (checkpoint: легитимность vitest)
 
-**Wave 2** *(blocked on Wave 1 completion)*
-- [ ] 01-02-PLAN.md — данные услуг D-01…D-05 (lines/elektromontazh/umniy-dom/pricing.json) + каркас /services/, [line]/, [line]/[service]/ на getStaticPaths поверх glob-лоадеров
+**Wave 2** *(выполнено 2026-11-29)*
+- [x] 01-02-PLAN.md — данные услуг D-01…D-05 (lines/elektromontazh/umniy-dom/pricing.json) + каркас /services/, [line]/, [line]/[service]/ на getStaticPaths поверх glob-лоадеров
 
-**Wave 3** *(blocked on Wave 2 completion)*
-- [ ] 01-03-PLAN.md — site.json до контракта §4.6 + де-хардкод contacts.astro + финальная human-check приёмка test-case.md шаг 1
+**Wave 3** *(выполнено 2026-11-29)*
+- [x] 01-03-PLAN.md — site.json до контракта §4.6 + де-хардкод contacts.astro + финальная human-check приёмка test-case.md шаг 1
 
 **Примечания**: контракт `lines.json` — DEC-lines-contract (`order`, без `accentColor`); внесён в `.planning/codebase/ARCHITECTURE.md` (2026-10-28). Здесь же — схемы коллекций (portfolio/blog/pricing/reviews по SCH-collections) и React-формулировки (DEC-react-deferred, внесён 2026-10-28).
 

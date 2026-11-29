@@ -2,5 +2,9 @@
   "name": "Умный квадрат",
   "phone": "+7 (915) 123-45-67",
   "phoneHref": "tel:+79151234567",
-  "endpoint": "/cgi-bin/contact.py"
+  "endpoint": "/cgi-bin/contact.py",
+  "email": "mail@smart-square.ru",
+  "address": "Москва и область",
+  "workingHours": "Пн–Сб, 9:00–20:00",
+  "telegram": "t.me/smart-square"
 }
