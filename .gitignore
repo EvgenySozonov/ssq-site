@@ -29,3 +29,6 @@ task1-acceptance.png
 
 # личные настройки держим вне git
 .claude/settings.local.json
+
+# рабочие артефакты дизайн-скилла hallmark (скриншоты до/после, лог dev)
+.hallmark/
