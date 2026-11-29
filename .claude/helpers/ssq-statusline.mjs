@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Объединённая статус-линия: личные сегменты (модель | каталог | ctx | лимиты)
-// + сегменты graft (граф / синхронизация / сохранённые токены).
-// Контекст рисуем один раз — в личной строке, graft-рендеру передаём ctxPct: null.
+// + сегменты trail (граф / синхронизация / сохранённые токены).
+// Контекст рисуем один раз — в личной строке, trail-рендеру передаём ctxPct: null.
 //
 // Вход — JSON статус-линии Claude Code (см. комментарии в
-// ~/.claude/statusline-command.sh). Если graft недоступен — остаётся личная строка.
+// ~/.claude/statusline-command.sh). Если trail недоступен — остаётся личная строка.
 import { readFileSync, existsSync, writeFileSync } from 'node:fs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,15 +22,19 @@ const C = {
 };
 const SEP = C.dim(' | ');
 
-// --- резолв dist/claude пакета @nanonets/graft (логика graft-statusline.cjs) ---
+// --- резолв dist/claude пакета @trailhq/trail-code (легаси-имя @nanonets/graft) ---
 const dir = process.env.CLAUDE_PROJECT_DIR || process.cwd();
-const BAKED = '/usr/local/lib/node_modules/@nanonets/graft/dist/claude';
+const PKGS = ['@trailhq/trail-code', '@nanonets/graft'];
+const BAKED = PKGS.map((p) => `/usr/local/lib/node_modules/${p}/dist/claude`);
 
 function fromPkg(base) {
-  try {
-    const pkgPath = require.resolve('@nanonets/graft/package.json', { paths: [base] });
-    return path.join(path.dirname(pkgPath), 'dist', 'claude');
-  } catch { return null; }
+  for (const pkg of PKGS) {
+    try {
+      const pkgPath = require.resolve(`${pkg}/package.json`, { paths: [base] });
+      return path.join(path.dirname(pkgPath), 'dist', 'claude');
+    } catch { /* следующий пакет */ }
+  }
+  return null;
 }
 
 function globalRoot() {
@@ -65,12 +69,16 @@ function bestDir(dirs, name) {
 }
 
 function entry(name) {
-  const cheap = [BAKED, fromPkg(dir), fromPkg(path.join(path.dirname(process.execPath), '..', 'lib'))];
+  const cheap = [...BAKED, fromPkg(dir), fromPkg(path.join(path.dirname(process.execPath), '..', 'lib'))];
   const hit = bestDir(cheap, name);
   if (hit) return path.join(hit, name);
   const gr = globalRoot();
-  const global = gr && path.join(gr, '@nanonets', 'graft', 'dist', 'claude');
-  if (global && existsSync(path.join(global, name))) return path.join(global, name);
+  if (gr) {
+    for (const pkg of PKGS) {
+      const global = path.join(gr, ...pkg.split('/'), 'dist', 'claude');
+      if (existsSync(path.join(global, name))) return path.join(global, name);
+    }
+  }
   return null;
 }
 
@@ -259,7 +267,11 @@ const personal = [
   limitsSeg,
 ].filter(Boolean).join(SEP);
 
-// --- graft-сегменты ---
+// --- trail-сегменты ---
+// Бренд-строка «graft» зашита в рендере trail-code (tool-owned, вне репо) —
+// подменяем на «trail» уже в готовых строках: «graft», обёрнутый в ANSI-код
+// цвета (буква+escape), чтобы не задеть слова вроде grafts.
+const relabel = (l) => l.replace(/(\x1b\[[0-9;]*m)graft(\x1b\[[0-9;]*m)/g, '$1trail$2');
 const lines = [personal];
 const agent = input?.agent?.name;
 if (agent) {
@@ -269,31 +281,32 @@ if (agent) {
       import(pathToFileURL(entry('state.js')).href),
     ]);
     const sdir = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
-    lines.push(fmt.renderSubagent(agent, st.readSession(sdir, input.session_id || 'default')));
-  } catch { /* graft недоступен */ }
+    lines.push(...fmt.renderSubagent(agent, st.readSession(sdir, input.session_id || 'default')).map(relabel));
+  } catch { /* trail недоступен */ }
 } else {
   try {
     const entryPath = entry('statusline.js');
-    if (!entryPath) throw new Error('graft not found');
-    const graft = path.dirname(entryPath);
+    if (!entryPath) throw new Error('trail not found');
+    const trail = path.dirname(entryPath);
     const [fmt, st] = await Promise.all([
-      import(pathToFileURL(path.join(graft, 'format.js')).href),
-      import(pathToFileURL(path.join(graft, 'state.js')).href),
+      import(pathToFileURL(path.join(trail, 'format.js')).href),
+      import(pathToFileURL(path.join(trail, 'state.js')).href),
     ]);
     const status = await import(pathToFileURL(entryPath).href);
     const sdir = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
     const session = st.readSession(sdir, input.session_id || 'default');
-    // ctx рисуется в личной строке — graft-рендеру передаём ctxPct: null.
-    // Сегмент 'last: файл' не показываем: вырезаем его из строк graft, а строку
+    // ctx рисуется в личной строке — trail-рендеру передаём ctxPct: null.
+    // Сегмент 'last: файл' не показываем: вырезаем его из строк trail, а строку
     // '▸ …', оставшуюся после этого пустой, отбрасываем.
-    const graftLines = fmt.renderStatusline(status.resolveStats(sdir), session, {})
+    const trailLines = fmt.renderStatusline(status.resolveStats(sdir), session, {})
+      .map(relabel)
       .map((l) => l.replace(
         /(\x1b\[38;5;244m · \x1b\[0m)?\x1b\[38;5;244mlast: \x1b\[0m\x1b\[38;5;251m[^\x1b]*\x1b\[0m/g,
         ''
       ))
       .filter((l) => !['', '▸'].includes(l.replace(/\x1b\[[0-9;]*m/g, '').trim()));
-    lines.push(...graftLines);
-  } catch { /* graft недоступен — одна личная строка */ }
+    lines.push(...trailLines);
+  } catch { /* trail недоступен — одна личная строка */ }
 }
 
 console.log(lines.filter(Boolean).join('\n'));
