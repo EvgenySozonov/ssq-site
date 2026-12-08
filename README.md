@@ -4,6 +4,7 @@
 
 | Документ                                                                                                           | О чём                                                                            |
 | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| [docs/how-site-works.md](docs/how-site-works.md)                                                                   | Как устроен сайт (с 2026-12-09): карта URL↔файл, форма, деплой                   |
 | [docs/product.md](docs/product.md)                                                                                 | Продукт: цели, аудитория, структура услуг по направлениям                        |
 | [.planning/codebase/ARCHITECTURE.md](.planning/codebase/ARCHITECTURE.md)                                           | Архитектура: карта маршрутов, данные, форма, деплой |
 | [docs/architecture/c4/](docs/architecture/c4/README.md)                                                            | C4-модель (Structurizr DSL): контекст, контейнеры, поток заявки, деплой          |
@@ -35,22 +36,20 @@
 
 | Правило | Зона (`paths:`) | Что enforced |
 |---|---|---|
-| `astro-code.md` | `site/src/**` | каркас, острова по обоснованию, гейты lint/check/build |
-| `typescript-strict.md` | `site/src/**/*.ts(x)` | strict: no `any`/ts-ignore, типы из zod |
-| `style-tokens.md` | `site/src/styles/**` | design-значения только из tokens.css, reduced-motion |
-| `form-cgi.md` | `site/public/cgi-bin/**`, `site/src/pages/contacts*` | контракт ssq-form-cgi, чек-лист qa.md после правок |
-| `deploy-secrets.md` | `deploy.sh`, `.env*`, `site/public/**` | `.env` вне git, секреты вне docroot |
+| `style-tokens.md` | `www/**` | design-значения, reduced-motion |
+| `form-cgi.md` | `www/cgi-bin/**`, `www/contacts/**` | контракт ssq-form-cgi, чек-лист qa.md после правок |
+| `deploy-secrets.md` | `.env*`, `www/**` | `.env` вне git, секреты вне docroot |
 | `docs-truth.md` | `docs/**`, [CLAUDE.md](CLAUDE.md) | синхронность докса и кода, лог решений в memory.md |
 
+> Прежние зоны `site/src/**` (astro-code.md, typescript-strict.md) удалены вместе с каркасом.
+
 - **Скиллы** — `.claude/skills/`; один-лайнеры:
-  - `ssq-astro-conventions` — каркас: маршруты из `lines.json`, ноль JS вне островов, данные в `site/src/data/`.
-  - `ssq-typescript-strict` — strict TS: типы из zod-схем, запрет `any`/`ts-ignore`.
-  - `ssq-tailwind-tokens` — «Ночная медь»: палитра/шрифты/анимации через `tokens.css`.
+  - `ssq-tailwind-tokens` — тема AYOCIN: палитра/шрифты, design-значения собранного CSS.
   - `ssq-form-cgi` — контракт формы: поля, honeypot, rate-limit, 400/502, секреты.
   - `ssq-deploy-beget` — выкат/откат на Beget: гейты, rsync, smoke-тест из прода.
   - (официальный) `webapp-testing` — Playwright-инструментарий браузера для проверок UI.
 - **Стек AI-среды**: Trail-code (`.trail/` — граф кода и learnings; поиск по коду — `trail ask`/`trail grep`), claude-mem (перекрёстная сессийная память и to-do-стейт), superpowers (процессные скиллы: brainstorm → план → test-first), GSD Core (фазовый workflow — см. выше), Playwright MCP (браузерные проверки).
-- **Гейты перед завершением любой правки** — `lint`, `check`, `build`, `test:e2e`, `test:server` (команды — ниже, «Запуск для проверки»).
+- **Гейты перед завершением любой правки** — ручные проверки из [docs/qa.md](docs/qa.md) (автоматических гейтов с 2026-12-09 нет).
 
 ## Workflow (GSD Core)
 
@@ -72,23 +71,13 @@
 
 ## Запуск для проверки
 
-Новый сайт (Astro, каталог `site/`):
+Сайт (`www/`, статический HTML, без сборки):
 
 ```bash
-cd site && npm run dev          # дев-сервер → http://localhost:4321
-npm run build                   # сборка в dist/ (= проверка корректности)
-npm run lint && npm run check   # ESLint + astro check
-npm run test:e2e                # Playwright: 12 специ-тестов формы (Chromium)
-npm run test:server             # unittest cgi-bin/contact.py (сеть не трогается)
+cd www && python3 -m http.server 8000   # → http://localhost:8000
 ```
 
-Референс старой визитки (`example/`): открыть `example/index.html` в браузере, либо:
-
-```bash
-python3 -m http.server 8000   # → http://localhost:8000
-```
-
-`./deploy.sh` — деплой на Beget (скрипт из плана шага 10, в репо ещё не создан).
+Деплой — rsync `www/` на Beget (гейты и откат — скилл [ssq-deploy-beget](.claude/skills/ssq-deploy-beget/SKILL.md)).
 
 ## С чего начать
 

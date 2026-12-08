@@ -5,6 +5,52 @@
 
 # Решения
 
+## 2026-12-09. Astro снят: сайт = статические HTML-страницы в www/, без сборки
+- Контекст: владелец не понимал, как работает Astro-каркас; после разбора механики
+  (док how-astro-works.md, удалён 2026-12-09) попросил всё равно уйти с Astro.
+- Решение (владелец): удалить всё Astro-инфраструктуру (каталоги `site/`), оставить только
+  собранные страницы; **git-историю НЕ переписывать** — «удалить из истории» = вычистить
+  упоминания из документов (варианты с force-push были отклонены владельцем).
+- Структура: `site/dist/` → `www/` в корне (16 HTML-страниц, `_astro/*.css`,
+  `cgi-bin/contact.py` + `.htaccess`). `dist/` был вне git — коммит страниц обязателен
+  (иначе единственная копия — локальный диск). Формы/CGI не зависят от Astro.
+- Потери факта (приняты владельцем): добавление направления строкой в `lines.json`
+  (далее — ручные правки HTML во всех страницах), сборка Tailwind/токенов (правка стиля =
+  правка собранного CSS), тесты/типы/lint/zod — qa-гейты переработаны ([qa.md](qa.md)).
+- Синхронно обновлено: CLAUDE.md (запуск, конвенции), [how-site-works.md](how-site-works.md)
+  (новый главный док устройства), README, qa/product/ux-patterns, шапки .planning/codebase/*,
+  скиллы (ssq-astro-conventions и ssq-typescript-strict удалены, ssq-deploy-beget и
+  ssq-tailwind-tokens переписаны). Страховка: `tmp/ssq-site-*.tar.gz` (исходники + dist).
+
+## 2026-12-01. Тема возвращена на AYOCIN: сайт переложен на токены, вёрстку и банды референса
+- Контекст: владелец переписал [design.md](design.md) обратно на **AYOCIN Style Reference** (porcelain
+  cream/espresso, Manrope 400/500 + Azeret Mono, карточки 10px без теней, пилл 20px со стрелкой,
+  washes/espresso только широкими бандами) и заказал адаптацию сайта. Solstice (запись от 2026-11-17
+  вечер) отменён; токен-скилл `.claude/skills/ssq-tailwind-tokens` уже был написан под AYOCIN и снова совпал с доком.
+- Токены (`site/src/styles/tokens.css`): `--color-bg #fcf6ec`, `--color-surface #f4e8d7` (Ivory Sand),
+  `--color-text/-muted #2e2521/#8d7f72` (muted — адаптация AA), `--color-accent #2e2521` = Espresso
+  (сигнального цвета у темы нет), `--color-line #d3ccc3`, `--color-danger #9c3324`, новые
+  `--color-stone #cec1b2`, `--color-wash-day #fdf0c7`, `--color-wash-peach #fdc6b3`,
+  `--color-espresso-surface #2c2722`; радиусы 10/20/9999px; шрифты Manrope/Azeret Mono (`--font-num`,
+  только цифры). Сломанные Solstice-токены (`--color-gold`, `--color-well`, `--font-narrow`) удалены.
+- Глобальные стили (`site/src/styles/global.css`): заголовки и UI Manrope 500 (не жирнее), `.small-print`
+  = caps 12px muted; `.btn` = пилл 20px, у `.btn-primary` стрелка-карман псевдоэлементом, у формы
+  карман живёт в разметке (`data-submit-arrow`, `:has()`-исключение); `.card` 10px + hairline
+  `--color-line` без теней заменил `.well`; `.price-row` сохранил сигнатуру, золото → hairline,
+  цифры Manrope 500 tabular-nums; `.field` = Underline Input (радиус 0, фокус темнит подчёркивание);
+  `.photo-frame` без sepia; классы бандов `.band`, `.band-day`, `.band-espresso` (+`.btn-light`).
+- Главная: секция «Как идёт работа» переведена на Daylight Wash-банд (шаги, номера Azeret), закрытие
+  «Обсудим ваш проект?» на тёмный Espresso-банд (шапки/текст Porcelain, КТA `.btn-light`, фото
+  с cream-hairline). Порядок секций главной не менялся (решение владельца 2026-11-18 в силе).
+- **Сломанное обнаружено**: Tailwind v4 поглощает внешние `@import` URL в CSS при сборке, Google Fonts
+  в проде не подключались (прод рендерил system-ui fallback). Шрифты переведены на `<link>` в head
+  `BaseLayout.astro` + preconnect. Проверено в сборке: `Manrope:loaded`, `Azeret Mono:loaded`.
+- Хвосты Solstice вычищены (grep gold/well/font-narrow/oklch по src — 0 в коде, только комментарии дат).
+- Гейты: lint/check/build зелёные, vitest 21/21, горизонтальный скролл на 400px отсутствует,
+  скриншоты главной/контактов в `hallmark/`.
+- Открытое: `docs/design_.md` — отодвинутый владельцем Solstice-референс (история в git), в каноне
+  [design.md](design.md) AYOCIN; утилизацию design_.md решает владелец (не удалялся).
+
 ## 2026-11-18. Политика ПДн создана с плейсхолдерами реквизитов; портфолио остаётся вне навигации
 - Создана `/legal/privacy/` (`site/src/pages/legal/privacy.astro`) — закрывает битую ссылку из футера и
   чекбокса формы (e2e form.spec.ts:78 проверял только href). Состав данных в политике = фактические поля

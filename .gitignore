@@ -6,17 +6,9 @@
 
 # secrets
 .env
-node_modules/
-dist/
 
-# astro scaffold target
-site/node_modules/
-site/dist/
-site/.astro/
 # python bytecode артефакты CGI
-site/public/cgi-bin/__pycache__/
-# playwright e2e артефакты
-site/test-results/
+www/cgi-bin/__pycache__/
 tmp/
 # Structurizr Lite runtime artifacts
 /docs/architecture/c4/.structurizr/

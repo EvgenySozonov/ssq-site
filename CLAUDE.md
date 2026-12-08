@@ -89,13 +89,14 @@
 
 # Запуск для проверки
 
-- Новый сайт (Astro, `site/`): `cd site && npm run dev` → http://localhost:4321
-- Референс-визитка: открыть `example/index.html` в браузере или:
-
-```bash
-python3 -m http.server 8000   # → http://localhost:8000
-```
+- Сайт (`www/`, статический HTML без сборки): `cd www && python3 -m http.server 8000` → http://localhost:8000
+- Референс-визитка (`example/`): открыть `example/index.html` в браузере или тем же способом из `example/`.
+- Устройство сайта, карта URL↔файл, деплой — [docs/how-site-works.md](docs/how-site-works.md).
 
 # Конвенции
 
-- Описсание приведено в .planning/codebase/ARCHITECTURE.md
+- Описсание приведено в [.planning/codebase/ARCHITECTURE.md](.planning/codebase/ARCHITECTURE.md)
+  ⚠️ Каркас с 2026-12-09 статический (www/, без Astro) — часть доков под каркасом Astro
+  частично устарела, см. шапку доков и [docs/how-site-works.md](docs/how-site-works.md).
+  Текущая истина о структуре — [docs/how-site-works.md](docs/how-site-works.md),
+  лог решений — [docs/memory.md](docs/memory.md).

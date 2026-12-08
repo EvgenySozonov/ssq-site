@@ -1,10 +1,8 @@
 ---
 paths:
-  - "deploy.sh"
   - ".env"
   - ".env.example"
-  - "site/.env"
-  - "site/public/**"
+  - "www/**"
 ---
 
 # Деплой и секреты

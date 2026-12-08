@@ -1,3 +1,5 @@
+> ⚠️ 2026-12-09: сайт переведён на статический HTML в `www/` (Astro удалён). Часть деталей каркаса Astro ниже может быть устаревшей; текущая истина о структуре — [docs/how-site-works.md](../../docs/how-site-works.md).
+
 ---
 last_mapped_commit: 01a325d92ff12c345fd40ed162ac2b26f83cc6c2
 last_mapped_at: 2026-10-27
