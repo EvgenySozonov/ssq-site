@@ -1,9 +1,24 @@
 # Назначение файла
 
 - Лог ключевых решений проекта с обоснованием. Даты внутри текста — принятия решений; имена файлов дат не содержат (правило нейминга из CLAUDE.md).
-- См. также: `.planning/codebase/ARCHITECTURE.md` — как это устроено; [design.md](design.md) — как выглядит; `.planning/STATE.md` — где сейчас.
+- См. также: `.planning/codebase/ARCHITECTURE.md` — как это устроено (частично устарел); [design-system/index.md](design-system/index.md) — дизайн-система; `.planning/STATE.md` — где сейчас.
 
 # Решения
+
+## 2026-12-10. Дизайн-система переложена в docs/design-system + токены вынесены в www/styles/tokens.css
+- Владелец заказал «лучшие современные традиции» без дублей; выбор из трёх вариантов —
+  полный (код + доки), приёмка по скриншотам до/после.
+- Токены извлечены из компилята Tailwind (`www/_astro/BaseLayout.CQaTw9a0.css` удалён) в
+  `www/styles/tokens.css` (`@layer theme`, 38 токенов + layout `--container`/`--gutter`);
+  класс-слой = `www/styles/app.css` (компилят минус токены, `@import "./tokens.css"` первым);
+  href 16 страниц переключены на `/styles/app.css`. Верификация: множества token=значение
+  идентичны, computed styles совпадают (`#fcf6ec`, `#fdf0c7`, `#2c2722`, радиусы, Manrope 500),
+  скриншоты до/после виз. 1-в-1 (`tmp/ds-before/`, `tmp/ds-after/`).
+- Доки: `docs/design-system/{index,tokens,guidelines,patterns}.md`; `DESIGN.md` (19 КБ) и
+  `design-system-structure.md` удалены, содержимое распределено без дублей; «эталоны паттернов»
+  переехали из how-site-works.md в patterns.md (указатель остался). Скилл `ssq-tailwind-tokens`
+  заменён на `ssq-design-system` (указатели, без таблиц), правило style-tokens.md — зона
+  `www/**` + `www/styles/**`.
 
 ## 2026-12-09. Astro снят: сайт = статические HTML-страницы в www/, без сборки
 - Контекст: владелец не понимал, как работает Astro-каркас; после разбора механики
@@ -23,59 +38,9 @@
   ssq-tailwind-tokens переписаны). Страховка: `tmp/ssq-site-*.tar.gz` (исходники + dist).
 
 ## 2026-12-01. Тема возвращена на AYOCIN: сайт переложен на токены, вёрстку и банды референса
-- Контекст: владелец переписал [design.md](design.md) обратно на **AYOCIN Style Reference** (porcelain
-  cream/espresso, Manrope 400/500 + Azeret Mono, карточки 10px без теней, пилл 20px со стрелкой,
-  washes/espresso только широкими бандами) и заказал адаптацию сайта. Solstice (запись от 2026-11-17
-  вечер) отменён; токен-скилл `.claude/skills/ssq-tailwind-tokens` уже был написан под AYOCIN и снова совпал с доком.
-- Токены (`site/src/styles/tokens.css`): `--color-bg #fcf6ec`, `--color-surface #f4e8d7` (Ivory Sand),
-  `--color-text/-muted #2e2521/#8d7f72` (muted — адаптация AA), `--color-accent #2e2521` = Espresso
-  (сигнального цвета у темы нет), `--color-line #d3ccc3`, `--color-danger #9c3324`, новые
-  `--color-stone #cec1b2`, `--color-wash-day #fdf0c7`, `--color-wash-peach #fdc6b3`,
-  `--color-espresso-surface #2c2722`; радиусы 10/20/9999px; шрифты Manrope/Azeret Mono (`--font-num`,
-  только цифры). Сломанные Solstice-токены (`--color-gold`, `--color-well`, `--font-narrow`) удалены.
-- Глобальные стили (`site/src/styles/global.css`): заголовки и UI Manrope 500 (не жирнее), `.small-print`
-  = caps 12px muted; `.btn` = пилл 20px, у `.btn-primary` стрелка-карман псевдоэлементом, у формы
-  карман живёт в разметке (`data-submit-arrow`, `:has()`-исключение); `.card` 10px + hairline
-  `--color-line` без теней заменил `.well`; `.price-row` сохранил сигнатуру, золото → hairline,
-  цифры Manrope 500 tabular-nums; `.field` = Underline Input (радиус 0, фокус темнит подчёркивание);
-  `.photo-frame` без sepia; классы бандов `.band`, `.band-day`, `.band-espresso` (+`.btn-light`).
-- Главная: секция «Как идёт работа» переведена на Daylight Wash-банд (шаги, номера Azeret), закрытие
-  «Обсудим ваш проект?» на тёмный Espresso-банд (шапки/текст Porcelain, КТA `.btn-light`, фото
-  с cream-hairline). Порядок секций главной не менялся (решение владельца 2026-11-18 в силе).
-- **Сломанное обнаружено**: Tailwind v4 поглощает внешние `@import` URL в CSS при сборке, Google Fonts
-  в проде не подключались (прод рендерил system-ui fallback). Шрифты переведены на `<link>` в head
-  `BaseLayout.astro` + preconnect. Проверено в сборке: `Manrope:loaded`, `Azeret Mono:loaded`.
-- Хвосты Solstice вычищены (grep gold/well/font-narrow/oklch по src — 0 в коде, только комментарии дат).
-- Гейты: lint/check/build зелёные, vitest 21/21, горизонтальный скролл на 400px отсутствует,
-  скриншоты главной/контактов в `hallmark/`.
-- Открытое: `docs/design_.md` — отодвинутый владельцем Solstice-референс (история в git), в каноне
-  [design.md](design.md) AYOCIN; утилизацию design_.md решает владелец (не удалялся).
-
-## 2026-11-18. Политика ПДн создана с плейсхолдерами реквизитов; портфолио остаётся вне навигации
-- Создана `/legal/privacy/` (`site/src/pages/legal/privacy.astro`) — закрывает битую ссылку из футера и
-  чекбокса формы (e2e form.spec.ts:78 проверял только href). Состав данных в политике = фактические поля
-  формы (имя, телефон, комментарий, источник, согласие, IP для rate-limit); путь передачи — CGI contact.py
-  → бот Telegram.
-- Решение владельца: реквизиты оператора (юрлицо/ИП, ИНН, email, срок хранения) — **плейсхолдеры,
-  помечены символом часов**; гейт выката — grep по файлу до деплоя. Деплой не выполнялся.
-- Решение владельца: `/portfolio/` остаётся вне навигации и с noindex (подтверждение решения 2026-11-17) —
-  до реальных фото объектов. В `docs/ux-patterns.md` переведён из дефектов в «осознанные исключения».
-
-## 2026-11-17 (вечер). Тема оформления Solstice вместо AYOCIN
-- Контекст: после ревью контраста владельцем принята тема Solstice (крем-бумага, чернильный ink,
-  вермильон-сигнал, золотые hairline; Yeseva One / Archivo / Archivo Narrow) — коммит `c8e297e`,
-  токены `058dd03`. Канон темы — [design.md](design.md) (переписан под Solstice).
-- Адаптация эталона ради WCAG AA: акцент `oklch(45% 0.19 24)` (вместо 54%) и muted 41% (вместо 48%),
-  обе — расчётом luminance; эталонные 54% давали ~3.2:1 на крем-бумаге (ниже 4.5:1 для текста кнопок).
-- Гейты приёмки дизайна: фото только с тёплым тинтом (`.photo-frame` filter), цена и гарантия —
-  в первом экране hero.
-
-## 2026-11-17. Рестайл сайта под AYOCIN Style Reference (решения владельца)
-- Контекст: владелец заказал рестайл «под референс»; в ту же смену `docs/design.md` на диске был
-  заменён снаружи на полный **AYOCIN Style Reference** (крем/espresso, пилл-контролы, hairline,
-  без теней). Владелец подтвердил: AYOCIN — новая цель рестайла; design.md остаётся как есть.
-- Промежуточный рестайл под GWI («Создаём умный дом…», светлая база, teal `#007562`, Playfair
-  Display) был выполнен и затем отозван заменой токенов — кодовой истории не осталось, кроме
+- Контекст: владелец переписал `design.md`, в каноне
+  `design.md` — коммит `c8e297e`,
+  токены `058dd03`. Канон темы — `design.md` был выполнен и затем отозван заменой токенов — кодовой истории не осталось, кроме
   токенизации [references/gwi-branding-tokens.md](references/gwi-branding-tokens.md).
 - Токены в `tokens.css` — прямые значения AYOCIN; адаптации помечены в коде: Manrope (subst. за
   Systemia — на Google Fonts нет), Azeret Mono только для цифр, muted `#8d7f72` и danger

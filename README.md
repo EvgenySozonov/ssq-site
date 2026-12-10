@@ -5,10 +5,11 @@
 | Документ                                                                                                           | О чём                                                                            |
 | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
 | [docs/how-site-works.md](docs/how-site-works.md)                                                                   | Как устроен сайт (с 2026-12-09): карта URL↔файл, форма, деплой                   |
+| [docs/design-system/index.md](docs/design-system/index.md)                                                          | Дизайн-система SSQ: карта, токены/роли, guidelines, эталоны паттернов            |
 | [docs/product.md](docs/product.md)                                                                                 | Продукт: цели, аудитория, структура услуг по направлениям                        |
 | [.planning/codebase/ARCHITECTURE.md](.planning/codebase/ARCHITECTURE.md)                                           | Архитектура: карта маршрутов, данные, форма, деплой |
 | [docs/architecture/c4/](docs/architecture/c4/README.md)                                                            | C4-модель (Structurizr DSL): контекст, контейнеры, поток заявки, деплой          |
-| [docs/design.md](docs/design.md)                                                                                   | Дизайн-система: палитра, шрифты, композиция                                      |
+| [docs/design-system/index.md](docs/design-system/index.md)                                                                                   | Дизайн-система: палитра, шрифты, композиция                                      |
 | [docs/ux-patterns.md](docs/ux-patterns.md)                                                                         | UX-карта: путь заявки, экраны и переходы, состояния формы, разрывы пути          |
 | [.planning/ROADMAP.md](.planning/ROADMAP.md)                                                                       | Порядок реализации (фазы v1.0/v1.1), GSD                                         |
 | [.planning/archive/plans/ssq-site-implementation-plan.md](.planning/archive/plans/ssq-site-implementation-plan.md) | Детальный план 13 шагов (архив, task-level детали)                               |
@@ -44,7 +45,7 @@
 > Прежние зоны `site/src/**` (astro-code.md, typescript-strict.md) удалены вместе с каркасом.
 
 - **Скиллы** — `.claude/skills/`; один-лайнеры:
-  - `ssq-tailwind-tokens` — тема AYOCIN: палитра/шрифты, design-значения собранного CSS.
+  - `ssq-design-system` — тема AYOCIN: токены в www/styles/tokens.css, паттерны-эталоны, Do/Don't.
   - `ssq-form-cgi` — контракт формы: поля, honeypot, rate-limit, 400/502, секреты.
   - `ssq-deploy-beget` — выкат/откат на Beget: гейты, rsync, smoke-тест из прода.
   - (официальный) `webapp-testing` — Playwright-инструментарий браузера для проверок UI.
@@ -64,7 +65,7 @@
 
 | Решение | Где решено и обосновано |
 |---|---|
-| Тема оформления (AYOCIN → Solstice, AA-адаптация токенов) | [memory.md](docs/memory.md) (2026-11-17); канон темы — [design.md](docs/design.md) |
+| Тема оформления (AYOCIN → Solstice, AA-адаптация токенов) | [memory.md](docs/memory.md) (2026-11-17); канон темы — [design-system/index.md](docs/design-system/index.md) |
 | Перенос приёмов из референс-досье GWI (8 приёмов) | [globalwaveintegration-reference.md](docs/references/globalwaveintegration-reference.md) |
 | Каркас направлений `lines.json` + zod-схемы | [01-CONTEXT.md](.planning/phases/01-dannye-i-karkas-uslug/01-CONTEXT.md) → [01-01-PLAN.md](.planning/phases/01-dannye-i-karkas-uslug/01-01-PLAN.md) |
 | Контракт формы/CGI | скилл [ssq-form-cgi](.claude/skills/ssq-form-cgi/SKILL.md); решения — в 01-CONTEXT.md |

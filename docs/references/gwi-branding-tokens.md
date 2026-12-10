@@ -1,15 +1,18 @@
-# Global Wave Integration — брендинг в токенах design.md
+# Global Wave Integration — брендинг в токенах (исторический референс)
 
 # Назначение
 
 - Токенизация брендинга GWI (`globalwaveintegration.com`) в формате токенов SSQ
-  ([design.md](../design.md)) — как референс-словарь приёмов, не как замена «Ночной меди».
+  ([design-system/tokens.md](../design-system/tokens.md)) — как референс-словарь приёмов.
+  Док эпохи «Ночной меди» (2026-11-17) — «Ночная медь» с тех пор отозвана, актуальная
+  тема — AYOCIN ([design-system/index.md](../design-system/index.md)); сравнительная
+  таблица раздела 3 — историческая.
 - Источник: Firecrawl `scrape --format branding`, главная, 2026-11-17; confidence 0.925
   (colors 0.86, buttons 0.99). 1 кредит. Скриншот главной — [globalwaveintegration-home.png](globalwaveintegration-home.png).
 
 # 1. Токен-таблица GWI
 
-Роли токенов — по словарю SSQ ([design.md](../design.md), ssq-tailwind-tokens).
+Роли токенов — по словарю SSQ ([design-system/tokens.md](../design-system/tokens.md), скилл ssq-design-system).
 
 | Токен SSQ | Значение GWI | Роль / наблюдение |
 |---|---|---|
