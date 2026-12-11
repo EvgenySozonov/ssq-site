@@ -1,0 +1,4 @@
+{
+  "container": { "$value": "1280px" },
+  "gutter":    { "$value": "clamp(16px, 4vw, 64px)" }
+}

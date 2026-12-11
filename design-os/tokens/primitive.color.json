@@ -1,0 +1,14 @@
+{
+  "primitive": {
+    "color": {
+      "porcelain": { "$type": "color", "$value": "#fcf6ec" },
+      "espresso": { "$type": "color", "$value": "#2e2521" },
+      "ivorySand": { "$type": "color", "$value": "#f4e8d7" },
+      "parchment": { "$type": "color", "$value": "#d3ccc3" },
+      "washDay": { "$type": "color", "$value": "#fdf0c7" },
+      "espressoCard": { "$type": "color", "$value": "#2c2722" },
+      "textMuted": { "$type": "color", "$value": "#8d7f72" },
+      "danger": { "$type": "color", "$value": "#9c3324" }
+    }
+  }
+}

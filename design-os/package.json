@@ -1,0 +1,24 @@
+{
+  "name": "ssq-design-os",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "tokens:build": "node tokens/config.mjs",
+    "tokens:deploy": "cp build/tokens.css ../www/styles/tokens.css && echo deployed → www/styles/tokens.css",
+    "lint": "python3 lints/lint-tokens.py && python3 lints/lint-visual.py && python3 lints/lint-parity.py && python3 lints/lint-adoption.py",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "dependencies": {
+    "style-dictionary": "^5.0.0"
+  },
+  "devDependencies": {
+    "@storybook/html-vite": "8.6.19",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "storybook": "8.6.19"
+  }
+}

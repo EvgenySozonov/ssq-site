@@ -1,0 +1,38 @@
+{
+  "name": "SSQ Design OS",
+  "version": "1.0.0",
+  "mode": "educational-full-stack",
+  "truth": {
+    "tokensSource": "design-os/tokens/*.json",
+    "tokensMachine": "design-os/tokens/tailwind-base.json",
+    "tokensBundle": "design-os/build/tokens.css",
+    "tokensDeployed": "www/styles/tokens.css",
+    "classesCss": "www/styles/app.css",
+    "tokenRoles": "docs/design-system/tokens.md",
+    "guidelines": "docs/design-system/guidelines.md",
+    "patterns": "docs/design-system/patterns.md",
+    "changelog": "design-os/governance/CHANGELOG.md"
+  },
+  "gates": [
+    "python3 design-os/lints/lint-tokens.py",
+    "python3 design-os/lints/lint-visual.py",
+    "python3 design-os/lints/lint-parity.py",
+    "python3 design-os/lints/lint-adoption.py"
+  ],
+  "agentContract": {
+    "правка значения токена": "design-os/tokens/*.json → npm run tokens:build && tokens:deploy → CHANGELOG (semver)",
+    "правка класс-слоя": "www/styles/app.css (рукописный, не генерируется)",
+    "правка паттерна": "живая страница = эталон (docs/design-system/patterns.md); grep всех вхождений перед правкой",
+    "механика Tailwind": "design-os/tokens/tailwind-base.json — машинный слой, правки синхронно с app.css",
+    "не редактировать от руки": ["www/styles/tokens.css"]
+  },
+  "forbidden": {
+    "hardcodedColorsInHtml": ["#[0-9a-fA-F]{3,8}\\b", "rgba?\\(", "hsla?\\("],
+    "hardcodedInStyleAttributes": ["border-radius|box-shadow|#[0-9a-fA-F]{3,8}"]
+  },
+  "educational": {
+    "governance": "формальные роли при одном владельце работают вхолостую",
+    "versioning": "CHANGELOG ведётся с 1.0.0 реально, semver-дисциплина учебная",
+    "components": "сниппеты в design-os/components/ — витрина; истина — живые страницы"
+  }
+}

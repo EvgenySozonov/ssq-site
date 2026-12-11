@@ -1,0 +1,8 @@
+<!-- Фикстура lint-visual --selftest: ЗАВЕДОМО грязная страница-фрагмент.
+     Здесь ДОЛЖНЫ ловиться: hex, rgb() и хардкод-радиус. Не подключать к сайту. -->
+<html>
+  <body>
+    <div style="background: #deadbe; color: rgb(10, 20, 30);">грязь по токену нельзя</div>
+    <span style="border-radius: 23px; box-shadow: 0 0 0 hsl(0 0% 0%);">грязь радиуса и тень</span>
+  </body>
+</html>

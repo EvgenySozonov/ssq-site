@@ -1,0 +1,14 @@
+{
+  "color": {
+    "bg":               { "$type": "color", "$value": "{primitive.color.porcelain}" },
+    "surface":          { "$type": "color", "$value": "{primitive.color.ivorySand}" },
+    "text":             { "$type": "color", "$value": "{primitive.color.espresso}" },
+    "textMuted":        { "$type": "color", "$value": "{primitive.color.textMuted}" },
+    "line":             { "$type": "color", "$value": "{primitive.color.parchment}" },
+    "accent":           { "$type": "color", "$value": "{primitive.color.espresso}" },
+    "accentContrast":   { "$type": "color", "$value": "{primitive.color.porcelain}" },
+    "washDay":          { "$type": "color", "$value": "{primitive.color.washDay}" },
+    "espressoSurface":  { "$type": "color", "$value": "{primitive.color.espressoCard}" },
+    "danger":           { "$type": "color", "$value": "{primitive.color.danger}" }
+  }
+}

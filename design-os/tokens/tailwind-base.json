@@ -1,0 +1,23 @@
+{
+  "$comment": "Механика Tailwind v4 — НЕ дизайн-токены. Имена ключей — полные CSS var-name, значения копируются сборщиком 1:1 (raw passthrough). Править только синхронно с app.css.",
+  "--spacing": { "value": ".25rem" },
+  "--container-2xl": { "value": "42rem" },
+  "--container-5xl": { "value": "64rem" },
+  "--text-sm": { "value": ".875rem" },
+  "--text-sm--line-height": { "value": "calc(1.25 / .875)" },
+  "--text-base": { "value": "1rem" },
+  "--text-base--line-height": { "value": "calc(1.5 / 1)" },
+  "--text-lg": { "value": "1.125rem" },
+  "--text-lg--line-height": { "value": "calc(1.75 / 1.125)" },
+  "--text-xl": { "value": "1.25rem" },
+  "--text-xl--line-height": { "value": "calc(1.75 / 1.25)" },
+  "--text-2xl": { "value": "1.5rem" },
+  "--text-2xl--line-height": { "value": "calc(2 / 1.5)" },
+  "--text-3xl": { "value": "1.875rem" },
+  "--text-3xl--line-height": { "value": "calc(2.25 / 1.875)" },
+  "--leading-relaxed": { "value": "1.625" },
+  "--default-transition-duration": { "value": ".15s" },
+  "--default-transition-timing-function": { "value": "cubic-bezier(.4, 0, .2, 1)" },
+  "--default-font-family": { "value": "var(--font-sans)" },
+  "--default-mono-font-family": { "value": "var(--font-mono)" }
+}

@@ -8,19 +8,22 @@
 
 | Файл | Что здесь | Что НЕ здесь |
 |---|---|---|
-| [../../www/styles/tokens.css](../../www/styles/tokens.css) | **значения токенов** — единственный источник | роли, приёмы |
+| [../../design-os/tokens/](../../design-os/tokens/) | **источник значений** (DTCG JSON, правки здесь) | роли, приёмы |
+| [../../www/styles/tokens.css](../../www/styles/tokens.css) | сгенерированные значения (Style Dictionary) | правки от руки, роли |
 | [tokens.md](tokens.md) | роли токенов, a11y, адаптации от референса | значения (ссылка), приёмы |
 | [guidelines.md](guidelines.md) | видение AYOCIN, компоненты референса, Do/Don't, imagery | наши токены, паттерны сайта |
 | [patterns.md](patterns.md) | эталоны паттернов сайта (файл + критерий сверки) | токены, приёмы |
 | [../how-site-works.md](../how-site-works.md) | структура сайта, деплой, форма | дизайн |
+| [../../design-os/README.md](../../design-os/README.md) | Design OS: DTCG-источник, Style Dictionary, линтеры, Storybook, governance | роли, приёмы |
 
-Каждый факт — в одном месте: значения в CSS, роли в tokens.md, правила в
-guidelines.md, паттерны в patterns.md; всё остальное — указатели.
+Каждый факт — в одном месте: значения в DTCG (правки там, tokens.css только
+генерируется), роли в tokens.md, правила в guidelines.md, паттерны в
+patterns.md; всё остальное — указатели.
 
-## Как устроен код-слой
+## Как устроен код-слой (с 2026-12-11 — генерируемый)
 
-- `www/styles/tokens.css` — semantic-токены (`@layer theme`) + макет
-  (`--container`, `--gutter`); правка любого значения — только здесь
+- `www/styles/tokens.css` — **сгенерированный артефакт** (Style Dictionary 5,
+  W3C DTCG); истина значений — `design-os/tokens/*.json`; НЕ редактировать от руки
 - `www/styles/app.css` — utility-слой Tailwind + класс-слой AYOCIN
   (`.card`, `.price-row`, `.band-*`, `.field`); подключает токены
   `@import "./tokens.css"` FIRST
@@ -54,6 +57,14 @@ changelog, отдельное версионирование, adoption-метр�
 случай); небольшая команда — + Storybook/генерация; несколько продуктов — +
 governance/версионирование/Figma. AYOCIN соответствует «малой» калибровке
 осознанно.
+
+## Design OS
+
+Полный индустриальный стек (учебный проект, 2026-12-11): токен-пайплайн DTCG →
+Style Dictionary → tokens.css, 4 линтера-гейта (qa.md п. 5), Storybook-витрина
+на prod-CSS, governance/CHANGELOG, манифест для агентов `design-os/os.json`.
+Вход — [../../design-os/README.md](../../design-os/README.md); учебный разбор
+Figma-пайплайна — [../../design-os/figma-flow.md](../../design-os/figma-flow.md).
 
 ## Материалы
 

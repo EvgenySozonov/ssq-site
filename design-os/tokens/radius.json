@@ -1,0 +1,7 @@
+{
+  "radius": {
+    "s":    { "$value": "10px" },
+    "btn":  { "$value": "20px" },
+    "pill": { "$value": "9999px" }
+  }
+}

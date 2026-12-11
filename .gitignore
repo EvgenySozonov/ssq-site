@@ -24,3 +24,9 @@ task1-acceptance.png
 
 # рабочие артефакты дизайн-скилла hallmark (скриншоты до/после, лог dev)
 .hallmark/
+
+# Design OS (учебный стек, dev-only)
+design-os/node_modules/
+design-os/build/
+design-os/storybook-static/
+design-os/storybook-dev.log

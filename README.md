@@ -6,6 +6,7 @@
 | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
 | [docs/how-site-works.md](docs/how-site-works.md)                                                                   | Как устроен сайт (с 2026-12-09): карта URL↔файл, форма, деплой                   |
 | [docs/design-system/index.md](docs/design-system/index.md)                                                          | Дизайн-система SSQ: карта, токены/роли, guidelines, эталоны паттернов            |
+| [design-os/README.md](design-os/README.md)                                                                          | Design OS: DTCG → Style Dictionary → tokens.css, линтеры, Storybook, governance  |
 | [docs/product.md](docs/product.md)                                                                                 | Продукт: цели, аудитория, структура услуг по направлениям                        |
 | [.planning/codebase/ARCHITECTURE.md](.planning/codebase/ARCHITECTURE.md)                                           | Архитектура: карта маршрутов, данные, форма, деплой |
 | [docs/architecture/c4/](docs/architecture/c4/README.md)                                                            | C4-модель (Structurizr DSL): контекст, контейнеры, поток заявки, деплой          |
@@ -45,7 +46,7 @@
 > Прежние зоны `site/src/**` (astro-code.md, typescript-strict.md) удалены вместе с каркасом.
 
 - **Скиллы** — `.claude/skills/`; один-лайнеры:
-  - `ssq-design-system` — тема AYOCIN: токены в www/styles/tokens.css, паттерны-эталоны, Do/Don't.
+  - `ssq-design-system` — тема AYOCIN + Design OS: DTCG-источник, генерация токенов, паттерны-эталоны.
   - `ssq-form-cgi` — контракт формы: поля, honeypot, rate-limit, 400/502, секреты.
   - `ssq-deploy-beget` — выкат/откат на Beget: гейты, rsync, smoke-тест из прода.
   - (официальный) `webapp-testing` — Playwright-инструментарий браузера для проверок UI.

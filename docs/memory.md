@@ -5,6 +5,22 @@
 
 # Решения
 
+## 2026-12-11. Построена Design OS (учебный проект): DTCG → Style Dictionary → tokens.css, линтеры, Storybook
+- Владелец выбрал режим «полный стек, учебный» из трёх вариантов (агент-первый/enterprise/учебный);
+  Style Dictionary разрешён (npm install dev-only), слой 2 — настоящий Storybook 8.6.19 (html-vite).
+- Истина токенов переехала в design-os/tokens/*.json (W3C DTCG 2025.10; примитив→семантика через
+  aliases); tokens.css = генерируемый артефакт (НЕ редактировать от руки); механика Tailwind —
+  raw-passthrough tailwind-base.json; класс-слой app.css остался рукописным.
+- --dur-micro стал токеном (motion.json; бывший неявный fallback .12s) — computed styles не изменились.
+- Эквивалентность миграции: value-set дельта ровно 8 примитивов + --dur-micro, ноль изменений значений;
+  computed (#fcf6ec/#fdf0c7/#2c2722, радиусы, Manrope 500) совпали.
+- Гейты (python stdlib): lint-tokens (идемпотентность+ос.json), lint-visual (хардкод цветов в www/,
+  selftest-фикстура), lint-parity (хедер/футер 16 страниц), lint-adoption (100% → ADOPTION.md).
+- Storybook-витрина питается прод-CSS (viteFinal fs.allow на корень репо; потребовался react/react-dom,
+  пин 8.6.19). Дизайн-док: docs/specs/2026-12-11-design-os-design.md; builder-check агента закрыл 3 дыры
+  (механика в DTCG, реформат tokens.css принят, fs.allow).
+- Вхолостую-части помечены educational: GOVERNANCE, semver-дисциплина, сниппеты-витрина.
+
 ## 2026-12-10. Дизайн-система переложена в docs/design-system + токены вынесены в www/styles/tokens.css
 - Владелец заказал «лучшие современные традиции» без дублей; выбор из трёх вариантов —
   полный (код + доки), приёмка по скриншотам до/после.
