@@ -3,7 +3,7 @@ title: "Эталоны паттернов SSQ: прайс-блок только 
 author: EvgenySozonov
 date: 2026-12-10
 branch: main
-cost: { minutes: 13, tokens: 3762399 }
+cost: { minutes: 83, tokens: 14213244 }
 id: l-7e0fbda2
 scope: repo
 status: active
@@ -31,6 +31,16 @@ touches:
 токены — в www/styles/tokens.css, класс-слой — в www/styles/app.css; компилят
 _baseLayout/*.css удалён, href 16 страниц переключены. reason: владелец заказал
 «лучшие традиции без дублей» и выбрал полный вариант (код + доки) из трёх предложенных.
+Сборка токенов SSQ переехала в design-os/: источник истины — DTCG-JSON
+(design-os/tokens/*.json), tokens.css — генерируемый артефакт (Style Dictionary 5,
+`usesDtcg: true`, camel→kebab собственной заменой в formatter, т.к. name/kebab
+не кебабляет camelCase-сегменты). Механика Tailwind (--text-*, --spacing…) вошла
+в генерацию через tailwind-base.json raw-passthrough, НЕ через словарь DTCG —
+потому что Tailwind-имена двойным тире (--text-sm--line-height) из путей SD
+не получаются. Причина: utilities app.css читают var(--spacing)/var(--text-*)
+напрямую — без механики прод ломается. reason: владелец заказал полный
+инду стриальный стек (учебный режим), force-reformat tokens.css принят как
+новый эталон, эквивалентность = value-set дельта + computed styles.
 
 ## Tried and ruled out
 - Справочная страница со сниппетами — fails: дублирует живые страницы и
@@ -43,6 +53,15 @@ _baseLayout/*.css удалён, href 16 страниц переключены. r
   otherwise врёт структура «роли ≠ значения».
 - Оставить имя _astro/ (извлечь токены, не переименовывать) — ruled out владельцем:
   половина честности, имя продолжает врать о происхождении.
+- Генерить имена var-ов через словарь DTCG для механики — fails: составные
+  имена вида --text-sm--line-height не выражаются путями DTCG (одинарные тире).
+- Байтовая идентичность с рукописным tokens.css — fails: SD не воспроизводит
+  минифицированное форматирование; кастомный подгон — хрупко.
+- Свой мини-генератор вместо Style Dictionary — ruled out владельцем: теряется
+  индустриальный инструмент, цель учебная.
+- Слияние docs/design-system и design-os в одну папку — ruled out: разбивает
+  repo-конвенцию «все доки в docs/», churn 10-ков файлов без выгоды; индустрия
+  (Carbon/Polaris/Material) разводит docs-site и платформу по слоям в монорепо.
 
 ## Watch out
 - `.price-row` only в www/index.html и www/services/*/index.html — потому что
@@ -67,9 +86,25 @@ _baseLayout/*.css удалён, href 16 страниц переключены. r
   не реализованы) — не искать их в tokens.css.
 - cat-heredoc для многофайловых правок .md ненадёжен (прошлый слип концевика);
   batch-правки — python-скриптом.
+- lint-tokens.py валидирует os.json (truth-пути, гейты) при каждом прогоне —
+  новый truth-путь без файла ос-манифеста уронит линтер, это фича.
+- Механика и --text-* не дизайн-токены: править синхронно с app.css, lint не
+  считает их в value-set-дельту.
+- Storybook 8.6.19 html-vite требует react+react-dom в devDeps (dev падал с
+  unresolved react) и viteFinal server.fs.allow на корень репо — ../www иначе
+  отрезан fs.strict. Запуск CI=1 STORYBOOK_CRASH_REPORTS=false, иначе
+  интерактивный промпт крашрепортов рвёт пайп.
+- node_modules/build/storybook-static/design-os/storybook-dev.log вне git;
+  критерий 1 (regen==committed) считается по www/styles/tokens.css, build/ не
+  коммитится.
+- Серверы для приёмки: сайт — python http.server 8000 из www/, стори —
+  storybook dev 6006; оба фоновые, CGI локально не тестируется (501).
 
 ## In the code
 - раздел «Эталоны паттернов»: docs/how-site-works.md (11 паттернов + grep-команда)
 - токены-слой: www/styles/tokens.css (@layer theme, semantic + mechanical-шкала)
 - класс-слой: www/styles/app.css
 - докс-структура: docs/design-system/{index,tokens,guidelines,patterns}.md
+- pipeline: design-os/tokens/config.mjs → build/tokens.css → tokens:deploy
+- гейты: design-os/lints/{lint-tokens,lint-visual,lint-parity,lint-adoption}.py
+- манифест: design-os/os.json; CHANGELOG 1.0.0 в design-os/governance/
