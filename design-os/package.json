@@ -8,7 +8,7 @@
   "scripts": {
     "tokens:build": "node tokens/config.mjs",
     "tokens:deploy": "cp build/tokens.css ../www/styles/tokens.css && echo deployed → www/styles/tokens.css",
-    "lint": "python3 lints/lint-tokens.py && python3 lints/lint-visual.py && python3 lints/lint-parity.py && python3 lints/lint-adoption.py",
+    "lint": "python3 lints/lint-tokens.py && python3 lints/lint-visual.py && python3 lints/lint-parity.py && python3 lints/lint-adoption.py && python3 lints/lint-anatomy.py",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },

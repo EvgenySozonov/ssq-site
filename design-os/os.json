@@ -1,6 +1,6 @@
 {
   "name": "SSQ Design OS",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "mode": "educational-full-stack",
   "truth": {
     "tokensSource": "design-os/tokens/*.json",
@@ -17,22 +17,118 @@
     "python3 design-os/lints/lint-tokens.py",
     "python3 design-os/lints/lint-visual.py",
     "python3 design-os/lints/lint-parity.py",
-    "python3 design-os/lints/lint-adoption.py"
+    "python3 design-os/lints/lint-adoption.py",
+    "python3 design-os/lints/lint-anatomy.py"
   ],
   "agentContract": {
     "правка значения токена": "design-os/tokens/*.json → npm run tokens:build && tokens:deploy → CHANGELOG (semver)",
     "правка класс-слоя": "www/styles/app.css (рукописный, не генерируется)",
     "правка паттерна": "живая страница = эталон (docs/design-system/patterns.md); grep всех вхождений перед правкой",
     "механика Tailwind": "design-os/tokens/tailwind-base.json — машинный слой, правки синхронно с app.css",
-    "не редактировать от руки": ["www/styles/tokens.css"]
+    "не редактировать от руки": [
+      "www/styles/tokens.css"
+    ]
   },
   "forbidden": {
-    "hardcodedColorsInHtml": ["#[0-9a-fA-F]{3,8}\\b", "rgba?\\(", "hsla?\\("],
-    "hardcodedInStyleAttributes": ["border-radius|box-shadow|#[0-9a-fA-F]{3,8}"]
+    "hardcodedColorsInHtml": [
+      "#[0-9a-fA-F]{3,8}\\b",
+      "rgba?\\(",
+      "hsla?\\("
+    ],
+    "hardcodedInStyleAttributes": [
+      "border-radius|box-shadow|#[0-9a-fA-F]{3,8}"
+    ]
   },
   "educational": {
     "governance": "формальные роли при одном владельце работают вхолостую",
     "versioning": "CHANGELOG ведётся с 1.0.0 реально, semver-дисциплина учебная",
     "components": "сниппеты в design-os/components/ — витрина; истина — живые страницы"
+  },
+  "anatomy": {
+    "$comment": "Контракт структуры страниц (page-anatomy). markers: regex по HTML; маркеры 'text:…' — literal. required: обязательное присутствие; order:true — первые вхождения идут в порядке списка. Изменения = версия CHANGELOG.",
+    "markers": {
+      "photo-frame": "class=\"[^\"]*\\bphoto-frame\\b",
+      "band-day": "band-day",
+      "band-espresso": "band-espresso",
+      "price-row": "price-row",
+      "card": "class=\"[^\"]*\\bcard\\b",
+      "btn-primary": "class=\"[^\"]*\\bbtn-primary\\b",
+      "btn-secondary": "class=\"[^\"]*\\bbtn-secondary\\b",
+      "field": "class=\"[^\"]*\\bfield\\b",
+      "form": "data-contact-form",
+      "tel": "href=\"tel:",
+      "small-print": "class=\"[^\"]*\\bsmall-print\\b",
+      "price-value": "по смете|от\\s[0-9][^<]{0,15}₽"
+    },
+    "pages": {
+      "index": {
+        "files": [
+          "www/index.html"
+        ],
+        "required": [
+          "photo-frame",
+          "band-day",
+          "price-row",
+          "band-espresso"
+        ],
+        "order": true
+      },
+      "direction": {
+        "files": [
+          "www/services/elektromontazh/index.html",
+          "www/services/umniy-dom/index.html"
+        ],
+        "required": [
+          "price-row",
+          "btn-primary",
+          "btn-secondary"
+        ]
+      },
+      "service": {
+        "files": [
+          "www/services/*/*/index.html"
+        ],
+        "required": [
+          "btn-primary",
+          "price-value"
+        ]
+      },
+      "servicesList": {
+        "files": [
+          "www/services/index.html"
+        ],
+        "required": [
+          "card",
+          "photo-frame",
+          "small-print"
+        ]
+      },
+      "contacts": {
+        "files": [
+          "www/contacts/index.html"
+        ],
+        "required": [
+          "form",
+          "field",
+          "tel"
+        ]
+      },
+      "legal": {
+        "files": [
+          "www/legal/privacy/index.html"
+        ],
+        "required": [
+          "small-print"
+        ]
+      },
+      "portfolio": {
+        "files": [
+          "www/portfolio/index.html"
+        ],
+        "required": [
+          "small-print"
+        ]
+      }
+    }
   }
 }

@@ -5,6 +5,7 @@
 `grep -rln "<класс>" www --include=index.html`.
 
 Карта класс-слоя и правил — [guidelines.md](guidelines.md) и [tokens.md](tokens.md).
+Обязательная структура страниц принуждается контрактом anatomy (`design-os/os.json`) — гейт lint-anatomy; осознанная перестановка секций = правка os.json + минорный бамп [CHANGELOG](../../design-os/governance/CHANGELOG.md).
 
 | Паттерн | Маркер в HTML | Эталон | Сверять |
 |---|---|---|---|

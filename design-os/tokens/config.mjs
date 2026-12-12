@@ -66,8 +66,7 @@ const themeOut = readFileSync(join(here, "..", "build", "theme.css"), "utf8");
 const out = [
   "/* Design tokens — SSQ (AYOCIN). СГЕНЕРИРОВАНО design-os/tokens/config.mjs (Style Dictionary 5, W3C DTCG).",
   "   НЕ редактировать от руки: правки значений — в design-os/tokens/*.json → npm run tokens:build && npm run tokens:deploy.",
-  "   Роли и a11y — docs/design-system/tokens.md; класс-слой — www/styles/app.css (подключает этот файл первым).",
-  `   Сборка: ${new Date().toISOString().slice(0, 10)}. */`,
+  "   Роли и a11y — docs/design-system/tokens.md; класс-слой — www/styles/app.css (подключает этот файл первым). */",
   "@layer theme {",
   themeOut.trimEnd(),
   "  :root, :host {",
