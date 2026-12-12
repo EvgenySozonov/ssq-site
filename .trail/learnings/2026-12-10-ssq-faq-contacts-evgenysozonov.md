@@ -3,7 +3,7 @@ title: "Эталоны паттернов SSQ: прайс-блок только 
 author: EvgenySozonov
 date: 2026-12-10
 branch: main
-cost: { minutes: 83, tokens: 14213244 }
+cost: { minutes: 86, tokens: 16187755 }
 id: l-7e0fbda2
 scope: repo
 status: active
@@ -41,6 +41,13 @@ _baseLayout/*.css удалён, href 16 страниц переключены. r
 напрямую — без механики прод ломается. reason: владелец заказал полный
 инду стриальный стек (учебный режим), force-reformat tokens.css принят как
 новый эталон, эквивалентность = value-set дельта + computed styles.
+Обязательная структура страниц задана данными в design-os/os.json (anatomy:
+маркеры-регексы + required-списки по типам страниц), принуждается пятым гейтом
+lint-anatomy.py. Порядок секций проверяется только на главных осях главной
+(photo-frame → band-day → price-row → band-espresso). Причина: в безсборочном
+статике нет шаблон-компонентов, поэтому размещение принуждается контрактом-данными
+(аналог content-model CMS-мира), а не компиляцией. Осознанная перестановка секций =
+правка os.json + минорный бамп CHANGELOG, красный линтер = сигнал принять решение.
 
 ## Tried and ruled out
 - Справочная страница со сниппетами — fails: дублирует живые страницы и
@@ -62,6 +69,13 @@ _baseLayout/*.css удалён, href 16 страниц переключены. r
 - Слияние docs/design-system и design-os в одну папку — ruled out: разбивает
   repo-конвенцию «все доки в docs/», churn 10-ков файлов без выгоды; индустрия
   (Carbon/Polaris/Material) разводит docs-site и платформу по слоям в монорепо.
+- Схема «все услуги показывают только 'по смете'» — fails: линтер поймал, что 6/9
+  страниц услуг показывают конкретные цены; контракт уточнён на маркер
+  price-value ('по смете|от\s[0-9]…₽').
+- Вшитая в артефакт дата сборки — fails: lint-tokens ловил нестабильный regen
+  между днями; дата убрана из генератора, истина дат — CHANGELOG.
+- Разделить anatomy и os.json на отдельный файл — ruled out: манифест остаётся
+  единственной входной точкой для агентов, линтер валидирует его целиком.
 
 ## Watch out
 - `.price-row` only в www/index.html и www/services/*/index.html — потому что
@@ -99,6 +113,13 @@ _baseLayout/*.css удалён, href 16 страниц переключены. r
   коммитится.
 - Серверы для приёмки: сайт — python http.server 8000 из www/, стори —
   storybook dev 6006; оба фоновые, CGI локально не тестируется (501).
+- Тело html у SSQ однострочное: grep -c считает строки — для проверки контента
+  использовать grep -o или regex-поиск в lint-е.
+- Класс-атрибуты страницы перечисляют utility-классы: маркеры anatomy описаны
+  как class="[^"]*\bNAME\b — маркер по подстроке (band-day) ловит и комментарии;
+  самопроверка lint-anatomy --selftest вырезает маркер из живого index.html.
+- servicesList не имеет btn-primary — проверено grep'ом перед схемой, required
+  [card, photo-frame, small-print].
 
 ## In the code
 - раздел «Эталоны паттернов»: docs/how-site-works.md (11 паттернов + grep-команда)
@@ -108,3 +129,6 @@ _baseLayout/*.css удалён, href 16 страниц переключены. r
 - pipeline: design-os/tokens/config.mjs → build/tokens.css → tokens:deploy
 - гейты: design-os/lints/{lint-tokens,lint-visual,lint-parity,lint-adoption}.py
 - манифест: design-os/os.json; CHANGELOG 1.0.0 в design-os/governance/
+- схемы: design-os/os.json → anatomy.pages (7 типов, 16 страниц)
+- гейт: design-os/lints/lint-anatomy.py (+ --selftest)
+- CHANGELOG 1.1.0: design-os/governance/CHANGELOG.md
