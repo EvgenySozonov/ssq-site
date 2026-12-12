@@ -5,6 +5,16 @@
 
 # Решения
 
+## 2026-12-12. Именование дизайн-доков: единый файл design.md не создаётся, вход — index.md
+- Решение владельца (исход: вопрос «не должны ли правила компонентов быть в design.md?»,
+  спор об удалённом DESIGN.md от 2026-12-10): не переименовывать guidelines.md.
+- Правила компонентов (кнопки, карточки, поля…) живут в
+  [design-system/guidelines.md](design-system/guidelines.md); единая дверь в дизайн-систему —
+  [design-system/index.md](design-system/index.md). Файла design.md в проекте не будет:
+  имя ассоциировано с удалённым монолитом, возвращать его — путь к дублям
+  (правила/токены/паттерны уже живут в своём слое, см. индекс выше).
+- Для агента входной слой — скилл ssq-design-system + design-os/os.json; для человека — Storybook → guidelines.
+
 ## 2026-12-11. Построена Design OS (учебный проект): DTCG → Style Dictionary → tokens.css, линтеры, Storybook
 - Владелец выбрал режим «полный стек, учебный» из трёх вариантов (агент-первый/enterprise/учебный);
   Style Dictionary разрешён (npm install dev-only), слой 2 — настоящий Storybook 8.6.19 (html-vite).
