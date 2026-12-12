@@ -17,7 +17,8 @@
 | [docs/qa.md](docs/qa.md)                                                                                           | Правила тестирования до автоматизации                                            |
 | [docs/security-checklist.md](docs/security-checklist.md)                                                           | Последовательная проверка безопасности перед выкатом (секреты, CGI, деплой, 152-ФЗ) |
 | [docs/test-case.md](docs/test-case.md)                                                                             | Сценарии приёмки «что увидеть глазами»                                           |
-| [docs/memory.md](docs/memory.md)                                                                                   | Лог решений с обоснованием                                                       |
+| [docs/memory.md](docs/memory.md)                                                                                   | Лог не-архитектурных решений + указатель на ADR                                   |
+| [docs/adr/](docs/adr/)                                                                                             | Архитектурные решения (ADR-001…010, статусы/контекст/последствия)                 |
 | [.planning/STATE.md](.planning/STATE.md)                                                                           | Состояние проекта прямо сейчас (GSD)                                             |
 | [docs/reports/2026-10-18-отчет-приемки-в-репо.md](docs/reports/2026-10-18-отчет-приемки-в-репо.md)                 | Отчёт приёмки 18.10 + доказательства AI-среды (эксперимент path-scope, скрины)    |
 | [docs/content/strategy.md](docs/content/strategy.md)                                                               | Позиционирование и факты компании для страниц сайта                              |
