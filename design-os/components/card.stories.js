@@ -14,7 +14,7 @@ export default {
 };
 
 const cardInner = (title, lines) => `
-  <div class="card" style="max-width:280px;padding:20px;background:var(--color-bg);border:1px solid var(--color-line);border-radius:var(--radius-s);">
+  <div class="card" style="max-width:280px;padding:20px;">
     <p style="margin:0 0 12px;font-weight:500;">${title}</p>
     ${lines.map((l) => `<p style="margin:0 0 8px;font-size:.875rem;color:var(--color-text-muted);">${l}</p>`).join("")}
   </div>
@@ -40,7 +40,7 @@ export const BandEspresso = () => `
     <div style="max-width:320px;">
       <h3 style="margin:0 0 8px;font-size:1.875rem;">Обсудим ваш проект?</h3>
       <p style="margin:0 0 24px;color:rgba(252,246,236,.7);font-size:.875rem;">Начнём с бесплатного выезда и замера.</p>
-      <a href="#" class="btn btn-light" style="display:inline-flex;align-items:center;gap:24px;border-radius:var(--radius-btn);background:var(--color-accent-contrast);color:var(--color-text);padding:.625rem 1.25rem;text-decoration:none;">Оставить заявку →</a>
+      <a href="#" class="btn btn-light" style="gap:24px;">Оставить заявку</a>
     </div>
   </section>
 `;

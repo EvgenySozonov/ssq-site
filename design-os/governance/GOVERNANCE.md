@@ -15,7 +15,7 @@
 
 1. Предложение: правка в `design-os/tokens/*.json` (единственное место).
 2. `npm run tokens:build && npm run tokens:deploy` — прод-артефакт.
-3. Гейты: `npm run lint` (все 4 линтера) — зелёные.
+3. Гейты: `npm run lint` (все пять линтеров: tokens/visual/parity/adoption/anatomy) — зелёные.
 4. Computed styles контрольных элементов не меняются без записи в CHANGELOG.
 5. CHANGELOG: semver bump + строка с обоснованием.
 6. Commit: только по разрешению владельца.

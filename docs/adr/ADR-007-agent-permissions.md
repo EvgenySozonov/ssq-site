@@ -11,7 +11,7 @@
 
 ## Решение
 
-Политика в `.claude/settings.json`, три уровня:
+Политика в [`.claude/settings.json`](../../.claude/settings.json), три уровня:
 
 - **allow** — безопасное и проверяемое: гейты качества, git-чтения,
   `git add`/`commit` (локальное, обратимое).

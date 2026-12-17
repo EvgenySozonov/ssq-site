@@ -1,5 +1,6 @@
-# graft's cards are gitignored but should stay greppable: ripgrep reads
-# .ignore before .gitignore, so this re-admits the tree to search only.
-!graft/
-graft/.cache/
-graft/.graph/
+# ripgrep читает .ignore перед .gitignore. Реконфигурация 2026-12-17:
+# прежние правила возвращали в поиск удалённый каталог graft/ (эквивалент .trail/,
+# где карта регенрируется независимо). Сегодня возвращает нечего: игнорируемые
+# каталоги (.superpowers/, tmp/, design-os/node_modules|build/, .trail/cache/)
+# в поиске не нужны. Файл оставлен пустым правилами на случай будущей
+# необходимости «вернуть в grep» отдельный игнорируемый каталог.

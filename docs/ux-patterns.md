@@ -1,119 +1,116 @@
 # UX-карта SSQ-site: путь заявки, экраны и переходы, состояния формы
-> ⚠️ 2026-12-09: Astro снят, исходники `.astro` удалены — ссылки на них в этом доке указывают на несуществующие файлы (историческая карта каркаса). Актуальная карта URL↔файл — [how-site-works.md](how-site-works.md). Общая структура экранов, рёбер и состояний формы продолжает действовать; `find`-команды ниже заменены на статические.
 
+**Назначение:** единая карта фактического пути пользователя по 16 статическим HTML-страницам — экраны, рёбра переходов, состояния формы и разрывы пути. Актуальная карта URL ↔ файл — [how-site-works.md](how-site-works.md).
 
-**Назначение:** единая карта пути пользователя — экраны, рёбра переходов, состояния формы, разрывы пути.
-**Скоп документа — флоу и состояния.** Каталог UI-паттернов не здесь: токены — `www/styles/tokens.css`, дизайн-система — [design-system/index.md](design-system/index.md).
+**Скоп документа — флоу и состояния.** Каталог UI-паттернов не здесь: токены — [www/styles/tokens.css](../www/styles/tokens.css), дизайн-система AYOCIN — [design-system/index.md](design-system/index.md).
 
 **Канон — не здесь.** Документ описывает фактическое поведение кода и помечает планы ⏳. Канонические источники:
 
 | Что | Канон |
 |---|---|
-| Маршруты, данные, деплой | [.planning/codebase/ARCHITECTURE.md](../.planning/codebase/ARCHITECTURE.md) |
-| Контракт формы (поля, honeypot, rate-limit, 400/502, доставка) | скилл `ssq-form-cgi` + [docs/specs/ssq-site-stack-design.md](specs/ssq-site-stack-design.md) §6.1 |
-| Испытания формы | `form.spec.ts` (Playwright) |
-| Гейты приёмки | [qa.md](qa.md) |
-| Ревью юзабилити (шкала 0–4) | [docs/reports/](reports/), скилл `ssq-usability-heuristics` |
-| Лог решений по UX | [memory.md](memory.md) |
+| Маршруты, файлы, деплой | [how-site-works.md](how-site-works.md) |
+| Контракт формы (поля, honeypot, rate-limit, 400/502, доставка) | [ssq-form-cgi](../.claude/skills/ssq-form-cgi/SKILL.md) |
+| Гейты и ручные испытания формы | [qa.md](qa.md) + [test-case.md](test-case.md) |
+| Ревью юзабилити (шкала 0–4) | [docs/reports/](reports/), [ssq-usability-heuristics](../.claude/skills/ssq-usability-heuristics/SKILL.md) |
+| Решения по UX | [memory.md](memory.md) и ADR в [docs/adr/](adr/) |
 
 ## Обслуживание документа (анти-устаревание)
 
-Каждый раздел несёт проверочную команду. Обновлять раздел **до коммита** правки по триггеру:
+Обновлять раздел **до коммита** правки по триггеру:
 
 | Триггер | Что обновить | Проверка |
 |---|---|---|
-| Добавлен/удалён маршрут | § Экраны | `find www -name "index.html" | sort` |
-| Правка хедера/футера/меню | § Рёбра переходов | `grep -rn "href" www --include=index.html` |
-| Правка формы или contact.py | § Состояния формы — здесь только ссылка на контракт, не переописывать | чек-лист «Форма» из [qa.md](qa.md) + `form.spec.ts` |
-| Появились страницы `[service]` | § Экраны + § Разрывы (снять ⏳) | `ls www/services/` |
-| Встроили `/portfolio/` в навигацию | перенести из § Разрывы в § Путь заявки |
-| Смена темы/токенов | сюда не заносить — только [design-system/](design-system/index.md) | [design-system/tokens.md](design-system/tokens.md) |
+| Добавлен/удалён маршрут | § Экраны + § Рёбра переходов | `find www -name "index.html" | sort` |
+| Правка хедера/футера/меню | § Рёбра переходов | `grep -rn "href" www --include=index.html` + гейт `lint-parity` |
+| Правка формы или `contact.py` | § Состояния формы — только ссылка на контракт, без его дублирования | [qa.md](qa.md), «Форма» + [security-checklist.md](security-checklist.md) |
+| Добавлена/удалена страница услуги | § Экраны + § Путь заявки | `find www/services -name "index.html" | sort` |
+| `/portfolio/` встроен в навигацию | § Путь заявки + § Разрывы | `grep -rn 'href="/portfolio/"' www --include=index.html` |
+| Смена темы/токенов | Сюда не заносить — только [design-system/index.md](design-system/index.md) | [design-system/tokens.md](design-system/tokens.md) |
 
 ## Путь заявки (золотой путь)
 
 ```mermaid
 graph LR
-  H["Главная /"] -->|"хедер «Услуги»"| S["/services/"]
-  H -->|"главная :86, :103"| S
-  H -->|"главная :171"| SL["/services/[line]/"]
-  S -->|"карточка направления :41"| SL
-  SL -->|"навигатор-якоря #slug :49"| AN["Якорь услуги (та же страница)"]
-  SL -->|"CTA :35 «Бесплатный выезд» / :69 «Получить расчёт»"| C["/contacts/"]
-  AN --> C
-  H -->|"CTA главной :83, :178, :205"| C
-  C -->|"идеальная заявка"| OK["idle → валидация → sending → ok (role=status)"]
-  C -->|"ошибка сети или сервера"| TEL["текст ошибки + tel: (phoneHref)"]
-  H -->|"tel: с любой страницы BaseLayout:61"| TEL
-  P["/portfolio/ — сирота"] -.->|"входящих рёбер нет"| NONE["путь разорван ⏳"]
+  H["Главная /"] -->|"хедер и кнопка «Смотреть услуги»"| S["/services/"]
+  H -->|"карточки направлений и цены"| SL["Страница направления"]
+  S -->|"карточка направления"| SL
+  SL -->|"навигатор «Что вы ищете?»"| AN["Якорь услуги"]
+  AN -->|"заголовок услуги"| SV["Отдельная страница услуги"]
+  SL -->|"CTA направления или услуги"| C["/contacts/"]
+  SV -->|"«Получить расчёт»"| C
+  H -->|"CTA главной"| C
+  C -->|"успешная отправка"| OK["sending → ok, form.reset(), role=status"]
+  C -->|"ошибка сети или сервера"| TEL["текст ошибки + tel:"]
+  H -->|"tel: в хедере и финальном CTA"| TEL
+  P["/portfolio/ — вне навигации"] -.->|"входящих рёбер нет"| NONE["вход только по прямому URL ⏳"]
 ```
 
 ## Экраны
 
-Проверка: `find www -name "index.html" | sort`
+Проверка: `find www -name "index.html" | sort` — 16 файлов.
 
-| Маршрут | Статус | Шаблон | Вход через |
+| Маршрут | Статус | Файл | Вход через |
 |---|---|---|---|
-| `/` | есть | `index.astro` | хедер-лого (`BaseLayout.astro`:43), прямая |
-| `/services/` | есть | `services/index.astro` | хедер (`BaseLayout.astro`:18), главная (:86, :103), футер (:88) |
-| `/services/[line]/` | есть | `services/\[line\]/index.astro` | `/services/` (:41), главная (:171), хедер косвенно через `/services/` |
-| `/services/[line]/[service]/` | ⏳ фаза 01 | план — [01-PATTERNS.md](../.planning/phases/01-dannye-i-karkas-uslug/01-PATTERNS.md) | ⏳ `[line]`-страница |
-| `/contacts/` | есть | `contacts.astro` | хедер (`BaseLayout.astro`:19,67), футер (:89), CTA главной и `[line]` |
-| `/portfolio/` | есть, **осознанное исключение** | `portfolio/index.astro` | входящих рёбер нет — решение владельца 2026-11-17: вне навигации, `noindex`, до реальных фото (запись в шапке файла) |
-| `/legal/privacy/` | есть (2026-11-18), реквизиты ⏳ | `legal/privacy.astro` | футер (`BaseLayout.astro`:91), чекбокс согласия формы (`ContactForm.astro`:143) |
-| 404 | Astro default | — | любые неверные ссылки |
+| `/` | есть | [www/index.html](../www/index.html) | логотип любой страницы, прямой URL |
+| `/services/` | есть | [www/services/index.html](../www/services/index.html) | хедер/футер, главная |
+| `/services/elektromontazh/` | есть | [www/services/elektromontazh/index.html](../www/services/elektromontazh/index.html) | `/services/`, главная, пять страниц услуг направления |
+| `/services/umniy-dom/` | есть | [www/services/umniy-dom/index.html](../www/services/umniy-dom/index.html) | `/services/`, главная, четыре страницы услуг направления |
+| `/services/<направление>/<услуга>/` | 9 страниц есть | 5 файлов в [www/services/elektromontazh/](../www/services/elektromontazh/) и 4 в [www/services/umniy-dom/](../www/services/umniy-dom/) | заголовки услуг на странице направления, прямой URL |
+| `/contacts/` | есть | [www/contacts/index.html](../www/contacts/index.html) | хедер/футер, CTA главной, направлений и услуг |
+| `/portfolio/` | есть, осознанно вне навигации | [www/portfolio/index.html](../www/portfolio/index.html) | только прямой URL; `noindex, nofollow` |
+| `/legal/privacy/` | есть; реквизиты и срок хранения ⏳ | [www/legal/privacy/index.html](../www/legal/privacy/index.html) | футер и согласие в форме |
+| 404 | отсутствует | — | неверные URL обрабатывает хостинг без отдельной страницы сайта |
 
-## Рёбра переходов (все `<a href>` сайта)
+## Рёбра переходов
 
-Проверка: `grep -rn "href" site/src/pages site/src/layouts`
+Проверка: `grep -rn "href" www --include=index.html`.
 
-| Откуда | Куда | Где |
+| Откуда | Куда | Файл |
 |---|---|---|
-| Хедер любой страницы | лого → `/`; «Услуги»; «Контакты»; телефон (tel: phoneHref) | `BaseLayout.astro`:18-19,43,53,61 |
-| Хедер CTA | `/contacts/` | `BaseLayout.astro`:67 |
-| Футер | `/services/`, `/contacts/`, `/legal/privacy/` | `BaseLayout.astro`:88-91 |
-| Главная | `/contacts/` (:83, :178, :205); `/services/` (:86, :103); `/services/[line]/` (:171); tel (:208) | `index.astro` |
-| `/services/` | `/services/[line]/` — карточка направления | `services/index.astro`:41 |
-| `/services/[line]/` | якоря `#{service.slug}` внутри страницы (навигатор «Что вы ищете?») | `\[line\]/index.astro`:49 |
-| `/services/[line]/` | `/contacts/`: шапочный CTA :35 и CTA каждой услуги :69 | `\[line\]/index.astro` |
-| `/contacts/` | tel (phoneHref) | `contacts.astro`:29 |
-| `/portfolio/` | нет исходящих ссылок | `portfolio/index.astro` |
+| Хедер любой страницы | логотип → `/`; «Услуги» → `/services/`; «Контакты» и CTA → `/contacts/`; телефон → `tel:` | общий хедер в каждом из 16 HTML |
+| Футер любой страницы | `/services/`, `/contacts/`, `/legal/privacy/` | общий футер в каждом из 16 HTML |
+| Главная | `/contacts/`, `/services/`, обе страницы направлений, `tel:` | [www/index.html](../www/index.html) |
+| `/services/` | обе страницы направлений | [www/services/index.html](../www/services/index.html) |
+| Страница направления | якоря услуг, отдельные страницы услуг, `/contacts/` | [Электромонтаж](../www/services/elektromontazh/index.html), [Умный дом](../www/services/umniy-dom/index.html) |
+| Страница услуги | родительское направление через «Все услуги направления»; `/contacts/` через CTA | пример: [razvodka-elektriki/index.html](../www/services/elektromontazh/razvodka-elektriki/index.html) |
+| `/contacts/` | `tel:`, `/legal/privacy/` из чекбокса согласия | [www/contacts/index.html](../www/contacts/index.html) |
+| `/portfolio/` | стандартные хедер/футер; отдельных кейсов и фильтра нет | [www/portfolio/index.html](../www/portfolio/index.html) |
 
-Проверка сироты: `grep -rn "portfolio" www/index.html` — ожидаемо пусто (осознанное исключение, см. § Разрывы).
+Проверка осознанной сироты: `grep -rn 'href="/portfolio/"' www --include=index.html` — ожидаемо пусто.
 
-## Состояния формы заявки (`ContactForm.astro`)
+## Состояния формы заявки
 
-Контракт (поля, honeypot, rate-limit, доставка, 400/502) — скилл `ssq-form-cgi`; ниже только **состояния UI**. Проверка: `form.spec.ts` + чек-лист «Форма» [qa.md](qa.md).
+Реализация — форма и инлайн-`<script>` в [www/contacts/index.html](../www/contacts/index.html):1-2. Контракт полей, honeypot, rate-limit, доставки и кодов 400/502 — [ssq-form-cgi](../.claude/skills/ssq-form-cgi/SKILL.md); ниже только фактические состояния UI. Проверка — [qa.md](qa.md), раздел «Форма», и прод-смок из [security-checklist.md](security-checklist.md).
 
-| Состояние | Триггер | Поведение | Код |
+| Состояние | Триггер | Фактическое поведение | Привязка к HTML/JS |
 |---|---|---|---|
-| idle | открытие / после reset | форма пуста, статус скрыт | `#contact-status hidden` (`ContactForm.astro`:165) |
-| ошибка поля | submit с пустым именем/телефоном или неверным номером РФ | под полем текст ошибки, `aria-invalid`, фокус на первую ошибку; запрос не отправляется | валидаторы :207-219, setError :194-205, фокус :264 |
-| повторная валидация | ввод в отмеченном ошибкой поле | подсветка снимается, как только поле стало валидным | revalidate :221-233 |
-| ошибка согласия | чекбокс не отмечен | текст под согласием; снимается при чек-изменении | :260-263, :231-233 |
-| sending | валидация пройдена | кнопка disabled, стрелка-карман → «…», статус скрыт | :267-270 |
-| ok | `response.ok && data.ok` | `form.reset()`, снятие ошибок, подтверждение в `role=status` | :289-293 |
-| серверная ошибка | response не ok / `data.error` | текст эндпоинта (например rate-limit) или общий текст + телефон как альтернативный канал | :294-301 |
-| сетевой отказ | fetch бросил | тот же общий текст + телефон; «тихая потеря» исключена | :302-304 |
-| возврат к idle | finally | кнопка разблокирована, стрелка пуста | :305-308 |
-
-Длина комментария ограничена клиентским maxlength (см. файл, поиск `maxlength`); серверные лимиты — контрактом `ssq-form-cgi`.
+| idle | первое открытие | поля пусты, статус скрыт | `#contact-status[hidden]` |
+| ошибка поля | submit с пустым именем/телефоном или неверным номером РФ | текст под полем, `aria-invalid=true`, фокус на первой ошибке; запрос не отправляется | `[data-error-for]`, валидаторы имени и телефона |
+| повторная валидация | ввод в поле с `aria-invalid=true` | ошибка снимается, когда поле стало валидным | обработчик `input` |
+| ошибка согласия | чекбокс не отмечен | текст под согласием; снимается при отметке | `#contact-consent-error`, обработчик `change` |
+| sending | клиентская валидация пройдена | кнопка `disabled`, стрелка заменяется на `…`, статус скрыт | обработчик `submit` |
+| ok | HTTP успех и `data.ok === true` | `form.reset()`, ошибки очищены, показано подтверждение | `#contact-status[role=status]` |
+| серверная ошибка | HTTP не успешен или ответ содержит `data.error` | текст сервера либо общий текст + `tel:`; успех не показывается | ветка `else` после `fetch` |
+| сетевой отказ | `fetch` бросил исключение | общий текст + `tel:` из `data-phone`/`data-phone-href` | `catch` |
+| завершение запроса | любой исход после отправки | кнопка снова доступна, стрелка `→`; показанный статус сохраняется | `finally` |
 
 ## Разрывы пути пользователя (факты, решения — за владельцем)
 
-Проверка раздела: `find www -name "index.html" | sort` + `grep -rn "href" www --include=index.html`
+Проверка: `find www -name "index.html" | sort` + `grep -rn "href" www --include=index.html`.
 
-1. **Нет обратного ребра «назад к направлениям»** со страницы `[line]` на `/services/` — выход только через хедер и браузер назад. Эвристика навигации (скилл `ssq-usability-heuristics`, свобода и контроль): breadcrumb или «Все услуги направления» в подвале страницы.
-2. **404-страница — Astro default**, без навигации к сервисам (нет ссылки на `/services/` с неё). Замечание: конвенция (`ssq-astro-conventions`) требует оформленную `/404` — расхождение каркаса с его же правилами, к фиксации в отдельной задаче.
+1. **Нет отдельного ребра «все направления»** на страницах направлений: переход на `/services/` доступен через общий хедер/футер, но не через контекстный breadcrumb. Для отдельных страниц услуг обратное ребро к родительскому направлению есть.
+2. **404-страница отсутствует.** Пользователь неверного URL не получает фирменную навигацию к услугам и контактам; долг зафиксирован в [how-site-works.md](how-site-works.md).
+3. **Политика ПДн содержит незаполненные реквизиты, email и срок хранения.** До их заполнения форма не проходит юридический релизный гейт [security-checklist.md](security-checklist.md).
 
-**Осознанные исключения (решения владельца, не дефекты):**
-- `/portfolio/` вне навигации и с `noindex` — решение 2026-11-17 (вплоть до реальных фото; в шапке `portfolio/index.astro`). При появлении фото: встроить по v1.1-плану из § «Планы».
+**Осознанное исключение, не дефект:**
+- `/portfolio/` вне навигации и с `noindex, nofollow` — решение владельца 2026-11-17 до публикации реальных фото. Страница имеет стандартные хедер/футер, но другие страницы на неё не ссылаются.
 
 ## ⏳ Планы, меняющие карту
 
 | План | Источник | Эффект на карту |
 |---|---|---|
-| Уровень `[service]`-страниц | фаза 01, [01-PATTERNS.md](../.planning/phases/01-dannye-i-karkas-uslug/01-PATTERNS.md) | новый экран + ребро якорь→страница или `[line]`→`[service]` |
-| Расширение списка услуг | `site/src/data/services/*.json` | новые якоря на `[line]`-страницах: карта не меняется |
-| Портфолио/кейсы в пути заявки | ROADMAP v1.1 | ребро Главная/Услуги → Кейс → Контакты |
+| Новое направление или услуга | [product.md](product.md) + [ADR-003](adr/ADR-003-static-website-no-build.md) | ручное создание HTML, новые экраны и ссылки; после правки обновить эту карту |
+| Портфолио/кейсы в пути заявки | [.planning/ROADMAP.md](../.planning/ROADMAP.md) | ребро Главная/Услуги → Кейс → Контакты; снять осознанное исключение только по решению владельца |
+| Фирменная 404 | разрыв №2 выше | новый экран и рёбра к `/services/` и `/contacts/` |
 
-**Дата и фактура:** составлено 2026-11-18 по коду ветки `redesign/solstice`; все `file:line` — фактические позиции строк, сместились — проверять командами разделов, а не номерами строк.
+**Дата и фактура:** актуализировано 2026-12-17 по 16 HTML-файлам в `www/`; историческая карта каркаса от 2026-11-18 замещена фактическими файлами, ссылками и селекторами текущего сайта.

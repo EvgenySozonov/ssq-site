@@ -14,11 +14,11 @@
 
 - Тема — **AYOCIN** (cream/espresso, Manrope 400/500 + Azeret Mono для цифр).
   Канон правил — [design-system/guidelines.md](../design-system/guidelines.md)
-  (пометки: «Systemia = наш Manrope», wash-цвета — только широкими бандла).
+  (пометки: «Systemia = наш Manrope», wash-цвета — только широкими бандами).
 - Токены: с 2026-12-11 источник — DTCG ([ADR-006](ADR-006-design-os.md));
   роли и a11y-адаптации (muted/danger затемнены ради AA) —
   [design-system/tokens.md](../design-system/tokens.md).
-- Доки разнесены по слоям без дублей: значения → `www/styles/tokens.css`
+- Доки разнесены по слоям без дублей: значения → [`www/styles/tokens.css`](../../www/styles/tokens.css)
   (генерируемый), роли → tokens.md, правила → guidelines.md, эталоны →
   [design-system/patterns.md](../design-system/patterns.md); единая дверь —
   [design-system/index.md](../design-system/index.md).

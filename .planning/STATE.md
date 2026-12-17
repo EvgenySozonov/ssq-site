@@ -1,14 +1,14 @@
 ---
 gsd_state_version: "1.0"
 milestone: v1.0
-milestone_name: (v1.1 и далее — будущие фазы)
+milestone_name: Первый релиз — статический сайт v1.0 (v1.1 и далее — будущие фазы)
 current_phase: 1
 current_phase_name: Данные и каркас услуг
-status: executing
-stopped_at: (продолжение 2026-11-29 — планы 01-01…01-03 выполнены, human-check в end-of-phase UAT)
-last_updated: "2026-11-29T20:55:00.000Z"
-last_activity: 2026-11-29
-last_activity_desc: фаза 1 — сверка планов с кодом, дозаполнение контрактного слоя/данных/страниц (SUMMARY 01-01…01-03)
+status: pending
+stopped_at: планов 01-01…01-03 исполнено 3/3 на снятом Astro-каркасе; human-check/UAT не закрыт
+last_updated: "2026-12-17T11:26:34.000Z"
+last_activity: 2026-12-17
+last_activity_desc: актуализация planning-контракта под статический каркас (ADR-003); Phase 1 — перепланирование
 state_head: ccb70351ad2556b6964aca507472aabf04a2f2b5
 progress:
   total_phases: 4
@@ -34,36 +34,26 @@ progress:
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-10-27)
+See: .planning/PROJECT.md (updated 2026-12-17)
 
 **Core value:** Многостраничный сайт «Умного квадрата», продающий премиальность и доставляющий заявки в Telegram — без заглушек, с гейтом 152-ФЗ, готовый к выкату на Beget.
-**Current focus:** Phase 1 — Данные и каркас услуг
+**Current focus:** Phase 1 — Данные и каркас услуг (перепланирование под статический каркас ADR-003)
 
 ## Current Position
 
-Phase: 1 (Данные и каркас услуг) — READY TO EXECUTE
-Plan: 0 of TBD in current phase
-Status: Ready to execute
-Last activity: 2026-10-27 — роадмап создан из ingest-синтеза (6 v1-REQ, покрытие 6/6)
+Phase: 1 (Данные и каркас услуг) — PENDING / перепланирование
+Plans: 3 of 3 исполнено (Astro-каркас, снят 2026-12-09 — [docs/adr/ADR-003-static-website-no-build.md](../docs/adr/ADR-003-static-website-no-build.md))
+Status: pending — completed_phases 0
+Next action: перепланирование Phase 1 после [ADR-003](../docs/adr/ADR-003-static-website-no-build.md) (acceptance REQ-services-lines-hierarchy / REQ-growth-extensibility открыт в текущем каркасе; UAT по [docs/test-case.md](../docs/test-case.md) для текущих 16 страниц не проходил)
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [███░░░░░░░] 30% (3 of 3 планов Phase 1 исполнено, фаза не принята — 0 of 4 фаз)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
+- Total plans completed: 3 (история Astro-каркаса)
 - Average duration: —
 - Total execution time: —
-
-**By Phase:**
-
-| Phase | Plans | Total | Avg/Plan |
-|-------|-------|-------|----------|
-| - | - | - | - |
-
-**Recent Trend:**
-- Last 5 plans: —
-- Trend: —
 
 *Updated after each plan completion*
 
@@ -71,11 +61,11 @@ Progress: [░░░░░░░░░░] 0%
 
 ### Decisions
 
-Decisions are logged in PROJECT.md Key Decisions table.
-Recent decisions affecting current work:
+Decisions are logged in [docs/adr/](../docs/adr/) (архитектурные) и [docs/memory.md](../docs/memory.md) (не-архитектурные). Ключевые для текущей работы:
 
-- [Owner 2026-10-27] DEC-lines-contract: `lines.json` = `{ slug, title, tagline, order }`; accentColor отклонён; внесён в .planning/codebase/ARCHITECTURE.md 2026-10-28.
-- [Owner 2026-10-27] DEC-react-deferred: React вне первого релиза; калькулятор/фильтр — будущие фазы без React-инфраструктуры; внесён в .planning/codebase/ARCHITECTURE.md + docs/memory.md 2026-10-28.
+- [Owner 2026-12-09] ADR-003: каркас — статические HTML в `www/` без сборки; Astro снят; git-история не переписывается. Реализация Phase 1 (01-01…01-03) под Astro — superseded.
+- [Owner 2026-10-27] DEC-react-deferred: React вне первого релиза; действует.
+- [Owner 2026-10-27] DEC-lines-contract: `lines.json` — исторический (контракта нет в текущем каркасе, superseded ADR-003).
 
 ### Pending Todos
 
@@ -83,9 +73,9 @@ None yet.
 
 ### Blockers/Concerns
 
-- [Phase 1] Долги реализации: нет `lines.json`, zod `lib/data.ts`, гейта `npm test` (vitest); дрейф `site.json` (в коде name/phone/phoneHref/endpoint против спеки §4.6) — закрывается в Phase 1.
-- [Phase 2–3] Долги: `404.astro`, страницы релиза, SEO-база.
-- [Phase 4] Данные владельца — гейт фазы: реальные телефон/email/адрес/часы (телефон сейчас — плейсхолдер, часы придуманы как фоллбек), реквизиты ИП (ФИО/ИНН/ОГРНИП), токены Telegram-бота, включение CGI в панели Beget, DNS 301 smart-sq.ru; нет `deploy.sh`; `__pycache__` чистить из rsync.
+- [Phase 1] Acceptance REQ-services-lines-hierarchy и REQ-growth-extensibility не закрыт в текущем каркасе — требуется перепланирование; UAT 16 страниц текущей реализации не проходил.
+- [Phase 2–3] Долги: 404-страница, `/pricing/`, `/about/`, SEO-база.
+- [Phase 4] Данные владельца — гейт фазы: реальные телефон/email/адрес/часы, реквизиты ИП (ФИО/ИНН/ОГРНИП), токены Telegram-бота, включение CGI в панели Beget, DNS 301 smart-sq.ru; чистка `__pycache__`/`*.pyc` из rsync.
 
 ## Deferred Items
 
@@ -94,11 +84,11 @@ Items acknowledged and deferred at milestone close, most recent first:
 | Category | Item | Status | Deferred At | Milestone |
 |----------|------|--------|-------------|-----------|
 | Future phase | Фото объектов и «живой» hero (съёмка — владелец) | Planned | 2026-10-27 | v1.1 |
-| Future phase | Блог — контент (схемы/роуты готовит v1.0) | Planned | 2026-10-27 | v1.1 |
+| Future phase | Блог — контент (механизм решается новым ADR при появлении второго формата контента) | Planned | 2026-10-27 | v1.1 |
 | Future phase | Калькулятор и фильтр портфолио — без React-инфраструктуры | Planned | 2026-10-27 | v1.1+ |
 
 ## Session Continuity
 
-Last session: 2026-10-29T19:43:15.265Z
-Stopped at: context exhaustion at 96% (2026-10-29)
-Resume file: .planning/phases/01-dannye-i-karkas-uslug/01-CONTEXT.md
+Last session: 2026-12-17
+Stopped at: planning-контракт актуализирован под статический каркас (Phase 1 pending, перепланирование)
+Resume file: .planning/ROADMAP.md

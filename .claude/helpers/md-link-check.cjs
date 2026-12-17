@@ -6,15 +6,49 @@
  *
  * Использование:
  *   node .claude/helpers/md-link-check.cjs            # файл из stdin-JSON хука PostToolUse
- *   node .claude/helpers/md-link-check.cjs <file.md>  # вручную, один или несколько файлов
- * Вывод — только предупреждения; exit 0 (не блокирует правку).
+ *   node .claude/helpers/md-link-check.cjs [--root <dir>] [--strict] [files...]
+ * Вывод — только предупреждения; по умолчанию exit 0, с --strict exit 1 при findings.
  */
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 
-function getTargets() {
-  const argv = process.argv.slice(2).filter((a) => !a.startsWith("--"));
-  if (argv.length > 0) return argv;
+function getCliOptions() {
+  const options = { files: [], rootArg: null, strict: false };
+  const argv = process.argv.slice(2);
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === "--strict") {
+      options.strict = true;
+    } else if (argv[i] === "--root") {
+      options.rootArg = argv[i + 1] || null;
+      i += 1;
+    } else if (!argv[i].startsWith("--")) {
+      options.files.push(argv[i]);
+    }
+  }
+  return options;
+}
+
+function resolveRoot(rootArg) {
+  if (rootArg) return path.resolve(rootArg);
+  if (process.env.CLAUDE_PROJECT_DIR) {
+    return path.resolve(process.env.CLAUDE_PROJECT_DIR);
+  }
+  try {
+    const gitRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
+      cwd: process.cwd(),
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    if (gitRoot) return gitRoot;
+  } catch {
+    // Вне git-репозитория используется текущий каталог.
+  }
+  return process.cwd();
+}
+
+function getTargets(files) {
+  if (files.length > 0) return files;
   try {
     const raw = fs.readFileSync(0, "utf8");
     if (!raw.trim()) return [];
@@ -30,7 +64,9 @@ function getTargets() {
   }
 }
 
-const targets = getTargets().filter((f) => f.endsWith(".md"));
+const cli = getCliOptions();
+const root = resolveRoot(cli.rootArg);
+const targets = getTargets(cli.files).filter((f) => f.endsWith(".md"));
 
 function escRe(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -77,12 +113,13 @@ for (const file of targets) {
     // (б) неактивные бэктик-рефы на существующие файлы
     for (const m of line.matchAll(/`([^`\n]{3,200})`/g)) {
       const tok = m[1].trim();
-      if (/[\s*|]/.test(tok)) continue; // команды, глоб-и другое
-      if (!/\.(md|ts|tsx|astro|json|py|cjs|mjs|sh)$/.test(tok)) continue;
+      if (/[\s*?|[\]{}]/.test(tok)) continue; // команды, глоб-и другое
       if (/^(grep|find|ls|cat|sed|npm|node|python3?|npx|trail|astro|git|curl|rsync|ssh)\b/.test(tok)) continue;
-      const resolved = path.resolve(dir, tok);
-      if (!fs.existsSync(resolved)) continue;
-      if (!fs.statSync(resolved).isFile()) continue;
+      const candidates = [path.resolve(dir, tok), path.resolve(root, tok)];
+      const resolved = candidates.find(
+        (candidate) => fs.existsSync(candidate) && fs.statSync(candidate).isFile()
+      );
+      if (!resolved) continue;
       // уже внутри активной ссылки на этой строке?
       const base = path.basename(tok).replace(/[\][%]/g, "");
       const sameLink = new RegExp(
@@ -101,4 +138,4 @@ if (findings.length) {
   console.log("[md-link-check] замечания:");
   for (const f of findings) console.log("  " + f);
 }
-process.exit(0);
+process.exitCode = cli.strict && findings.length > 0 ? 1 : 0;

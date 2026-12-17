@@ -5,8 +5,9 @@ description: "Деплой SSQ-site на Beget Shared: rsync www/ по SSH, от
 
 # Деплой SSQ-site на Beget Shared
 
-Источники решений: `docs/specs/ssq-site-stack-design.md` (§6.2, §8) и
-`docs/memory.md` (запись 2026-12-09 — снятие Astro, сайт = статика `www/`).
+Источники решений: [ADR-001](../../../docs/adr/ADR-001-beget-hosting-rsync-deploy.md) (Beget Shared,
+rsync-деплой) и [ADR-003](../../../docs/adr/ADR-003-static-website-no-build.md) (снятие Astro,
+сайт = статика `www/`).
 Структура и карта страниц — [docs/how-site-works.md](../../../docs/how-site-works.md).
 
 ## Целевая модель
@@ -19,6 +20,13 @@ Beget Shared не умеет Node в рантайме → в проде стат
 ## Пайплайн выката
 
 `rsync www/` по SSH → корень сайта (включая `cgi-bin/contact.py` и `.htaccess`).
+Обязательные исключения — Python bytecode CGI не выкатывается:
+
+```bash
+rsync -az --delete --backup --backup-dir="$HOME/releases/backup-$(date +%s)" \
+  --exclude='__pycache__/' --exclude='*.pyc' \
+  www/ user@server:public_html/
+```
 CGI для `.py` в панели Beget был включён при первом выкате формы; повторная
 настройка не нужна.
 
@@ -28,12 +36,12 @@ CGI для `.py` в панели Beget был включён при первом
    внутренние ссылки живые — чек-лист [docs/qa.md](../../../docs/qa.md) зелёный.
 2. Хедер/футер идентичны во всех правленых страницах.
 3. Форма не выкатывается без политики ПДн и реквизитов ИП (152-ФЗ) — правило
-   спеки §6.3; политика на `/legal/privacy/`, форма ссылается, чекбокс обязателен.
+   [docs/security-checklist.md](../../../docs/security-checklist.md); политика на `/legal/privacy/`, форма ссылается, чекбокс обязателен.
 4. claude-security:scan перед релизом; CONFIRMED-находки = блокер.
 
 ## Секреты
 
-- Никогда не коммитить `.env` — только `.env.example`. (Правило CLAUDE.md.)
+- Никогда не коммитить `.env` — только [.env.example](../../../.env.example). (Правило CLAUDE.md.)
 - Прод-секреты — в `/home/<user>/.env-ssq` вне docroot; путь задаёт
   `SSQ_ENV_PATH`; переменные окружения имеют приоритет над файлом.
 - rsync секретный файл не трогает — создаётся вручную один раз.
@@ -46,7 +54,7 @@ CGI для `.py` в панели Beget был включён при первом
 ([www/cgi-bin/contact.py](../../../www/cgi-bin/contact.py) + `.htaccess` с
 `AddHandler cgi-script .py` + `ExecCGI`). Полный контракт эндпоинта
 (валидация, honeypot, rate-limit, доставка в Telegram, 400/502) — в скилле
-`.claude/skills/ssq-form-cgi/SKILL.md`.
+[ssq-form-cgi](../ssq-form-cgi/SKILL.md).
 
 ## Откат (rollback)
 
@@ -58,7 +66,6 @@ CGI для `.py` в панели Beget был включён при первом
 
 ## После выката — smoke-тест из прода
 
-- Тестовая заявка через форму из прода реально доходит до Telegram (спека §9,
-  [test-case.md](../../../docs/test-case.md)). Сбой доставки виден сразу:
+- Тестовая заявка через форму из прода реально доходит до Telegram ([docs/test-case.md](../../../docs/test-case.md)). Сбой доставки виден сразу:
   эндпоинт отвечает честным `502 {ok:false}`, а не маскирует успех.
 - `smart-sq.ru` отвечает 301-редиректом на smart-square.ru.

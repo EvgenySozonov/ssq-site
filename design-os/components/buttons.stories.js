@@ -3,7 +3,7 @@
 // Эталон: www/contacts/index.html (.btn-primary), www/index.html (.btn-light).
 
 const primary = (label) => `
-  <a href="#" class="btn btn-primary">${label}<span class="btn-arrow" aria-hidden="true">→</span></a>
+  <a href="#" class="btn btn-primary">${label}</a>
 `;
 
 export default {

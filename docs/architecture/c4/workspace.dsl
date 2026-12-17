@@ -7,7 +7,8 @@ workspace {
     po = person "Владелец компании (PO)" "Получает заявки в Telegram, правит контент через git"
 
     ssq = softwareSystem "Сайт «Умный квадрат»" {
-      static = container "Статические страницы" "Astro SSG: маршруты из lines.json, коллекции MDX, JSON-данные" "HTML/CSS/TS"
+      static = container "Статические страницы" "16 собранных HTML-страниц в www/: правка файла = правка сайта, сборки нет (ADR-003)" "HTML/CSS (без сборки)"
+      tokens = container "Design OS (токены)" "DTCG JSON → Style Dictionary → сгенерированный www/styles/tokens.css, 5 линтеров-гейтов (ADR-006)" "DTCG JSON + npm (dev-only)"
       form = container "contact.py" "CGI-эндпоинт формы: валидация, honeypot, rate-limit, доставка в Telegram" "Python 3 stdlib"
     }
 
@@ -18,8 +19,9 @@ workspace {
     visitor -> form "POST заявки (JSON)" "HTTPS"
     form -> tg "sendMessage — заявка" "HTTPS, таймаут 5 с"
     form -> form "Внутренние проверки: honeypot, валидация, rate-limit" "локально"
-    po -> static "git push (контент: JSON/MDX)" "HTTPS"
-    po -> static "rsync-деплой dist/ (deploy.sh)" "SSH"
+    po -> tokens "npm run tokens:build / tokens:deploy (изменение токенов)" "локально"
+    po -> static "git push (контент: HTML)" "HTTPS"
+    po -> static "rsync-деплой www/ по SSH" "SSH"
 
     deploymentEnvironment "Production" {
       beget = deploymentNode "Beget Shared" "Apache + CGI, docroot фиксирован" {
@@ -31,8 +33,9 @@ workspace {
     }
 
     deploymentEnvironment "DeployPipeline" {
-      mac = deploymentNode "MacBook владельца" "Node 24, npm" {
+      mac = deploymentNode "MacBook владельца" "без сборки: правка файла = правка сайта; rsync по SSH; Node/npm — только dev-only для Design OS" {
         ci_build = containerInstance static
+        ci_tokens = containerInstance tokens
       }
       ghn = deploymentNode "GitHub" {
         repo = infrastructureNode "ssq-site (private)" "main" "репозиторий"
@@ -42,7 +45,7 @@ workspace {
         docroot = infrastructureNode "public_html" "статика + cgi-bin/" "docroot"
       }
       ci_build -> repo "git push"
-      ci_build -> docroot "deploy.sh: rsync -az --delete --backup"
+      ci_build -> docroot "rsync -az --delete --backup www/"
       ci_build -> rel "снимок предыдущей версии"
     }
   }
@@ -57,7 +60,7 @@ workspace {
     container ssq "Containers" {
       include *
       autolayout
-      description "Контейнеры сайта: статика и CGI"
+      description "Контейнеры сайта: статика www/, Design OS токены и CGI"
     }
 
     dynamic ssq "FormFlow" {

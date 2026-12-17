@@ -30,7 +30,7 @@ Style Dictionary  (styledictionary.com; в 2025 де-Amazonизирован)
 | Токен-репозиторий | `design-os/tokens/*.json` + git |
 | Парсер DTCG ($value/$type, aliases) | Style Dictionary, `usesDtcg: true` |
 | Именование (camelCase → --css-names) | transform `name/kebab` + собственный сегментный хак в formatter |
-| Генерация артефактов | `tokens:build` → `build/tokens.css` → `tokens:deploy` |
+| Генерация артефактов | `tokens:build` → [[`build/tokens.css`](build/tokens.css)](build/tokens.css) → `tokens:deploy` |
 | Примитивы ≠ семантика | `primitive.color.json` (сырое) → `semantic.json` (роли через aliases) |
 | Идемпотентность | lint-tokens: два прогона байт-в-байт |
 | Гон между Figma и кодом | у нас канон = код; у Figma-команд канон = Figma, и это их главный источник боли |

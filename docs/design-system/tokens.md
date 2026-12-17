@@ -51,7 +51,7 @@ Gradient — в коде сайта токенов нет (не реализов
 
 Подключение — `<link>` Google Fonts в head каждой страницы + preconnect.
 Строго не `@import` в CSS: каркас Tailwind v4 глотал внешние `@import` при
-сборке, Manrope терялся в проде (запись 2026-12-01 в [../memory.md](../memory.md)).
+сборке, Manrope терялся в проде (механика — в [ADR-006](../adr/ADR-006-design-os.md)).
 
 ## Макет
 

@@ -19,7 +19,7 @@ CRV на старте нет; заявки должны реально дост�
   эндпоинт живёт в репо ([www/cgi-bin/contact.py](../../www/cgi-bin/contact.py))
   и уходит в деплой вместе с `www/`.
 - Секреты: `/home/<user>/.env-ssq` вне docroot (путь задаёт `SSQ_ENV_PATH`,
-  env-vars приоритетнее); в git не попадают никогда — только `.env.example`.
+  env-vars приоритетнее); в git не попадают никогда — только [`.env.example`](../../.env.example).
 - Полный контракт формы (поля, honeypot, rate-limit, 400/502) — скилл
   ssq-form-cgi; безопасность — [ADR-004](ADR-004-form-cgi-security.md).
 

@@ -59,4 +59,4 @@
 - zod: спецификация §4.1 и Task 2 описывают zod-схемы; в site/src/ отсутствует `lib/data.ts` и `from 'zod'` нигде не импортируется (Task 2 не завершён).
 - site.json: см. SCH-sitejson — ключи кода расходятся с контрактом спецификации §4.6.
 - Отсутствуют: `deploy.sh`, `404.astro`, `src/content/` (коллекции), `src/data/services/lines.json`, `/legal/privacy/` — согласуется с открытыми долгами отчёта приёмки и непройденными шагами плана.
-- Есть: `site/.nvmrc` = 24; engines `>=22.22.0` — соответствует ADR 2026-10-18; `.env.example` на месте; tokens.css + global.css на месте; e2e/unittest-инфраструктура на месте.
+- Есть: `site/.nvmrc` = 24; engines `>=22.22.0` — соответствует ADR 2026-10-18; [`.env.example`](../../.env.example) на месте; tokens.css + global.css на месте; e2e/unittest-инфраструктура на месте.

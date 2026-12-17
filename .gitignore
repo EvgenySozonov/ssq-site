@@ -1,11 +1,12 @@
-# graft's local graph cache — regenerable, not committed (run `graft build`).
-/graft/
-
 # superpowers brainstorm artifacts
 /.superpowers/
 
-# secrets
+# secrets — коммитить только публичные шаблоны
 .env
+.env.*
+!.env.example
+!.env.sample
+.env-ssq
 
 # python bytecode артефакты CGI
 www/cgi-bin/__pycache__/

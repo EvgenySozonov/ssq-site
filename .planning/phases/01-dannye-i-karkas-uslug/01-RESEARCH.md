@@ -375,7 +375,7 @@ export function priceLabel(priceFrom: number | undefined): string {
 ```ts
 /**
  * Слой данных: zod-схемы + инварианты JSON-контрактов.
- * Контракты: docs/specs/ssq-site-stack-design.md §4.1–§4.5 (lines.json, услуги, pricing.json);
+ * Контракты: [`docs/specs/ssq-site-stack-design.md`](../../../docs/specs/ssq-site-stack-design.md) §4.1–§4.5 (lines.json, услуги, pricing.json);
  * тест добавляемости — §3 (test-case.md шаг 1).
  * Решение: React-острова вне v1.0 (DEC-react-deferred), ноль JS на клиенте.
  */
@@ -670,7 +670,7 @@ describe("priceLabel (D-04/D-06/D-07)", () => {
 
 ### Primary (HIGH confidence)
 - Локальная код-база (Read): `site/package.json:8-25` (scripts, deps), `site/src/data/site.json:1-6`, `site/src/pages/contacts.astro` (хардкод часов/региона), `site/src/components/ContactForm.astro:8-18` (паттерн data-атрибутов), `site/src/layouts/BaseLayout.astro`, `site/tsconfig.json`, `site/astro.config.mjs`, `node_modules/astro/tsconfigs/base.json` (resolveJsonModule, verbatimModuleSyntax)
-- Спека и доки проекта: `docs/specs/ssq-site-stack-design.md` §3, §4.1–4.6, §9; `.planning/codebase/ARCHITECTURE.md`, `.planning/codebase/CONVENTIONS.md`, `.claude/skills/ssq-astro-conventions/SKILL.md`, `.claude/skills/ssq-typescript-strict/SKILL.md`, `.planning/ROADMAP.md` (Phase 1 details), `docs/test-case.md` шаг 1, `docs/design.md`, `docs/content/strategy.md`
+- Спека и доки проекта: docs/specs/ssq-site-stack-design.md §3, §4.1–4.6, §9; [`.planning/codebase/ARCHITECTURE.md`](../../codebase/ARCHITECTURE.md), [`.planning/codebase/CONVENTIONS.md`](../../codebase/CONVENTIONS.md), `.claude/skills/ssq-astro-conventions/SKILL.md`, `.claude/skills/ssq-typescript-strict/SKILL.md`, [`.planning/ROADMAP.md`](../../ROADMAP.md) (Phase 1 details), [`docs/test-case.md`](../../../docs/test-case.md) шаг 1, `docs/design.md`, [`docs/content/strategy.md`](../../../docs/content/strategy.md)
 - Context7 `/withastro/docs`: routing-reference (getStaticPaths, params, isolated scope, invalid-route-param), guides/imports (import.meta.glob, eager, generic), guides/content-collections (file() loader, id), guides/testing (getViteConfig, node-environment, upgrade-to/v6), upgrade-to/v5 (Astro.glob → import.meta.glob)
 - Context7 `/llmstxt/zod_dev_llms-full_txt`: superRefine/UniqueStringArray, error-customization, zod v4 changelog (ctx.path), ZodMini .check()
 - npm registry: `npm view zod version` → 4.6.7; `npm view vitest version` → 5.0.5; `npm ls zod` (транзитивная через astro@7.4.0, @eslint-react)

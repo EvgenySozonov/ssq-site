@@ -25,7 +25,7 @@ design-os/tokens/*.json          ← ИСТИНА в формате W3C DTCG
                                    — генерируется вместе со всеми; помечена don't-edit
 design-os/tokens/config.mjs      ← Style Dictionary конфиг
 → `npm run tokens:build` (в design-os/)
-→ www/styles/tokens.css          ← ГЕНЕРИРУЕМЫЙ артефакт (коммитится)
+→ [`www/styles/tokens.css`](../../www/styles/tokens.css)          ← ГЕНЕРИРУЕМЫЙ артефакт (коммитится)
 ```
 
 - Tailwind-механика обязана попадать в генерацию: utilities app.css читают
@@ -46,7 +46,7 @@ design-os/tokens/config.mjs      ← Style Dictionary конфиг
   обёртка `@layer theme {}`); порядок генерации детерминирован структурой
   DTCG-файлов (группировка по ролям), не сортировкой по имени.
 - `tokens.css` теряет статус «ручного источника»: правки значений — только в
-  DTCG, CSS регенерируется. `www/styles/app.css` остаётся рукописным
+  DTCG, CSS регенерируется. [`www/styles/app.css`](../../www/styles/app.css) остаётся рукописным
   (класс-слой не генерируется).
 - Миграция: единый ручной проход — DTCG-модель собирается ровно из текущих
   значений tokens.css (38 токенов + layout + механика), после миграции diff при
@@ -56,7 +56,7 @@ design-os/tokens/config.mjs      ← Style Dictionary конфиг
 
 - Storybook 8.6.19 (html-vite) в `design-os/`; `package.json` локальный, node_modules
   вне git; прод не трогается (www/ статичен как и был).
-- Превью историй подключает **те же** `www/styles/tokens.css` + `app.css` —
+- Превью историй подключает **те же** www/styles/tokens.css + `app.css` —
   сниппеты делят истину с прода, не дублируют стили. Файлы лежат за пределами
   project root сторибука → `viteFinal` добавляет `server.fs.allow` на корень
   репо (иначе Vite fs.strict отрежет ../www). Известный источник отладки —
@@ -83,10 +83,10 @@ design-os/lints/lint-adoption.py  ← % страниц, потребляющих
 
 ### Слой 3 — governance и манифест (educational, кроме os.json)
 
-- `design-os/os.json` — машиночитаемый манифест: пути истины, зоны, гейты,
+- [`design-os/os.json`](../../design-os/os.json) — машиночитаемый манифест: пути истины, зоны, гейты,
   agent-contract (какой файл для какой правки). Реально потребляется скиллом
   `ssq-design-system` и любыми агентами.
-- `design-os/governance/GOVERNANCE.md` — роли (Владелец = approver, агенты =
+- [`design-os/governance/GOVERNANCE.md`](../../design-os/governance/GOVERNANCE.md) — роли (Владелец = approver, агенты =
   исполнители), процесс правки токена → status: educational
 - `CHANGELOG.md` — semver дизайн-системы, старт `1.0.0` (реально ведётся)
 - `ADOPTION.md` — генерируемая метрика (реально)
@@ -113,7 +113,7 @@ design-os/lints/lint-adoption.py  ← % страниц, потребляющих
 
 ## Границы и риски
 
-- npm install (~200 МБ node_modules) — только в design-os/, в `.gitignore`;
+- npm install (~200 МБ node_modules) — только в design-os/, в [`.gitignore`](../../.gitignore);
   прод не затронут: rsync `www/` как был.
 - Storybook-сниппеты могут отстать от живых страниц → mitigated: lint-parity
   не проверяет сниппеты; в README помечено «сниппет — витрина, не истина».

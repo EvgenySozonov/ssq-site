@@ -16,8 +16,8 @@ export default {
 
 const field = (label, placeholder) => `
   <div style="max-width:280px;width:100%;">
-    <label style="display:block;font:500 12px/1.5 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-muted);">${label}</label>
-    <input type="text" placeholder="${placeholder}" style="width:100%;background:transparent;border:0;border-bottom:1px solid var(--color-line);border-radius:0;padding:10px 0;font:400 1rem var(--font-sans);color:var(--color-text);outline:none;" />
+    <label class="small-print" style="display:block;">${label}</label>
+    <input type="text" placeholder="${placeholder}" class="field" style="padding:10px 0;" />
   </div>
 `;
 

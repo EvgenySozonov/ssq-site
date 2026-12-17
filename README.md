@@ -10,7 +10,6 @@
 | [docs/product.md](docs/product.md)                                                                                 | Продукт: цели, аудитория, структура услуг по направлениям                        |
 | [.planning/codebase/ARCHITECTURE.md](.planning/codebase/ARCHITECTURE.md)                                           | Архитектура: карта маршрутов, данные, форма, деплой |
 | [docs/architecture/c4/](docs/architecture/c4/README.md)                                                            | C4-модель (Structurizr DSL): контекст, контейнеры, поток заявки, деплой          |
-| [docs/design-system/index.md](docs/design-system/index.md)                                                                                   | Дизайн-система: палитра, шрифты, композиция                                      |
 | [docs/ux-patterns.md](docs/ux-patterns.md)                                                                         | UX-карта: путь заявки, экраны и переходы, состояния формы, разрывы пути          |
 | [.planning/ROADMAP.md](.planning/ROADMAP.md)                                                                       | Порядок реализации (фазы v1.0/v1.1), GSD                                         |
 | [.planning/archive/plans/ssq-site-implementation-plan.md](.planning/archive/plans/ssq-site-implementation-plan.md) | Детальный план 13 шагов (архив, task-level детали)                               |
@@ -52,7 +51,7 @@
   - `ssq-deploy-beget` — выкат/откат на Beget: гейты, rsync, smoke-тест из прода.
   - (официальный) `webapp-testing` — Playwright-инструментарий браузера для проверок UI.
 - **Стек AI-среды**: Trail-code (`.trail/` — граф кода и learnings; поиск по коду — `trail ask`/`trail grep`), claude-mem (перекрёстная сессийная память и to-do-стейт), superpowers (процессные скиллы: brainstorm → план → test-first), GSD Core (фазовый workflow — см. выше), Playwright MCP (браузерные проверки).
-- **Гейты перед завершением любой правки** — ручные проверки из [docs/qa.md](docs/qa.md) (автоматических гейтов с 2026-12-09 нет).
+- **Гейты перед завершением любой правки** — пять линтеров Design OS (`cd design-os && npm run lint`, [ADR-008](docs/adr/ADR-008-quality-gates.md)) + ручные проверки из [docs/qa.md](docs/qa.md).
 
 ## Workflow (GSD Core)
 
@@ -67,9 +66,9 @@
 
 | Решение | Где решено и обосновано |
 |---|---|
-| Тема оформления (AYOCIN → Solstice, AA-адаптация токенов) | [memory.md](docs/memory.md) (2026-11-17); канон темы — [design-system/index.md](docs/design-system/index.md) |
+| Тема оформления («Ночная медь» → Solstice → AYOCIN, AA-адаптация токенов) | [ADR-005](docs/adr/ADR-005-design-system-ayocin.md); канон темы — [design-system/index.md](docs/design-system/index.md) |
 | Перенос приёмов из референс-досье GWI (8 приёмов) | [globalwaveintegration-reference.md](docs/references/globalwaveintegration-reference.md) |
-| Каркас направлений `lines.json` + zod-схемы | [01-CONTEXT.md](.planning/phases/01-dannye-i-karkas-uslug/01-CONTEXT.md) → [01-01-PLAN.md](.planning/phases/01-dannye-i-karkas-uslug/01-01-PLAN.md) |
+| Каркас направлений `lines.json` + zod-схемы (Astro-каркас, снят 2026-12-09) | [01-CONTEXT.md](.planning/phases/01-dannye-i-karkas-uslug/01-CONTEXT.md) → [01-01-PLAN.md](.planning/phases/01-dannye-i-karkas-uslug/01-01-PLAN.md) |
 | Контракт формы/CGI | скилл [ssq-form-cgi](.claude/skills/ssq-form-cgi/SKILL.md); решения — в 01-CONTEXT.md |
 
 ## Запуск для проверки

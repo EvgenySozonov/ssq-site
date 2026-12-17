@@ -9,7 +9,7 @@
 | Часть | Статус |
 |---|---|
 | Токен-пайплайн (DTCG → Style Dictionary → tokens.css) | работает |
-| Гейты lint-tokens / lint-visual / lint-parity / lint-adoption | работают |
+| Гейты lint-tokens / lint-visual / lint-parity / lint-adoption / lint-anatomy | работают |
 | adoption-метрика → governance/ADOPTION.md | генерируется |
 | os.json (манифест истины для агентов) | работает |
 | Storybook 8 (html-vite) со сниппетами prod-CSS | работает |
@@ -23,7 +23,7 @@ cd design-os
 npm install            # style-dictionary 5 + storybook 8.6.19 (dev-only, ~200 МБ)
 npm run tokens:build   # DTCG → build/tokens.css
 npm run tokens:deploy  # → www/styles/tokens.css (прод-артефакт)
-npm run lint           # 4 гейта; красный = правь источники, не артефакты
+npm run lint           # 5 гейтов; красный = правь источники, не артефакты
 npm run storybook      # витрина сниппетов на прод-CSS — localhost:6006
 ```
 
@@ -38,4 +38,4 @@ npm run storybook      # витрина сниппетов на прод-CSS —
 ## Манифест для агентов
 
 [os.json](os.json) — машиночитаемая истина: пути, гейты, agent contract,
-forbidden-паттерны. Валидируется `lints/lint-tokens.py` при каждом прогоне.
+forbidden-паттерны. Валидируется lint-tokens ([lints/lint-tokens.py](lints/lint-tokens.py)) при каждом прогоне.

@@ -1,15 +1,15 @@
 # Дизайн-система SSQ (AYOCIN) — обзор
 
 Структура, каноничность, методология. Тема — AYOCIN (актуальна с 2026-12-01;
-до неё Solstice 2026-11-18, до него «Ночная медь»). Полный лог решений —
-[../memory.md](../memory.md).
+до неё Solstice 2026-11-18, до него «Ночная медь»). Архитектурные решения —
+[../adr/](../adr/) (ADR-001…010), не-архитектурные — [../memory.md](../memory.md).
 
 ## Карта и каноничность
 
 | Файл | Что здесь | Что НЕ здесь |
 |---|---|---|
 | [../../design-os/tokens/](../../design-os/tokens/) | **источник значений** (DTCG JSON, правки здесь) | роли, приёмы |
-| [../../www/styles/tokens.css](../../www/styles/tokens.css) | сгенерированные значения (Style Dictionary) | правки от руки, роли |
+| [../../[`www/styles/tokens.css`](../../www/styles/tokens.css)](../../www/styles/tokens.css) | сгенерированные значения (Style Dictionary) | правки от руки, роли |
 | [tokens.md](tokens.md) | роли токенов, a11y, адаптации от референса | значения (ссылка), приёмы |
 | [guidelines.md](guidelines.md) | видение AYOCIN, компоненты референса, Do/Don't, imagery | наши токены, паттерны сайта |
 | [patterns.md](patterns.md) | эталоны паттернов сайта (файл + критерий сверки) | токены, приёмы |
@@ -22,9 +22,9 @@ patterns.md; всё остальное — указатели.
 
 ## Как устроен код-слой (с 2026-12-11 — генерируемый)
 
-- `www/styles/tokens.css` — **сгенерированный артефакт** (Style Dictionary 5,
+- www/styles/tokens.css — **сгенерированный артефакт** (Style Dictionary 5,
   W3C DTCG); истина значений — `design-os/tokens/*.json`; НЕ редактировать от руки
-- `www/styles/app.css` — utility-слой Tailwind + класс-слой AYOCIN
+- [`www/styles/app.css`](../../www/styles/app.css) — utility-слой Tailwind + класс-слой AYOCIN
   (`.card`, `.price-row`, `.band-*`, `.field`); подключает токены
   `@import "./tokens.css"` FIRST
 - 16 страниц подключают `/styles/app.css`
@@ -61,8 +61,8 @@ governance/версионирование/Figma. AYOCIN соответствуе
 ## Design OS
 
 Полный индустриальный стек (учебный проект, 2026-12-11): токен-пайплайн DTCG →
-Style Dictionary → tokens.css, 4 линтера-гейта (qa.md п. 5), Storybook-витрина
-на prod-CSS, governance/CHANGELOG, манифест для агентов `design-os/os.json`.
+Style Dictionary → tokens.css, 5 линтеров-гейтов (qa.md п. 5), Storybook-витрина
+на prod-CSS, governance/CHANGELOG, манифест для агентов [`design-os/os.json`](../../design-os/os.json).
 Вход — [../../design-os/README.md](../../design-os/README.md); учебный разбор
 Figma-пайплайна — [../../design-os/figma-flow.md](../../design-os/figma-flow.md).
 

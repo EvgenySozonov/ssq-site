@@ -5,7 +5,7 @@ Source doc: all from [docs/memory.md](../../docs/memory.md) (тип ADR, confide
 ## 2026-10-15: Старт с одностраничной визиткой на чистом HTML/CSS/JS
 - source: docs/memory.md
 - status: proposed
-- decision: Первый этап — одностраничник без сборки/фреймворков/git; тёмный премиум, референс интерьерной студии. Статус в тексте: выполнено, сохранено как референс `example/index.html`.
+- decision: Первый этап — одностраничник без сборки/фреймворков/git; тёмный премиум, референс интерьерной студии. Статус в тексте: выполнено, сохранено как референс [`example/index.html`](../../example/index.html).
 - scope: референс-визитка
 
 ## 2026-10-16: Мотивация нового стека — три драйвера
@@ -71,13 +71,13 @@ Source doc: all from [docs/memory.md](../../docs/memory.md) (тип ADR, confide
 ## 2026-10-17: C4-модель в Structurizr DSL; Docker принят для тулинга
 - source: docs/memory.md
 - status: proposed
-- decision: Structurizr DSL + Structurizr Lite (Docker) вместо Mermaid; Docker — только C4-тулинг, dev-runtime остаётся отложенным (`compose` отдельно). Модель: `docs/architecture/c4/workspace.dsl`, 5 видов (Context, Containers, FormFlow, Production, DeployPipeline).
+- decision: Structurizr DSL + Structurizr Lite (Docker) вместо Mermaid; Docker — только C4-тулинг, dev-runtime остаётся отложенным (`compose` отдельно). Модель: [`docs/architecture/c4/workspace.dsl`](../../docs/architecture/c4/workspace.dsl), 5 видов (Context, Containers, FormFlow, Production, DeployPipeline).
 - scope: архитектурная документация
 
 ## 2026-10-18: Режим permissions по умолчанию
 - source: docs/memory.md
 - status: proposed
-- decision: Политика в `.claude/settings.json`: allow — гейты качества + локальные git-операции; ask — `git push` (единственная публикующая операция); deny — доступ к `.env` и `rm -rf`. Осознанные компромиссы зафиксированы (обфускация секретов, `rm -r` без `-f`, `npm install` не в allow).
+- decision: Политика в [`.claude/settings.json`](../../.claude/settings.json): allow — гейты качества + локальные git-операции; ask — `git push` (единственная публикующая операция); deny — доступ к `.env` и `rm -rf`. Осознанные компромиссы зафиксированы (обфускация секретов, `rm -r` без `-f`, `npm install` не в allow).
 - scope: AI-среда, безопасность
 
 ## 2026-10-18: ESLint в каркасе (сразу, не «по болевому случаю»)

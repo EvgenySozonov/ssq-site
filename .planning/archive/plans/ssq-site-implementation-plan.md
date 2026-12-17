@@ -1,5 +1,9 @@
 # План реализации сайта «Умный квадрат» (первый релиз)
 
+> **Исторический Astro-план, не исполнять.** Реализация шла по планам Phase 1
+> (.planning/phases/01-…); Astro-каркас снят 2026-12-09 ([ADR-003](../../../docs/adr/ADR-003-static-website-no-build.md)),
+> действующий план — [.planning/ROADMAP.md](../../ROADMAP.md). Документ сохранён как исторический.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Многостраничный статический сайт с иерархией услуг «направление → услуга», реальной формой заявок (Python CGI → Telegram) и деплоем на Beget Shared.
@@ -8,7 +12,7 @@
 
 **Tech Stack:** Astro 5, TypeScript strict, Tailwind CSS v4, zod (сборка через Astro), React (остров), Python 3 stdlib (CGI на хостинге), rsync.
 
-**Spec:** `docs/specs/ssq-site-stack-design.md` (план ссылается на неё; тексты копирайта — `docs/content/strategy.md`, дизайн — `docs/design.md`).
+**Spec:** [`docs/specs/ssq-site-stack-design.md`](../../../docs/specs/ssq-site-stack-design.md) (план ссылается на неё; тексты копирайта — docs/content/strategy.md, дизайн — `docs/design.md`).
 
 ## Global Constraints
 
@@ -20,8 +24,8 @@
 - Честный копирайтинг (docs/content/strategy.md): никаких непроверяемых цифр; страницы без реальных данных показывают осмысленные формулировки, не нули и не «N лет».
 - Разметка копирует референс-дизайн: карточки `#17191d` с левым бордером 3px меди `#c9a15a`, нумерация `01/02/03` моно-шрифтом, логотип-метка `SSQ //`.
 - Каждая секция главной — отдельный компонент, данные из `site/src/data/`.
-- `.env` в git не попадает (в `.gitignore` уже есть). Коммиты — частые, по одному на задачу с проверенными шагами; каждая строка `git commit` завершается `-m "Co-Authored-By: Claude Code <noreply@anthropic.com>"`.
-- Репозиторий в корне проекта; Astro — в `site/`; референс `example/index.html` не трогаем. После Task 1 обновить `docs/architecture.md` (раздел «Структура»): `astro-pages/` → `site/`.
+- `.env` в git не попадает (в .gitignore уже есть). Коммиты — частые, по одному на задачу с проверенными шагами; каждая строка `git commit` завершается `-m "Co-Authored-By: Claude Code <noreply@anthropic.com>"`.
+- Репозиторий в корне проекта; Astro — в `site/`; референс [`example/index.html`](../../../example/index.html) не трогаем. После Task 1 обновить `docs/architecture.md` (раздел «Структура»): `astro-pages/` → `site/`.
 
 ## Review Focus
 
@@ -39,7 +43,7 @@
 
 **Files:**
 - Create: `site/package.json` (npm create), `site/astro.config.mjs`, `site/tsconfig.json`, `site/eslint.config.mjs`, `site/src/styles/tokens.css`, `site/src/styles/global.css`, `site/src/layouts/BaseLayout.astro`, `site/src/pages/index.astro` (заглушка), `site/.prettierrc.json`
-- Modify: `docs/architecture.md` (структура → `site/`), `.gitignore` (`site/node_modules/`, `site/dist/`, `site/.astro/`)
+- Modify: `docs/architecture.md` (структура → `site/`), [`.gitignore`](../../../.gitignore) (`site/node_modules/`, `site/dist/`, `site/.astro/`)
 
 **Interfaces:**
 - Produces: `BaseLayout.astro` с пропсами `{ title: string; description?: string; og?: boolean }` — им пользуются все следующие задачи; токены секции §5 спеки доступны как CSS-переменные (`--color-bg`, `--color-accent`, `--font-display`, `--font-mono` и т.д.).
@@ -286,7 +290,7 @@ git commit -m "feat: каркас Astro+Tailwind v4, токены, BaseLayout" -
 ]
 ```
 
-`site/src/data/pricing.json`, `reviews.json`, `home/standards.json`, `home/process.json`, `home/faq.json` — состав по копирайту `docs/content/strategy.md` и тексту ниже; во всех ценах `priceFrom: 0` (значит «По смете»):
+`site/src/data/pricing.json`, `reviews.json`, `home/standards.json`, `home/process.json`, `home/faq.json` — состав по копирайту [`docs/content/strategy.md`](../../../docs/content/strategy.md) и тексту ниже; во всех ценах `priceFrom: 0` (значит «По смете»):
 
 ```json
 // pricing.json

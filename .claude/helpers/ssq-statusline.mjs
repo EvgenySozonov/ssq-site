@@ -11,6 +11,7 @@ import path from 'node:path';
 import { tmpdir, homedir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 
 const C = {
   cyan: (s) => `\x1b[36m${s}\x1b[0m`,
@@ -24,6 +25,8 @@ const SEP = C.dim(' | ');
 
 // --- резолв dist/claude пакета @trailhq/trail-code (легаси-имя @nanonets/graft) ---
 const dir = process.env.CLAUDE_PROJECT_DIR || process.cwd();
+// ESM: require.resolve недоступен напрямую — создаём require от этого модуля
+const require = createRequire(import.meta.url);
 const PKGS = ['@trailhq/trail-code', '@nanonets/graft'];
 const BAKED = PKGS.map((p) => `/usr/local/lib/node_modules/${p}/dist/claude`);
 

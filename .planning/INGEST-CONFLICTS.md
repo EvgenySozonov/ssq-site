@@ -1,6 +1,10 @@
 ## Conflict Detection Report
 
-Набор: 13 доков SSQ-site (1 ADR, 1 PRD, 4 SPEC, 7 DOC). Режим: new. Приоритет по умолчанию [ADR, SPEC, PRD, DOC] — переопределений precedence в классификациях нет. LOCKED-ADR в наборе нет (docs/memory.md классифицирован ADR, locked=false). UNKNOWN/low-confidence не найдено. Проверка против существующего планирования не потребована (EXISTING_CONTEXT пуст: PROJECT.md / REQUIREMENTS.md / ROADMAP.md / STATE.md отсутствуют).
+> Статус: исторический отчёт ingest от 2026-10-27; оба WARNING разрешены владельцем
+> (см. пометки «→ Разрешено»), контексты сохранены. Набор относился к Astro-состоянию
+> репо; текущие решения — docs/adr/ (ADR-001…010).
+
+Набор: 13 доков SSQ-site (1 ADR, 1 PRD, 4 SPEC, 7 DOC). Режим: new. Приоритет по умолчанию [ADR, SPEC, PRD, DOC] — переопределений precedence в классификациях нет. LOCKED-ADR в наборе нет (docs/memory.md классифицирован ADR, locked=false). UNKNOWN/low-confidence не найдено. Проверка против существующего планирования не потребована (EXISTING_CONTEXT пуст: PROJECT.md / REQUIREMENTS.md / ROADMAP.md / STATE.md отсутствовали).
 
 ### BLOCKERS (0)
 
@@ -14,12 +18,14 @@
   Found: docs/plans/ssq-site-implementation-plan.md (Task 2) определяет `Line { slug, title, tagline, order }` — совпадает со спецификацией
   Impact: Оба источника одного приоритета (SPEC, precedence не задан); авто-вывод нарушил бы правило приоритета без основания между однотипными спецификациями. Обе версии сохранены в [intel/constraints.md](intel/constraints.md) (SCH-lines с пометкой ВАРИАНТ).
   → Подтвердить владельцем контракту спецификации §4.1 (`order`, без accentColor); затем править architecture.md (по правилу докс = источник правды) и снять WARNING.
+  → Разрешено (2026-10-27): владелец подтвердил `order`; контракт DEC-lines-contract внесён в .planning/PROJECT.md. С 2026-12-09 контракт снят вместе с Astro-каркасом (superseded [ADR-003](../docs/adr/ADR-003-static-website-no-build.md)).
 
 [WARNING] Дрейф докс ↔ код: React-острова
   Found: docs/architecture.md (стр. 9, 46) и ADR-запись 2026-10-16 (docs/memory.md, «Стек — вариант A») описывают React-острова как часть стека и каталог `src/components/react/` (калькулятор, фильтр портфолио); docs/product.md §Функциональность повторяет.
   Found: Реальный код — `site/package.json` не содержит React ни в dependencies, ни в devDependencies (исключая eslint-плагин @eslint-react); каталога `src/components/react/` нет; `site/src/components/ContactForm.astro` (стр. 4 комментарий) фиксирует: «React-остров не обоснован: валидация и состояния формы — ~100 строк». Форма работает на обычном `<script>`; и сам план (docs/plans/ssq-site-implementation-plan.md, Architecture) уже пишет «одна React-остров-фильтр, у формы — обычный `<script>`».
   Impact: Роадмап, собранный из дока как есть, запланирует React-инфраструктуру, которой нет и которая, возможно, не нужна; либо реальный выбор «без React» уйдёт в обход официального стека.
   → Решение владельца: (а) подтвердить React-острова только для будущих калькулятора/фильтра и уточнить формулировку в architecture.md, или (б) исключить React из стека и синхронно править architecture.md + memory.md (правило .claude/rules/docs-truth.md: изменение архитектурного решения = правка докса и затронутого скилла синхронно).
+  → Разрешено (владелец, 2026-10-27): вариант (а), DEC-react-deferred; действует и сейчас (React остаётся вне каркаса — [ADR-009](../docs/adr/ADR-009-react-postponed.md)).
 
 ### INFO (6)
 

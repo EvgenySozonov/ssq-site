@@ -4,8 +4,9 @@
 Правка страницы = правка `.html`-файла. CGI-эндпоинт формы не зависит от фреймворка
 и работает как раньше.
 
-Прошлый каркас (Astro, `site/`) удалён; история решений — [memory.md](memory.md)
-(записи 2026-12-09 и более ранние), исторические доки — [ARCHITECTURE.md](../.planning/codebase/ARCHITECTURE.md)
+Прошлый каркас (Astro, `site/`) удалён; архитектурные решения — [adr/](adr/)
+(ADR-001…010), лог не-архитектурных решений — [memory.md](memory.md); исторические
+доки — [ARCHITECTURE.md](../.planning/codebase/ARCHITECTURE.md)
 (частично устарели, см. шапку).
 
 ## Карта: URL ↔ файл в www/
@@ -40,7 +41,7 @@
 - POST на `/cgi-bin/contact.py`: [www/cgi-bin/contact.py](../www/cgi-bin/contact.py)
   (Python 3 stdlib → Telegram Bot API) + [www/cgi-bin/.htaccess](../www/cgi-bin/.htaccess)
 - Клиентская валидация — инлайн `<script>` в [www/contacts/index.html](../www/contacts/index.html)
-- Контракт (поля, honeypot, rate-limit, 400/502) — скилл `.claude/skills/ssq-form-cgi/SKILL.md`
+- Контракт (поля, honeypot, rate-limit, 400/502) — скилл [`.claude/skills/ssq-form-cgi/SKILL.md`](../.claude/skills/ssq-form-cgi/SKILL.md)
 - Контактные данные на странице — синхронно с CGI-конфигом (секреты — на хостинге, `.env-ssq`)
 
 ## Деплой
@@ -50,7 +51,7 @@ rsync www/ по SSH → docroot Beget
 ```
 
 Сборка не нужна — содержимое `www/` и есть прод. Гейты, откат, секреты —
-скилл `.claude/skills/ssq-deploy-beget/SKILL.md`; проверки — [qa.md](qa.md).
+скилл [`.claude/skills/ssq-deploy-beget/SKILL.md`](../.claude/skills/ssq-deploy-beget/SKILL.md); проверки — [qa.md](qa.md).
 
 ## Запуск локально
 

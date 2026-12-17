@@ -1,8 +1,10 @@
 # Спека: сайт «Умный квадрат» (SSQ-site)
 
+> **Superseded/Historical. Дата замещения: 2026-12-09.** Документ описывает снятый Astro-каркас и не является действующим контрактом реализации или приёмки. Текущие решения: [ADR-003](../adr/ADR-003-static-website-no-build.md) — статический HTML в `www/` без сборки, [ADR-005](../adr/ADR-005-design-system-ayocin.md) — дизайн-система AYOCIN, [ADR-008](../adr/ADR-008-quality-gates.md) — пять гейтов Design OS и ручные проверки. Актуальная карта и деплой — [how-site-works.md](../how-site-works.md). Содержимое ниже сохранено как историческое.
+
 - Дата: 2026-10-17. Статус: на ревью владельцем.
 - Источник решений: диалог 2026-10-16 (лог — [../memory.md](../memory.md)); визуальные вариации — `.superpowers/brainstorm/`.
-- Связанные документы: [product.md](../product.md), [design.md](../design.md), `.planning/codebase/ARCHITECTURE.md` (объединённый док архитектуры, был `docs/architecture.md`); порядок реализации — `.planning/ROADMAP.md`. Спека не дублирует их — фиксирует контракт реализации.
+- Связанные документы: [product.md](../product.md), [design.md](../design-system/index.md), [`.planning/codebase/ARCHITECTURE.md`](../../.planning/codebase/ARCHITECTURE.md) (объединённый док архитектуры, был `docs/architecture.md`); порядок реализации — .planning/ROADMAP.md. Спека не дублирует их — фиксирует контракт реализации.
 
 ## 1. Цель и границы
 
@@ -103,11 +105,11 @@ Frontmatter: `title`, `description`, `date`, `tags` (строковый масс
 
 ### 4.6 `src/data/site.json` — единственный источник контактных данных
 
-`{ name, phone, phoneHref, endpoint }` — факт кода (`site/src/data/site.json`, текущие значения — заглушки); целевые поля футера/контактов и микроразметки `email`, `address`, `workingHours`, `telegram` — не реализованы (долг фазы v1.0, `.planning/ROADMAP.md`). Футер, контакты, эндпоинт формы и микроразметка берут отсюда, без хардкода в компонентах.
+`{ name, phone, phoneHref, endpoint }` — факт кода (`site/src/data/site.json`, текущие значения — заглушки); целевые поля футера/контактов и микроразметки `email`, `address`, `workingHours`, `telegram` — не реализованы (долг фазы v1.0, [`.planning/ROADMAP.md`](../../.planning/ROADMAP.md)). Футер, контакты, эндпоинт формы и микроразметка берут отсюда, без хардкода в компонентах.
 
 ## 5. Дизайн-система
 
-Токены в `src/styles/tokens.css` (полный перечень — [design.md](../design.md)):
+Токены в `src/styles/tokens.css` (полный перечень — [design.md](../design-system/index.md)):
 
 ```css
 :root {
@@ -147,7 +149,7 @@ Frontmatter: `title`, `description`, `date`, `tags` (строковый масс
 - Отправки с заполненным honeypot «успешны для клиента», но не доставляются (`{ok:true}` silently).
 - Rate-limit: по IP, `FORM_RATE_LIMIT_PER_HOUR` (по умолчанию 10/ч), хранение — файл-счётчик в `/tmp`. IP резолвится с учётом прокси: публичный `REMOTE_ADDR` — клиент; приватный (Beget за прокси) — правая публичная запись `X-Forwarded-For` (левые записи клиенту подконтрольны и игнорируются); недоступный /tmp — fail-open + предупреждение в stderr (заметно в error-log).
 - Доставка: POST в Telegram Bot API (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`); время ожидания 5 с, при отказе — не маскирует успех, отвечает `502 {ok:false}`.
-- Секреты — вне docroot: `/home/<user>/.env-ssq` (путь через `SSQ_ENV_PATH`), переменные окружения имеют приоритет; в репозитории — `.env.example`.
+- Секреты — вне docroot: `/home/<user>/.env-ssq` (путь через `SSQ_ENV_PATH`), переменные окружения имеют приоритет; в репозитории — [`.env.example`](../../.env.example).
 - Развитие: подключение CRM = замена тела доставки, контракт ответа не меняется.
 
 ### 6.3 Юридическая обвязка
@@ -178,7 +180,7 @@ Frontmatter: `title`, `description`, `date`, `tags` (строковый масс
 
 ## 10. Порядок реализации
 
-Порядок реализации ведётся в `.planning/ROADMAP.md` (фазы); исторический порядок 13 шагов — `.planning/archive/plans/ssq-site-implementation-plan.md`. Порядок: каркас → главная → контакты/форма (kpi-функция, раньше дизайна услуг) → направления услуг → цены → портфолио → о компании → отзывы → юрстраницы → деплой → фото → блог → калькулятор.
+Порядок реализации ведётся в [`.planning/ROADMAP.md`](../../.planning/ROADMAP.md) (фазы); исторический порядок 13 шагов — [`.planning/archive/plans/ssq-site-implementation-plan.md`](../../.planning/archive/plans/ssq-site-implementation-plan.md). Порядок: каркас → главная → контакты/форма (kpi-функция, раньше дизайна услуг) → направления услуг → цены → портфолио → о компании → отзывы → юрстраницы → деплой → фото → блог → калькулятор.
 
 Зависимость, которую фиксирует спека: форма (шаг 3) не выходит в прод раньше реквизитов ИП и политики (шаг 9, частично опережает порядок — политика входит в объём шага 3).
 

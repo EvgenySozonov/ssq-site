@@ -36,14 +36,14 @@
 **Downstream agents MUST read these before planning or implementing.**
 
 ### Контракты данных
-- `docs/specs/ssq-site-stack-design.md` §4 — контракты lines.json / услуг / pricing.json / site.json §4.6; §3 — тест добавляемости
-- `.planning/codebase/ARCHITECTURE.md` — карта маршрутов, модель данных направлений (контракт `order`, реакция на accentColor), целевая структура src/
+- [`docs/specs/ssq-site-stack-design.md`](../../../docs/specs/ssq-site-stack-design.md) §4 — контракты lines.json / услуг / pricing.json / site.json §4.6; §3 — тест добавляемости
+- .planning/codebase/ARCHITECTURE.md — карта маршрутов, модель данных направлений (контракт `order`, реакция на accentColor), целевая структура src/
 
 ### Проектные границы и стили
-- `.planning/REQUIREMENTS.md` — REQ-services-lines-hierarchy, REQ-growth-extensibility
+- [`.planning/REQUIREMENTS.md`](../../REQUIREMENTS.md) — REQ-services-lines-hierarchy, REQ-growth-extensibility
 - `docs/design.md` — дизайн-система «Ночная медь» (токены, состояние сетки)
-- `docs/content/strategy.md` — факты компании (позиционирование, реквизиты ⏳)
-- `.planning/codebase/CONVENTIONS.md` — TS strict, zod→z.infer, токены
+- [`docs/content/strategy.md`](../../../docs/content/strategy.md) — факты компании (позиционирование, реквизиты ⏳)
+- [`.planning/codebase/CONVENTIONS.md`](../../codebase/CONVENTIONS.md) — TS strict, zod→z.infer, токены
 
 </canonical_refs>
 
@@ -63,7 +63,7 @@
 - Astro SSG + `getStaticPaths` — целевой механизм роутинга услуг
 
 ### Integration Points
-- Новые страницы попадают в карту маршрутов `.planning/codebase/ARCHITECTURE.md` (роуты `/services/…`)
+- Новые страницы попадают в карту маршрутов [`.planning/codebase/ARCHITECTURE.md`](../../codebase/ARCHITECTURE.md) (роуты `/services/…`)
 - `/calculator/`, `/reviews/`, `/blog/` остаются роут-заглушками v1.0
 - e2e (Playwright) и unittest контактной формы не трогаются; новый вит-гейт добавляет юнит-слой
 

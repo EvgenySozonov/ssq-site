@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """CGI-эндпоинт формы заявок SSQ-site. Python 3, только stdlib (голый CGI, не Passenger).
 
-Контракт: docs/specs/ssq-site-stack-design.md §6.2, docs/architecture.md «Форма и заявки».
-Серверные испытания контракта (unittest, сеть не трогается): site/tests/test_contact.py.
+Решения: docs/adr/ADR-002-form-cgi-python-telegram.md (CGI → Telegram),
+docs/adr/ADR-004-form-cgi-security.md (безопасность: XFF-резолв, Origin-гейт, лимиты).
+Карта страницы формы: docs/how-site-works.md; полный контракт —
+.claude/skills/ssq-form-cgi/SKILL.md, проверки — docs/qa.md (раздел «Форма»).
 
 Логика: POST (JSON или form-encoded) → валидация → доставка в Telegram Bot API.
 - Honeypot заполнен → маскированный успех (200 {ok:true}), заявка не доставляется.

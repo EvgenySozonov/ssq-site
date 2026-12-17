@@ -9,6 +9,12 @@ wave_0_complete: false
 created: "2026-10-29"
 ---
 
+> **Примечание (2026-12-17):** этот VALIDATION относится к снятому Astro-каркасу. Статус остаётся
+> `draft`, `nyquist_compliant: false`, sign-off не получен — не повышать. Для текущих 16 страниц
+> `www/` нужен новый контракт проверки: пять гейтов Design OS + ручные проверки qa.md
+> ([ADR-008](../../../docs/adr/ADR-008-quality-gates.md)); acceptance Phase 1 переписаны в [REQUIREMENTS](../../REQUIREMENTS.md).
+
+
 # Phase 1 — Validation Strategy
 
 > Per-phase validation contract for feedback sampling during execution.

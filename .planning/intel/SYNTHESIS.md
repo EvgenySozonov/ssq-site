@@ -1,13 +1,16 @@
 # SYNTHESIS.md
 
 Точка входа для gsd-roadmapper. Режим: new. Дата синтеза: 2026-10-27.
+> Примечание (2026-12-17): снапшот док-набора состояния Astro-эпохи (`docs/architecture.md`,
+> `docs/design.md`, `docs/about.md` и лог memory.md распределены/удалены). Архитектурные
+> решения с 2026-12-12 — docs/adr/ (ADR-001…010); при новом ingest классифицировать их заново.
 
 ## Доки по типам
 
-- ADR: 1 — docs/memory.md (лог 15 решений, locked=false, статус каждой записи proposed)
+- ADR: 1 — docs/memory.md (лог 15 решений, locked=false, статус каждой записи proposed) — с 2026-12-12 лог разделён: архитектурные → docs/adr/
 - PRD: 1 — docs/product.md (high)
-- SPEC: 4 — docs/specs/ssq-site-stack-design.md (high), docs/architecture.md (medium), docs/design.md (medium), docs/plans/ssq-site-implementation-plan.md (medium)
-- DOC: 7 — docs/about.md (high), docs/handoff.md, docs/plan.md, docs/qa.md, docs/test-case.md, docs/content/strategy.md, docs/architecture/c4/README.md (medium), плюс docs/reports/2026-10-18-отчет-приемки-в-репо.md (DOC medium) — итого 8 файлов DOC при 7 заявленных классификатором группах; счёт по классификатору: 13 классификаций потреблено, 13+0 пропущено.
+- SPEC: 4 — docs/specs/ssq-site-stack-design.md (high, с 2026-12-16 Superseded/Historical), docs/architecture.md (medium), docs/design.md (medium), docs/plans/ssq-site-implementation-plan.md (medium)
+- DOC: 7 — docs/about.md (high), docs/handoff.md, docs/plan.md, docs/qa.md, docs/test-case.md, docs/content/strategy.md, docs/architecture/c4/README.md (medium), плюс docs/reports/2026-10-18-отчет-приемки-в-репо.md (DOC medium) — итого 14 файлов и 8 файлов DOC при 7 заявленных классификатором группах; счёт по классификатору: 13 классификаций потреблено, 13+0 пропущено.
 - UNKNOWN/low-confidence: нет.
 
 ## Решения (locked)
