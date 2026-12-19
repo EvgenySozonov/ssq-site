@@ -26,6 +26,16 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
 
 # Не-архитектурные решения
 
+## 2026-12-19. Карта URL↔файл генерируется, how-site-works.md удалён
+- `docs/how-site-works.md` удалён (решение владельца): дублировал дерево `www/` и устаревал первым.
+- Карта URL↔файл — генерируется скриптом [.claude/helpers/site-map-build.cjs](../.claude/helpers/site-map-build.cjs)
+  (источник — дерево `www/`); свежая таблица — секция «Карта URL↔файл» в [README.md](../README.md),
+  продукт — `www/sitemap.xml` (долг закрыт досрочно). Гейт `--check` — п.6 [qa.md](qa.md).
+- Процедура добавления направлений/услуг — скилл
+  [.claude/skills/ssq-add-service-content/SKILL.md](../.claude/skills/ssq-add-service-content/SKILL.md)
+  + субагент «функциональный администратор» [.claude/agents/functional-admin.md](../.claude/agents/functional-admin.md)
+  (решения D-05…D-08 — в [01-CONTEXT.md](../.planning/phases/01-dannye-i-karkas-uslug/01-CONTEXT.md)).
+
 ## 2026-10-16. Честный копирайтинг
 - Компания только создаётся: многолетнего опыта, сданных объектов и отзывов нет.
 - Правило: ни одной цифры, которую нельзя подтвердить. Вместо «опыта N лет» продаём

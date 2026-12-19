@@ -91,13 +91,16 @@
 
 - Сайт (`www/`, статический HTML без сборки): `cd www && python3 -m http.server 8000` → http://localhost:8000
 - Референс-визитка (`example/`): открыть [`example/index.html`](example/index.html) в браузере или тем же способом из `example/`.
-- Устройство сайта, карта URL↔файл, деплой — [docs/how-site-works.md](docs/how-site-works.md).
+- Карта URL↔файл — [README.md](README.md) (секция «Карта URL↔файл», генерируется
+  `node .claude/helpers/site-map-build.cjs`); деплой — скилл ssq-deploy-beget;
+  добавление страниц — скилл ssq-add-service-content.
 
 # Конвенции
 
 - Описание приведено в [.planning/codebase/ARCHITECTURE.md](.planning/codebase/ARCHITECTURE.md)
   ⚠️ Каркас с 2026-12-09 статический (www/, без Astro) — часть доков под каркасом Astro
-  частично устарела, см. шапку доков и [docs/how-site-works.md](docs/how-site-works.md).
-  Текущая истина о структуре — [docs/how-site-works.md](docs/how-site-works.md),
+  частично устарела, см. шапки доков и [docs/adr/](docs/adr/).
+  Текущая истина о структуре — карта URL↔файл в [README.md](README.md)
+  (генерируется `site-map-build.cjs`),
   лог не-архитектурных решений — [docs/memory.md](docs/memory.md),
   архитектурные решения — [docs/adr/](docs/adr/).

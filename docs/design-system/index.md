@@ -13,7 +13,7 @@
 | [tokens.md](tokens.md) | роли токенов, a11y, адаптации от референса | значения (ссылка), приёмы |
 | [guidelines.md](guidelines.md) | видение AYOCIN, компоненты референса, Do/Don't, imagery | наши токены, паттерны сайта |
 | [patterns.md](patterns.md) | эталоны паттернов сайта (файл + критерий сверки) | токены, приёмы |
-| [../how-site-works.md](../how-site-works.md) | структура сайта, деплой, форма | дизайн |
+| [../../README.md](../../README.md) | карта URL↔файл (генерируется), деплой — скилл ssq-deploy-beget | дизайн |
 | [../../design-os/README.md](../../design-os/README.md) | Design OS: DTCG-источник, Style Dictionary, линтеры, Storybook, governance | роли, приёмы |
 
 Каждый факт — в одном месте: значения в DTCG (правки там, tokens.css только

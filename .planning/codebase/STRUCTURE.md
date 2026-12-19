@@ -1,7 +1,9 @@
 # Repository Structure
 
 > Снапшот карты (2026-12-17), не конкурирующий источник истины: актуальная карта
-> URL↔файл и правило расширения — [docs/how-site-works.md](../../docs/how-site-works.md).
+> URL↔файл — [README.md](../../README.md) (секция «Карта URL↔файл», генерируется
+> `site-map-build.cjs`); правило расширения — скилл
+> [ssq-add-service-content](../../.claude/skills/ssq-add-service-content/SKILL.md).
 > Astro-структура `site/` снята 2026-12-09; описание — в git-истории.
 
 ## Текущая структура
@@ -16,14 +18,14 @@ docs/                    # PRD, qa, security-checklist, test-case, ux-patterns, 
 .trail/                  # граф кода (cache/generated) и learnings (immutable past: не редактировать)
 ```
 
-Полная карта URL↔файл — [docs/how-site-works.md](../../docs/how-site-works.md); решения —
+Полная карта URL↔файл — [README.md](../../README.md) (секция «Карта URL↔файл»); решения —
 [docs/adr/](../../docs/adr/) (ADR-001…010).
 
 ## Что где описано
 
 | Область | Док |
 |---|---|
-| Карта сайта, форма, деплой | [docs/how-site-works.md](../../docs/how-site-works.md) |
+| Карта сайта | секция «Карта URL↔файл» [README.md](../../README.md); форма — скилл ssq-form-cgi; деплой — скилл ssq-deploy-beget |
 | Продукт, аудитория, структура услуг | [docs/product.md](../../docs/product.md) |
 | Дизайн-система AYOCIN | [docs/design-system/index.md](../../docs/design-system/index.md) |
 | Design OS (токены, гейты) | [design-os/README.md](../../design-os/README.md) |

@@ -9,7 +9,7 @@
 ## Codebase Context
 - Brownfield repo: yes
 - Map readiness: complete (регенерирована 2026-12-17 под каркас `www/` без Astro)
-- Codebase map: .planning/codebase/ (7/7 доков; снапшоты-указатели, истина — docs/how-site-works.md + docs/adr/)
+- Codebase map: .planning/codebase/ (7/7 доков; снапшоты-указатели, истина — README «Карта URL↔файл» + docs/adr/)
 - Fast map available: yes
 
 ## Docs Context

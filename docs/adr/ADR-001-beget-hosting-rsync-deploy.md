@@ -12,7 +12,7 @@
 ## Решение
 
 - Хостинг — **Beget Shared**: есть SSH, CGI; деплой — `rsync www/` в docroot
-  (см. [how-site-works.md](../how-site-works.md), скилл ssq-deploy-beget).
+  (карта — README секция «Карта URL↔файл», скилл ssq-deploy-beget).
 - Git — приватный GitHub (`EvgenySozonov/ssq-site`); push — по разрешению
   владельца. CI на старте нет; гейты — локальные линтеры Design OS.
 - **Отклонено**: Vercel/Netlify/Cloudflare (зависимость от западных платформ

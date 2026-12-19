@@ -6,10 +6,10 @@
 
 ## 1. Статический каркас и карта маршрутов
 
-- `find www -name "index.html" | wc -l` возвращает `16`; полная карта URL ↔ файл — [how-site-works.md](how-site-works.md).
+- `find www -name "index.html" | wc -l` возвращает `16`; полная карта URL ↔ файл — секция «Карта URL↔файл» [README.md](../README.md).
 - Открываются `/`, `/services/`, оба направления, девять страниц услуг, `/contacts/`, `/legal/privacy/` и `/portfolio/`.
 - Локальный запуск: `cd www && python3 -m http.server 8000`; каждая страница открывается без ошибок, внутренние ссылки ведут на существующие страницы.
-- Новое направление или услуга добавляется ручным созданием HTML и обновлению ссылок на затронутых страницах; автогенерации маршрутов нет ([ADR-003](adr/ADR-003-static-website-no-build.md)).
+- Новое направление/услуга — по процедуре скилла [ssq-add-service-content](../.claude/skills/ssq-add-service-content/SKILL.md); карта и sitemap обновляются скриптом `site-map-build.cjs`, автогенерации маршрутов нет ([ADR-003](adr/ADR-003-static-website-no-build.md)).
 
 ## 2. AYOCIN, структура и адаптивность
 

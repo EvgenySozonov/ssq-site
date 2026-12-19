@@ -4,7 +4,7 @@
 
 | Документ                                                                                                           | О чём                                                                            |
 | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
-| [docs/how-site-works.md](docs/how-site-works.md)                                                                   | Как устроен сайт (с 2026-12-09): карта URL↔файл, форма, деплой                   |
+| [docs/product.md](docs/product.md) | Продукт: цели, аудитория, структура услуг по направлениям; каркас — [ADR-003](docs/adr/ADR-003-static-website-no-build.md), карта — секция «Карта URL↔файл» ниже |
 | [docs/design-system/index.md](docs/design-system/index.md)                                                          | Дизайн-система SSQ: карта, токены/роли, guidelines, эталоны паттернов            |
 | [design-os/README.md](design-os/README.md)                                                                          | Design OS: DTCG → Style Dictionary → tokens.css, линтеры, Storybook, governance  |
 | [docs/product.md](docs/product.md)                                                                                 | Продукт: цели, аудитория, структура услуг по направлениям                        |
@@ -29,6 +29,35 @@
 
 Структура репозитория приведена здесь: [.planning/codebase/STRUCTURE.md](.planning/codebase/STRUCTURE.md)
 
+
+<!-- Карта сайтовых страниц (генерируется) -->
+### Карта URL↔файл
+
+<!-- site-map:begin -->
+<!-- Карта ниже ГЕНЕРИРУЕТСЯ: node .claude/helpers/site-map-build.cjs (источник — дерево www/). Руками не править. -->
+
+| URL | Файл |
+|---|---|
+| `/contacts/` | [www/contacts/index.html](www/contacts/index.html) |
+| `/` | [www/index.html](www/index.html) |
+| `/legal/privacy/` | [www/legal/privacy/index.html](www/legal/privacy/index.html) |
+| `/portfolio/` (noindex) | [www/portfolio/index.html](www/portfolio/index.html) |
+| `/services/elektromontazh/` | [www/services/elektromontazh/index.html](www/services/elektromontazh/index.html) |
+| `/services/elektromontazh/podklyuchenie-plit-i-tehniki/` | [www/services/elektromontazh/podklyuchenie-plit-i-tehniki/index.html](www/services/elektromontazh/podklyuchenie-plit-i-tehniki/index.html) |
+| `/services/elektromontazh/razvodka-elektriki/` | [www/services/elektromontazh/razvodka-elektriki/index.html](www/services/elektromontazh/razvodka-elektriki/index.html) |
+| `/services/elektromontazh/ustanovka-shchita/` | [www/services/elektromontazh/ustanovka-shchita/index.html](www/services/elektromontazh/ustanovka-shchita/index.html) |
+| `/services/elektromontazh/zamena-provodki/` | [www/services/elektromontazh/zamena-provodki/index.html](www/services/elektromontazh/zamena-provodki/index.html) |
+| `/services/elektromontazh/zamena-rozetok-vyklyuchateley/` | [www/services/elektromontazh/zamena-rozetok-vyklyuchateley/index.html](www/services/elektromontazh/zamena-rozetok-vyklyuchateley/index.html) |
+| `/services/` | [www/services/index.html](www/services/index.html) |
+| `/services/umniy-dom/` | [www/services/umniy-dom/index.html](www/services/umniy-dom/index.html) |
+| `/services/umniy-dom/umnoe-rele-osvescheniya/` | [www/services/umniy-dom/umnoe-rele-osvescheniya/index.html](www/services/umniy-dom/umnoe-rele-osvescheniya/index.html) |
+| `/services/umniy-dom/umnye-rozetki/` | [www/services/umniy-dom/umnye-rozetki/index.html](www/services/umniy-dom/umnye-rozetki/index.html) |
+| `/services/umniy-dom/umnyy-dom-pod-klyuch/` | [www/services/umniy-dom/umnyy-dom-pod-klyuch/index.html](www/services/umniy-dom/umnyy-dom-pod-klyuch/index.html) |
+| `/services/umniy-dom/umnyy-termostat/` | [www/services/umniy-dom/umnyy-termostat/index.html](www/services/umniy-dom/umnyy-termostat/index.html) |
+
+Свежая карта: скрипт `site-map-build.cjs` (`--check` — гейт qa.md). Счётчик страниц: `16`.
+<!-- site-map:end -->
+
 ## Как агент работает в проекте
 
 Состав (правила и границы — [CLAUDE.md](CLAUDE.md), главный источник; доказательства работы среды — отчёт приёмки [2026-10-18](docs/reports/2026-10-18-отчет-приемки-в-репо.md)):
@@ -49,6 +78,7 @@
   - `ssq-design-system` — тема AYOCIN + Design OS: DTCG-источник, генерация токенов, паттерны-эталоны.
   - `ssq-form-cgi` — контракт формы: поля, honeypot, rate-limit, 400/502, секреты.
   - `ssq-deploy-beget` — выкат/откат на Beget: гейты, rsync, smoke-тест из прода.
+  - `ssq-add-service-content` — добавление направления/услуги: страницы, карточки, цены «по смете», карта, гейты; субагент — `functional-admin` (`.claude/agents/`).
   - (официальный) `webapp-testing` — Playwright-инструментарий браузера для проверок UI.
 - **Стек AI-среды**: Trail-code (`.trail/` — граф кода и learnings; поиск по коду — `trail ask`/`trail grep`), claude-mem (перекрёстная сессийная память и to-do-стейт), superpowers (процессные скиллы: brainstorm → план → test-first), GSD Core (фазовый workflow — см. выше), Playwright MCP (браузерные проверки).
 - **Гейты перед завершением любой правки** — пять линтеров Design OS (`cd design-os && npm run lint`, [ADR-008](docs/adr/ADR-008-quality-gates.md)) + ручные проверки из [docs/qa.md](docs/qa.md).

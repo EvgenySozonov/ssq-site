@@ -1,7 +1,7 @@
 # Technology Stack
 
 > Снапшот карты (2026-12-17), не конкурирующий источник истины: текущая истина о стеке —
-> [docs/how-site-works.md](../../docs/how-site-works.md) + [docs/adr/](../../docs/adr/).
+> [README.md](../../README.md) (карта URL↔файл) + [docs/adr/](../../docs/adr/).
 > Astro-стек снят 2026-12-09 ([ADR-003](../../docs/adr/ADR-003-static-website-no-build.md));
 > описание Astro-версии — в git-истории этого файла.
 

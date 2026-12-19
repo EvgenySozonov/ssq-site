@@ -2,7 +2,7 @@
 
 ## Overview
 
-Каркас v1.0 переписан под статический сайт в `www/` без сборки ([ADR-003](../docs/adr/ADR-003-static-website-no-build.md), карта — [docs/how-site-works.md](../docs/how-site-works.md)); прежний Astro-план фаз 1–4 частично исполнен и затем снят вместе с каркасом — его планы Phase 1 сохранены ниже как executed history, но сама фаза не принята: acceptance двух требований остаётся открытым и требует перепланирования. Дальше: перепланирование Phase 1 под ручное HTML-расширение, затем премиальная главная/страницы релиза на теме AYOCIN ([ADR-005](../docs/adr/ADR-005-design-system-ayocin.md)), затем правовой гейт 152-ФЗ и rsync-выкат ([ADR-001](../docs/adr/ADR-001-beget-hosting-rsync-deploy.md)) с реальной доставкой заявок в Telegram. Калькулятор, фильтр портфолио, фото и блог остаются за пределами v1.0 как будущие фазы (без React-инфраструктуры — DEC-react-deferred).
+Каркас v1.0 переписан под статический сайт в `www/` без сборки ([ADR-003](../docs/adr/ADR-003-static-website-no-build.md), карта — README секция «Карта URL↔файл»); прежний Astro-план фаз 1–4 частично исполнен и затем снят вместе с каркасом — его планы Phase 1 сохранены ниже как executed history, но сама фаза не принята: acceptance двух требований остаётся открытым и требует перепланирования. Дальше: перепланирование Phase 1 под ручное HTML-расширение, затем премиальная главная/страницы релиза на теме AYOCIN ([ADR-005](../docs/adr/ADR-005-design-system-ayocin.md)), затем правовой гейт 152-ФЗ и rsync-выкат ([ADR-001](../docs/adr/ADR-001-beget-hosting-rsync-deploy.md)) с реальной доставкой заявок в Telegram. Калькулятор, фильтр портфолио, фото и блог остаются за пределами v1.0 как будущие фазы (без React-инфраструктуры — DEC-react-deferred).
 
 ## Phases
 
@@ -23,7 +23,7 @@
 **Requirements**: REQ-services-lines-hierarchy, REQ-growth-extensibility ([.planning/REQUIREMENTS.md](REQUIREMENTS.md))
 **Success Criteria** (what must be TRUE):
   1. `/services/` ведёт на посадочные обоих направлений; каждое посадочное — на все свои страницы услуг; битых внутренних ссылок нет (линкер).
-  2. Процедура добавления направления описана в [docs/how-site-works.md](../docs/how-site-works.md) (новые HTML, карточка, хедер/футер синхронно) и воспроизводима.
+  2. Процедура добавления направления описана в скилле [ssq-add-service-content](../.claude/skills/ssq-add-service-content/SKILL.md) (страницы по образцам, карточки, цены «по смете», карта) и воспроизводима.
   3. UAT по [docs/test-case.md](../docs/test-case.md) пройден для страниц услуг текущей реализации (не унаследован от Astro-планов).
 **Progress**: 3/3 планов исполнено (Astro-каркас, снят) — `Awaiting UAT / superseded implementation`; фаза не принята, требуется перепланирование после [ADR-003](../docs/adr/ADR-003-static-website-no-build.md).
 

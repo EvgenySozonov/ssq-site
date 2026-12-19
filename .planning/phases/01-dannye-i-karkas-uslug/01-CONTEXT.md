@@ -44,9 +44,9 @@
   (`.claude/skills/ssq-add-service-content/SKILL.md`) плюс subagent-определение
   «функциональный администратор» (`.claude/agents/`) — **Reversibility:**
   `reversible` — файловая правка, не контракт.
-- **D-06:** Знания о добавлении контента переносятся ИЗ
-  [how-site-works.md](../../../docs/how-site-works.md) в скилл; в
-  how-site-works остаётся только указатель — дублей нет
+- **D-06:** Знания о добавлении контента переносятся в скилл; `docs/how-site-works.md`
+  удаляется (решение владельца 2026-12-19) — карта URL↔файл генерируется скриптом
+  `site-map-build.cjs` в README, дублей нет
   ([docs-truth](../../../.claude/rules/docs-truth.md): один факт — одно место).
 - **D-07:** Гейт скилла: полный прогон (5 линтеров Design OS + проверка ссылок +
   чек-лист qa.md) + скриншоты до/после; скилл завершается отчётом, приёмка —
@@ -81,7 +81,8 @@
 - `docs/adr/ADR-003-static-website-no-build.md` — статика `www/`, правка файла = правка сайта, расширение вручную
 - `docs/adr/ADR-008-quality-gates.md` — пять гейтов Design OS + ручной слой приёмки
 - `docs/adr/ADR-005-design-system-ayocin.md` — тема AYOCIN, канон дизайн-системы
-- `docs/how-site-works.md` — карта URL↔файл (после переноса знаний в скилл: источник карты, не процедуры)
+- `docs/how-site-works.md` — удалён 2026-12-19; карта URL↔файл — README
+  (секция «Карта URL↔файл», генерируется `site-map-build.cjs`), не процедура
 
 ### Дизайн и эталоны
 - `docs/design-system/patterns.md` — эталоны паттернов, по которым выравниваются страницы (D-02)
@@ -112,7 +113,7 @@
 - Playwright MCP — скриншоты/скролл-проверки; скилл webapp-testing
 
 ### Integration Points
-- Новый скилл подключается в README (список скиллов) и `how-site-works.md` (указатель)
+- Скилл подключён в README (список скиллов); карта сайта — README (секция «Карта URL↔файл», генерируется `site-map-build.cjs`)
 - Subagent `.claude/agents/` — стандартный формат Claude Code agent-файла
 
 </code_context>

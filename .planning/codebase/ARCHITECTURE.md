@@ -1,7 +1,7 @@
 # Architecture — снапшот карты кодбейза
 
 > Этот док — снапшот-обзор, **не конкурирующий источник истины**: текущая структура сайта,
-> карта URL↔файл и деплой — [docs/how-site-works.md](../../docs/how-site-works.md);
+> карта URL↔файл — [README.md](../../README.md) (секция «Карта URL↔файл»);
 > архитектурные решения — [docs/adr/](../../docs/adr/). Прошлый Astro-каркас снят 2026-12-09
 > ([ADR-003](../../docs/adr/ADR-003-static-website-no-build.md)); описание Astro-версии этой карты
 > — в git-истории файла (до коммита `fbfa67e`).
@@ -15,7 +15,7 @@
 CGI-форма заявок. Стили — Design OS: значения в DTCG `design-os/tokens/*.json`, прод-CSS
 генерируется Style Dictionary ([ADR-006](../../docs/adr/ADR-006-design-os.md)).
 
-- **Карта URL↔файл** — [docs/how-site-works.md](../../docs/how-site-works.md) (16 страниц: `/`,
+- **Карта URL↔файл** — [README.md](../../README.md), секция «Карта URL↔файл» (16 страниц: `/`,
   обзор услуг, 2 направления, 9 услуг, контакты, политика ПДн, портфолио noindex).
 - **Хедер/футер** скопированы в каждую страницу; паритет принуждает `lint-parity`
   (гейты Design OS, [ADR-008](../../docs/adr/ADR-008-quality-gates.md)).

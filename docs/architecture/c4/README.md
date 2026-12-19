@@ -1,7 +1,7 @@
 # C4-модель сайта (Structurizr DSL)
 
 - Источник истины: [workspace.dsl](workspace.dsl) (текст в репо, диффится в git).
-- Отображает текущие решения: [ADR-003](../../adr/ADR-003-static-website-no-build.md) (статика без сборки), [ADR-006](../../adr/ADR-006-design-os.md) (Design OS), [ADR-002](../../adr/ADR-002-form-cgi-python-telegram.md) (CGI-форма) и [how-site-works.md](../../how-site-works.md). При изменении решений модель правится той же задачей.
+- Отображает текущие решения: [ADR-003](../../adr/ADR-003-static-website-no-build.md) (статика без сборки), [ADR-006](../../adr/ADR-006-design-os.md) (Design OS), [ADR-002](../../adr/ADR-002-form-cgi-python-telegram.md) (CGI-форма) и [README.md](../../../README.md) (секция «Карта URL↔файл»). При изменении решений модель правится той же задачей.
 - [workspace.json](workspace.json) — сгенерированный экспорт того же DSL (не править от руки). **Требует перегенерации: экспорт из Structurizr Local в этой среде недоступен** (см. «Экспорт JSON» ниже).
 
 # Как рендерить (Structurizr Local в Docker)

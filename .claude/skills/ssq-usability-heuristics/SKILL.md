@@ -21,7 +21,7 @@ Design», https://www.nngroup.com/articles/ten-usability-heuristics/ (ред. 20
 | `ssq-design-system` | токены/роль-словарь/эталоны паттернов AYOCIN | не выбирает стили |
 | `frontend-design` | смелое эстетическое направление | не задаёт «характер» дизайна |
 | `ssq-form-cgi` | серверная логика формы, honeypot, Telegram | не меняет контракт CGI |
-| — | структура страниц и маршруты — [docs/how-site-works.md](../../../docs/how-site-works.md) | не решает, где какой код |
+| — | структура страниц и маршруты — [ssq-add-service-content](../ssq-add-service-content/SKILL.md) и README-карта | не решает, где какой код |
 
 При конфликте «смелая эстетика vs удобство» приоритет у эвристик — сайт продаёт
 заявки, эстетика работает на доверие, но не через потерю понятности.

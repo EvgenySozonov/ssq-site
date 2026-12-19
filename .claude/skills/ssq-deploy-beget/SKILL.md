@@ -8,7 +8,7 @@ description: "Деплой SSQ-site на Beget Shared: rsync www/ по SSH, от
 Источники решений: [ADR-001](../../../docs/adr/ADR-001-beget-hosting-rsync-deploy.md) (Beget Shared,
 rsync-деплой) и [ADR-003](../../../docs/adr/ADR-003-static-website-no-build.md) (снятие Astro,
 сайт = статика `www/`).
-Структура и карта страниц — [docs/how-site-works.md](../../../docs/how-site-works.md).
+Карта страниц — README (секция «Карта URL↔файл», генерируется `site-map-build.cjs`); добавление страниц — скилл [ssq-add-service-content](../ssq-add-service-content/SKILL.md).
 
 ## Целевая модель
 
