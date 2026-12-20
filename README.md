@@ -79,6 +79,7 @@
   - `ssq-form-cgi` — контракт формы: поля, honeypot, rate-limit, 400/502, секреты.
   - `ssq-deploy-beget` — выкат/откат на Beget: гейты, rsync, smoke-тест из прода.
   - `ssq-add-service-content` — добавление направления/услуги: страницы, карточки, цены «по смете», карта, гейты; субагент — `functional-admin` (`.claude/agents/`).
+  - `ssq-section-spec` / `ssq-design-screen` / `ssq-export-product` — процесс Design OS «логика → код» ([ADR-011](docs/adr/ADR-011-design-os-product-plan.md)): спека → React-компонент → пакет; активация с Phase 2.
   - (официальный) `webapp-testing` — Playwright-инструментарий браузера для проверок UI.
 - **Стек AI-среды**: Trail-code (`.trail/` — граф кода и learnings; поиск по коду — `trail ask`/`trail grep`), claude-mem (перекрёстная сессийная память и to-do-стейт), superpowers (процессные скиллы: brainstorm → план → test-first), GSD Core (фазовый workflow — см. выше), Playwright MCP (браузерные проверки).
 - **Гейты перед завершением любой правки** — пять линтеров Design OS (`cd design-os && npm run lint`, [ADR-008](docs/adr/ADR-008-quality-gates.md)) + ручные проверки из [docs/qa.md](docs/qa.md).

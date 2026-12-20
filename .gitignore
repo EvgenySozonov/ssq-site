@@ -31,3 +31,5 @@ design-os/node_modules/
 design-os/build/
 design-os/storybook-static/
 design-os/storybook-dev.log
+# транслированный код TDD-раннера product-plan (ADR-011)
+.build-tmp/
