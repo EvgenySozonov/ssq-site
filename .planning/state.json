@@ -1,7 +1,7 @@
 {
   "contract": "1.0.0",
   "flavor": "core",
-  "milestone": "v1.0 — Первый релиз (статический сайт)",
+  "milestone": "v1.0 — (v1.1 и далее — будущие фазы)",
   "phases": [
     {
       "number": "1",
@@ -25,9 +25,9 @@
     }
   ],
   "next": {
-    "command": "/gsd-plan-phase 1",
-    "label": "Перепланировать Phase 1 под статический каркас (ADR-003)",
-    "reason": "Phase 1 of 4 · pending: 3/3 планов исполнено на снятом Astro-каркасе, UAT не закрыт — требуется перепланирование acceptance REQ-services-lines-hierarchy / REQ-growth-extensibility"
+    "command": "/gsd-progress",
+    "label": "Show progress",
+    "reason": "Unsure of state — showing progress"
   },
-  "updated_at": "2026-12-17T11:26:34.000Z"
+  "updated_at": "2026-12-20T22:51:32.688Z"
 }

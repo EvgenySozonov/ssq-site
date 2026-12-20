@@ -6,18 +6,14 @@ slug: "dannye-i-karkas-uslug"
 status: draft
 nyquist_compliant: false
 wave_0_complete: false
-created: "2026-10-29"
+created: "2026-12-21"
 ---
-
-> **Примечание (2026-12-17):** этот VALIDATION относится к снятому Astro-каркасу. Статус остаётся
-> `draft`, `nyquist_compliant: false`, sign-off не получен — не повышать. Для текущих 16 страниц
-> `www/` нужен новый контракт проверки: пять гейтов Design OS + ручные проверки qa.md
-> ([ADR-008](../../../docs/adr/ADR-008-quality-gates.md)); acceptance Phase 1 переписаны в [REQUIREMENTS](../../REQUIREMENTS.md).
-
 
 # Phase 1 — Validation Strategy
 
 > Per-phase validation contract for feedback sampling during execution.
+> Перезапись Astro-эпохи (draft от 2026-10-29) по перепланированному контексту — D-11 [01-CONTEXT.md](01-CONTEXT.md).
+> Автоматические команды — из [01-RESEARCH.md](01-RESEARCH.md), секция «## Validation Architecture».
 
 ---
 
@@ -25,20 +21,20 @@ created: "2026-10-29"
 
 | Property | Value |
 |----------|-------|
-| **Framework** | vitest 5 (Wave 0 install; `getViteConfig()` поверх Astro), Playwright 1.64 (есть), Python unittest (есть) |
-| **Config file** | `site/vitest.config.ts` — Wave 0 создаёт |
-| **Quick run command** | `cd site && npm test` |
-| **Full suite command** | `cd site && npm test && npm run lint && npm run check && npm run build` |
-| **Estimated runtime** | ~15 seconds (vitest ~5s + lint/check/build ~10s) |
+| **Framework** | Нет unit-фреймворка: 5 python-линтеров Design OS + node-хелперы + grep-свёрки (vitest/автотесты сняты с Astro, [ADR-008](../../../docs/adr/ADR-008-quality-gates.md)) |
+| **Config file** | design-os/package.json (`lint`), os.json (anatomy); нового конфига не требуется |
+| **Quick run command** | `cd design-os && npm run lint` |
+| **Full suite command** | `cd design-os && npm run lint` + `node .claude/helpers/site-map-build.cjs --check` + линкер HREF + `node .claude/helpers/md-link-check.cjs <файл>` + grep-свёрки цен |
+| **Estimated runtime** | ~15–30 секунд |
 
 ---
 
 ## Sampling Rate
 
-- **After every task commit:** Run `cd site && npm test`
-- **After every plan wave:** Run `cd site && npm test && npm run lint && npm run check && npm run build`
-- **Before `/gsd-verify-work`:** Full suite must be green
-- **Max feedback latency:** 20 seconds
+- **After every task commit:** Run `cd design-os && npm run lint` + точечную grep-свёрку батча
+- **After every plan wave:** Run «Full suite command» + grep-свёрку цен (`grep -rn 'от [0-9].*₽' www/services` — пусто в скоупе)
+- **Before `/gsd-verify-work`:** Full suite must be green; скрин-отчёт 11 страниц готов
+- **Max feedback latency:** ~30 секунд
 
 ---
 
@@ -46,38 +42,28 @@ created: "2026-10-29"
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| {N}-01-01 | 01 | 0 | REQ-growth-extensibility | — | N/A | unit | `cd site && npm test` | ❌ W0 | ⬜ pending |
-| {N}-01-02 | 01 | 1 | REQ-services-lines-hierarchy | — | N/A | unit+build | `cd site && npm test && npm run build` | ❌ W0 | ⬜ pending |
+| 01-0X-01 | 01 | 1 | REQ-services-lines-hierarchy | — | N/A | automated (linters) | `cd design-os && npm run lint` | ✅ | ⬜ pending |
+| 01-0X-02 | 01 | 1 | REQ-services-lines-hierarchy | — | N/A | automated (site map) | `node .claude/helpers/site-map-build.cjs --check` | ✅ | ⬜ pending |
+| 01-0X-03 | 01 | 1 | REQ-services-lines-hierarchy | — | N/A | automated (grep цен) | `grep -rn 'от [0-9].*₽' www/services` (ожидание: пусто) | ✅ | ⬜ pending |
+| 01-0X-04 | 01 | 2 | REQ-services-lines-hierarchy | — | N/A | automated (линкер HREF) | конвейер линкера из [01-RESEARCH.md](01-RESEARCH.md) «Покрытие acceptance» | ✅ | ⬜ pending |
+| 01-0X-05 | 01 | 3 | REQ-growth-extensibility | — | N/A | manual-demo | контрольный прогон операции B скилла [ssq-add-service-content](../../../.claude/skills/ssq-add-service-content/SKILL.md) в worktree, отчёт в отчёт фазы | ✅ | ⬜ pending |
+| 01-0X-06 | 01 | 3 | UAT D-09/D-10 | — | N/A | manual-only (визуальная приёмка — ADR-008) | сценарии [docs/test-case.md](../../../docs/test-case.md) п.1/2/4 + [docs/qa.md](../../../docs/qa.md) «Форма» | ✅ | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
-*(финальная карта заполняется планировщиком по факту разбиения задач)*
 
 ---
 
 ## Wave 0 Requirements
 
-- [ ] `site/package.json` — devDeps: vitest, zod пин 4.6.7; script `"test": "vitest run"`
-- [ ] `site/vitest.config.ts` — `getViteConfig()` из astro, `environment: "node"`
-- [ ] `site/src/lib/data.test.ts` — stub-тесты инвариантов REQ (slug kebab-case, уникальность, priceFrom:0 → «по смете»)
+- [ ] Эта перезапись [01-VALIDATION.md](01-VALIDATION.md) — контракт проверки фазы (выполнено при сееде plan-phase)
+- [ ] Демонстрация линкера HREF на бейзлайне (в первой волне, до правок) — дискреция планировщика: документированная команда RESEARCH vs новый helper в `.claude/helpers/`
+
+*Остальное покрытие существует — инфраструктура тестов не ставится.*
 
 ---
 
 ## Manual-Only Verifications
 
-| Behavior | Requirement | Why Manual | Test Instructions |
-|----------|-------------|------------|-------------------|
-| Тест добавляемости (строка в lines.json собирает раздел) | REQ-growth-extensibility | Гоняется единожды как приёмка каркаса; можно автоматизировать e2e-кроулингом позже | Добавить запись в `lines.json` → `npm run build` → открыть `/services/<slug>/` |
-| Визуальная сетка «от … ₽» / «по смете» на посадочной | REQ-services-lines-hierarchy | Рендер-верждка дизайн-токенов | Открыть `/services/elektromontazh/`, проверить карточки по test-case.md шаг 1 |
-
----
-
-## Validation Sign-Off
-
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 20s
-- [ ] `nyquist_compliant: true` set in frontmatter
-
-**Approval:** pending
+- UAT фазы: форма (6 пунктов qa.md), навигация по разделам услуг, FAQ-аккордеон (D-09); приёмка — владелец по скриншотам desktop + ~400px (D-10), `nyquist_compliant: false` до реальной приёмки (D-11)
+- Скриншот-контракт D-12: 11 страниц скоупа до/после каждой правки + финальные `/` и `/contacts/`
+- Контрольный прогон REQ-growth-extensibility (операция B — добавить направление) в изолированной копии, отчёт по форме скилла

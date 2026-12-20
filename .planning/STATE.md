@@ -2,16 +2,16 @@
 gsd_state_version: "1.0"
 milestone: v1.0
 milestone_name: (v1.1 и далее — будущие фазы)
-current_phase: 1
+current_phase: 01
 current_phase_name: Данные и каркас услуг
 status: pending
 stopped_at: Phase 1 context gathered (перепланирование)
-last_updated: "2026-12-19T10:53:38.064Z"
-state_head: 7b35985df5cf264a24b8a72dd966c61218406582
+last_updated: "2026-12-20T22:51:32.603Z"
+state_head: 371e493d07f8d6782f7214ba3821e11c6097e30a
 progress:
   total_phases: 4
   completed_phases: 0
-  total_plans: 3
+  total_plans: 8
   completed_plans: 3
 last_activity: 2026-12-17
 last_activity_desc: актуализация planning-контракта под статический каркас (ADR-003); Phase 1 — перепланирование
@@ -41,7 +41,7 @@ See: .planning/PROJECT.md (updated 2026-12-17)
 
 ## Current Position
 
-Phase: 1 (Данные и каркас услуг) — PENDING / перепланирование
+Phase: 01 (Данные и каркас услуг) — READY TO EXECUTE
 Plans: 3 of 3 исполнено (Astro-каркас, снят 2026-12-09 — [docs/adr/ADR-003-static-website-no-build.md](../docs/adr/ADR-003-static-website-no-build.md))
 Status: pending — completed_phases 0
 Next action: перепланирование Phase 1 после [ADR-003](../docs/adr/ADR-003-static-website-no-build.md) (acceptance REQ-services-lines-hierarchy / REQ-growth-extensibility открыт в текущем каркасе; UAT по [docs/test-case.md](../docs/test-case.md) для текущих 16 страниц не проходил)
