@@ -40,10 +40,10 @@ Plans (executed history — не отмечать принятой):
 Plans (перепланирование 2026-12-21 — статический каркас, решения D-01…D-12):
 **Wave 1**
 - [x] 01-04-PLAN.md — цены «по смете» в скоупе: 18 слотов на 8 страницах (D-01) + бейзлайн гейтов (демонстрация линкера) + решение владельца по ориентирам главной
-- [ ] 01-07-PLAN.md — контрольный прогон скилла ssq-add-service-content (операция B(+A), изолированный worktree, отчёт) — REQ-growth-extensibility (D-05/D-06/D-07/D-08)
+- [x] 01-07-PLAN.md — контрольный прогон скилла ssq-add-service-content (операция B(+A), изолированный worktree, отчёт) — REQ-growth-extensibility (D-05/D-06/D-07/D-08)
 
 **Wave 2** *(зависит от 01-04)*
-- [ ] 01-05-PLAN.md — сверка шаблона 9 страниц услуг с эталоном zamena-provodki / patterns.md, сохранение содержимого (D-02)
+- [x] 01-05-PLAN.md — сверка шаблона 9 страниц услуг с эталоном zamena-provodki / patterns.md, сохранение содержимого (D-02)
 
 **Wave 3** *(зависит от 01-05)*
 - [ ] 01-06-PLAN.md — посадочные 2 направлений («Навигатор», якоря 5/5 и 4/4) + обзорная /services/ (card-паттерн)
@@ -107,7 +107,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Данные и каркас услуг | 4/8 | Awaiting UAT / superseded implementation — перепланирование | - |
+| 1. Данные и каркас услуг | 6/8 | Awaiting UAT / superseded implementation — перепланирование | - |
 | 2. Премиальная главная | 0/TBD | Not started | - |
 | 3. Страницы релиза и SEO | 0/TBD | Not started | - |
 | 4. Правовой гейт 152-ФЗ и выкат | 0/TBD | Not started | - |
