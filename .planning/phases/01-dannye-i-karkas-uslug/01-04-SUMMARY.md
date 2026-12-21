@@ -93,4 +93,43 @@ status: in-progress
 - lint 5/5 зелёные; `--check: ок (16 страниц, sitemap актуален)`; линкер HREF — 0 битых
 - скрины: **32 png** (8 страниц × до/после × w1280/w400)
 
-<!-- gsd:summary-in-progress-2 -->
+## Deviations from Plan
+
+### Auto-fixed Issues
+
+**1. [Rule 3 - Blocking] design-os/node_modules и build/tokens.css отсутствовали в ворктри**
+- **Found during:** Task 1 (первый прогон бейзлайна)
+- **Issue:** gitignored-каталоги не переносятся в ворктри; `npm run lint` падал (нет tokens.css), `tokens:build` падал (ERR_MODULE_NOT_FOUND)
+- **Fix:** node_modules восстановлен **копированием** из основного чекаута (не symlink — symlink не попадает под gitignore-паттерн `design-os/node_modules/` и мусорит `git status`); `build/tokens.css` сгенерирован `npm run tokens:build` + `tokens:deploy`. НИКАКИХ пакетов не устанавливалось (T-01-SC соблюдён); трекед www/styles/tokens.css после деплоя байт-идентичен HEAD (проверено diff)
+- **Files modified:** (вне git) design-os/node_modules, design-os/build/
+- **Commit:** n/a (окружение, не репозиторий)
+
+**2. [Environment - Assumption A1 RESEARCH] Playwright MCP недоступен — скрины сняты headless Chrome CLI**
+- **Found during:** Task 1
+- **Issue:** python-модуль playwright и npm-плейрайт отсутствуют в среде; установка запрещена фазой (T-01-SC, Package Legitimacy N/A)
+- **Fix:** Google Chrome 159 `--headless=new --screenshot --window-size` (w1280×2600 и w400×3200, --hide-scrollbars); рендер AYOCIN-токенов подтверждён визуально
+- **Files modified:** только screens/01-04/*.png
+- **Commit:** 2148c0e, 61dcbe0
+- **ASM-04-b не задействована:** скрины сняты автоматически, ручной съём владельца не потребовался
+
+**3. [Rule 1 - Plan defect в expected value гейта Task 2] `«<b>по смете</b>» -eq 3` даёт 5 и 4 по причинам, не связанным с правкой**
+- **Found during:** Task 2 (verify)
+- **Issue:** проверка плана считает ВСЕ b-слоты «по смете» (ожидание 3 на посадочную), но на бейзлайне 2 b-слота elektromontazh (razvodka, zamena-provodki) и 1 b-слот umniy-dom (umnyy-dom-pod-klyuch) уже были «по смете» — таблица вхождений PATTERNS (4 и 2 суммарно на посадочных) это задокументировала; ожидание 3 не учло прежние
+- **Fix:** замены доказаны per-slug-сверкой: все 6 целевых nav-слагов дают ровно 1 `<b>по смете</b>` на слот + 3 прежних b-слота целы; суммарные значения 5/4 сходятся с бейзлайном (4−2+3=5; 2−1+3=4)
+- **Files modified:** .planning/phases/01-dannye-i-karkas-uslug/01-04-SUMMARY.md (этот раздел)
+- **Commit:** 61dcbe0, текущий docs-коммит
+
+### Process notes (не отклонения-правки)
+- Две контрольные точки гейтов Task 2 (после посадочных / после услуг) объединены в один полный прогон после всех 7 правок — правки однотипные (содержимое слота perl-патчем); полный набор будет прогнан ещё раз на финальном прогоне плана.
+- Сервер `python3 -m http.server 8000` (из www/) переиспользован Task 2 из Task 1, остановлен после снятия скринов Task 2 (согласуется с «переиспользовать или поднять заново» Task 2).
+
+## Deferred Issues / Наблюдения (out of scope по Scope Boundary)
+
+- На w400 у всех страниц (и до, и после правок — идентично) правый край контента визуально обрезается на Capture-скринах (текст у правого края). Воспроизводится на эталонной zamena-provodki до правок — предположительно артефакт headless-скриншота (window-size 400 без учёта scrollbar/DSF) либо пре-существующий layout-дефект мобильной вёрстки **вне скоупа батча 1** (не тронут правками, оба скрина идентичны по геометрии). К проверке при UAT-приёмке владельца (D-09/D-10, test-case п.2 «400px без h-скролла») — не закрывается этим планом.
+
+## Known Stubs
+
+None — план не создаёт компонентов с незаполненными данными; правки текстовые, в пределах честного копирайтинга D-01.
+
+<!-- gsd:awaiting-decision-task-3 -->
+
