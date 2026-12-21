@@ -55,9 +55,17 @@ coverage:
     rationale: "Скрины — материал визуальной приёмки владельцем (D-10/D-12); автоматическая оценка визуального качества не заменяет приёмку"
 
 # Metrics
-duration: 18min
+duration: 183min (wall, включая ожидание recovery/фона; активная работа ~15 мин)
 completed: 2026-12-21
 status: complete
+
+# Actuals (#2632) — estimateTokens scale (chars/4 по текстовому diff; бинарные png исключены)
+actuals:
+  tokens: 3286
+  tasks: 2
+  commits: 2
+plan_head_before: 22713ba604d64f1d61084f64276955f24dcbb466
+plan_head_after: 5ec784ce0cd57a4842dab161ed142f1a50d65d10
 ---
 
 # Phase 1 Plan 05 Summary
@@ -105,8 +113,8 @@ status: complete
 
 ## Task Commits
 
-1. **Task 1: Tracer — сверка razvodka-elektriki** - `6b872af` (docs)
-2. **Task 2: Сверка остальных восьми страниц + скрины** - (см. ниже)
+1. **Task 1: Tracer — сверка razvodka-elektriki + pre-image** - `6b872af` (docs)
+2. **Task 2: Сверка остальных восьми страниц + скрины** - `5ec784c` (docs)
 
 ## Files Created/Modified
 - [screens/01-05/](screens/01-05/) — 18 скринов after (9 страниц × w1280/w400, Chrome headless CLI)
@@ -146,3 +154,8 @@ None - no external service configuration required.
 ---
 *Phase: 01-dannye-i-karkas-uslug*
 *Completed: 2026-12-21*
+
+## Self-Check: PASSED
+
+- SUMMARY.md существует; оба коммита (6b872af, 5ec784c) — предки HEAD; 18 скринов в screens/01-05/; md-link-check exit 0
+- Гейты полный прогон после всех правок: lint 5/5, site-map --check «16 страниц», grep 9/9 «по смете», 0 «от … ₽», uniq_h1=9
