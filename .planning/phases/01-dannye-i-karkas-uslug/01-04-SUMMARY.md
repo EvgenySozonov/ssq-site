@@ -28,8 +28,14 @@ key-files:
     - www/services/umniy-dom/umnyy-termostat/index.html
 key-decisions:
   - "Скриншоты сняты headless Chrome CLI (Playwright MCP недоступен в среде исполнения, установка зависимостей запрещена фазой — T-01-SC); ширины сохранены (w1280/w400), ASM-04-b не задействована"
+  - "Решение владельца (Task 3, 2026-12-21): home-out-of-scope — главная не трогается (locked D-03), расхождение цен главной зафиксировано как вход Phase 2"
 requirements-completed: []
-status: in-progress
+plan_head_before: 0beb3d87e4301b3da3cb6b62efbe24387dafe1ab
+actuals:
+  tokens: 22000    # chars/4 по текстовому диффу плана (88k chars, бинарные png исключены); estimate 38000 — переоценка, правки однострочные
+  tasks: 3
+  commits: 5       # 2148c0e, 61dcbe0, 4e7c81a + merge 0725b14 (оркестратор) + метадата-коммит Task 3
+status: final
 ---
 
 # Phase 01 Plan 04: Цены скоупа — только «по смете» (батч 1) Summary
@@ -131,5 +137,26 @@ status: in-progress
 
 None — план не создаёт компонентов с незаполненными данными; правки текстовые, в пределах честного копирайтинга D-01.
 
-<!-- gsd:awaiting-decision-task-3 -->
+## Решение владельца (Task 3 — checkpoint:decision RESOLVED)
+
+**Исход: `home-out-of-scope`** (решение владельца, 2026-12-21): главная www/index.html не трогается — locked [D-03](01-CONTEXT.md) (скоуп фазы 11 страниц, главная целиком переписывается в Phase 2).
+
+- Правок HTML в Task 3: **0** — исход зафиксирован только в этом SUMMARY; скрин решённого состояния не снимался (главу не трогали).
+- **Расхождение зафиксировано как вход для Phase 2:** блок главной «Ориентиры по ценам» содержит 7 ориентиров старой формы («от …₽»), при этом все 8 страниц скоупа после плана говорят «по смете» (Pitfall 3 [01-RESEARCH.md](01-RESEARCH.md) — расхождение страниц одного сервиса до Phase 2). Phase 2 устраняет его в контексте нового дизайна главной.
+- Альтернатива `home-fix-now` (микро-правка главной сверх locked-скоупа) отклонена владельцем.
+
+## Requirements (REQ-services-lines-hierarchy)
+
+- Верб `requirements.ready-ids` по плану: REQ-* — **blocked**; `requirements.mark-complete` отметку не произвёл (верб-гейт: требование по [../../REQUIREMENTS.md](../../REQUIREMENTS.md) не готово к «complete») → строка трейсабилити НЕ менялась, статус остаётся «Superseded implementation, acceptance не закрыта».
+- Обоснование: acceptance (ASM-04-a) закрывается автомат-гейтами планов 01-04…01-06; после плана 01-04 цепочка неполна — отметка «complete» была бы преждевременной. Для 01-05/01-06: ценовая форма эталонна, бейзлайн гейтов записан.
+
+## Self-Check: PASSED (spot-check Task 3)
+
+Проверка перед финализацией (2026-12-21):
+
+- Файлы: 01-04-SUMMARY.md, screens/01-04/ (32 png), 8 правленных страниц из files_modified — существуют ✓
+- Коммиты Tasks 1-2 в истории ветки: 2148c0e ✓, 61dcbe0 ✓, 4e7c81a ✓
+- www/ чист относительно HEAD — правок HTML в Task 3 нет ✓
+- Гейты полного прогона Task 2: lint 5/5, --check 16 страниц, линкер 0 битых, счётчик старых цен 0 ✓
+- STATE.md / ROADMAP.md не изменялись (контракт оркестратора) ✓
 
