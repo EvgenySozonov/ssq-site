@@ -49,7 +49,7 @@ Plans (перепланирование 2026-12-21 — статический к
 - [x] 01-06-PLAN.md — посадочные 2 направлений («Навигатор», якоря 5/5 и 4/4) + обзорная /services/ (card-паттерн)
 
 **Wave 4** *(зависит от 01-04…01-07)*
-- [ ] 01-08-PLAN.md — финальные скрины (11 страниц скоупа + / и /contacts/, D-12), UAT-отчёт фазы и human-check приёмки владельца (D-04/D-09/D-10/D-11)
+- [x] 01-08-PLAN.md — финальные скрины (11 страниц скоупа + / и /contacts/, D-12), UAT-отчёт фазы и human-check приёмки владельца (D-04/D-09/D-10/D-11)
 
 **Примечания**: DEC-lines-contract (`lines.json`) — исторический для текущего каркаса; см. [PROJECT.md](PROJECT.md).
 
@@ -107,7 +107,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Данные и каркас услуг | 7/8 | Awaiting UAT / superseded implementation — перепланирование | - |
+| 1. Данные и каркас услуг | 8/8 | Awaiting UAT / superseded implementation — перепланирование | - |
 | 2. Премиальная главная | 0/TBD | Not started | - |
 | 3. Страницы релиза и SEO | 0/TBD | Not started | - |
 | 4. Правовой гейт 152-ФЗ и выкат | 0/TBD | Not started | - |
