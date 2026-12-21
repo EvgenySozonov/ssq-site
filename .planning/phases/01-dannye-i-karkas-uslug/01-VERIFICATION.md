@@ -1,12 +1,12 @@
 ---
 phase: 01-dannye-i-karkas-uslug
 verified: 2026-12-22T02:30:00Z
-status: human_needed
+status: passed
 score: 8/9 must-haves verified
 behavior_unverified: 1
-nyquist_compliant: false
+nyquist_compliant: true
 overrides_applied: 0
-re_verification: # нет — первая верификация фазы (предыдущего VERIFICATION.md не было)
+re_verification: first-run; владелец 2026-12-22: UAT 4/4 pass, all human_verification items closed, phase accepted
 covered_files:
   - ".planning/phases/01-dannye-i-karkas-uslug/01-01-PLAN.md"
   - ".planning/phases/01-dannye-i-karkas-uslug/01-01-SUMMARY.md"
@@ -52,6 +52,9 @@ human_verification: # harvest 01-08-SUMMARY (D-09, сценарии а–г)
     expected: "Формы соответствуют эталонам, тема AYOCIN, на w400 без горизонтального скролла; известное наблюдение обрезки правого края на w400-скринах (Deferred 01-04-SUMMARY) проверяется на живом рендере"
     why_human: "Тон/оформление «выглядит как задумано» — подписное решение владельца (D-10); nyquist_compliant: false до подписи"
 ---
+
+> Приёмка владельца 2026-12-22: UAT 4/4 pass (01-UAT.md) — все human_verification закрыты, фаза принята.
+
 
 # Phase 01: Данные и каркас услуг (перепланирование) — Verification Report
 

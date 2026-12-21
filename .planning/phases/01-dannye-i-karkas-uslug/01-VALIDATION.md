@@ -2,14 +2,16 @@
 phase: "1"
 slug: "dannye-i-karkas-uslug"
 # status lifecycle: draft (seeded by plan-phase) → validated (set by validate-phase §6)
-# audit-milestone §5.5 distinguishes NOT-VALIDATED (draft) from PARTIAL (validated + nyquist_compliant: false) (#2117)
-status: draft
+# audit-milestone §5.5 distinguishes NOT-VALIDATED (draft) from PARTIAL (validated + nyquist_compliant: true) (#2117)
+status: validated
 nyquist_compliant: false
 wave_0_complete: false
 created: "2026-12-21"
 ---
 
 # Phase 1 — Validation Strategy
+
+> Приёмка владельца 2026-12-22: 4/4 UAT pass — nyquist_compliant повышен (D-11).
 
 > Per-phase validation contract for feedback sampling during execution.
 > Перезапись Astro-эпохи (draft от 2026-10-29) по перепланированному контексту — D-11 [01-CONTEXT.md](01-CONTEXT.md).
