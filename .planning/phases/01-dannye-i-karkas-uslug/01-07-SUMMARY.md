@@ -60,7 +60,7 @@ coverage:
     human_judgment: true
     rationale: "ADR-008: автоматика необходима, не достаточна — визуальная приёмка демо-страниц и подтверждение приёмки за владельцем"
 
-duration: TBDmin
+duration: 5min
 completed: 2026-12-21
 status: complete
 ---
@@ -77,9 +77,9 @@ Acceptance REQUIREMENTS.md: «процедура добавления напра
 
 ## Performance
 
-- **Duration:** ~12 min (20:30–20:42 UTC)
+- **Duration:** 5 min (20:30–20:35 UTC)
 - **Started:** 2026-12-21T20:30:12Z
-- **Completed:** 2026-12-21T20:42Z
+- **Completed:** 2026-12-21T20:34Z
 - **Tasks:** 2
 - **Files modified:** 3 (отчёт, SUMMARY, 12 скринов)
 
@@ -141,3 +141,9 @@ None - no external service configuration required.
 ---
 *Phase: 01-dannye-i-karkas-uslug*
 *Completed: 2026-12-21*
+
+## Self-Check: PASSED
+
+- 01-07-control-run-report.md, 01-07-SUMMARY.md, screens/01-07/ (12 PNG) — FOUND
+- Commits 885be65 (Task 1), f80df21 (Task 2) — предки HEAD
+- Демо-worktree отсутствует в `git worktree list`; .tmp убран
