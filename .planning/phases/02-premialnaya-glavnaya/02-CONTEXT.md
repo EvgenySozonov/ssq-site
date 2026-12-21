@@ -6,7 +6,7 @@
 <domain>
 ## Phase Boundary
 
-Главная продаёт премиальность без скидок: перестройка структуры `www/index.html`
+Главная продаёт премиальность без скидок: перестройка структуры [www/index.html](../../../www/index.html)
 под канон ROADMAP SC-1 ([design-system/patterns.md](../../../docs/design-system/patterns.md) — эталон)
 на теме AYOCIN с честным копирайтингом — до правового гейта и выката (Phase 4).
 
@@ -75,42 +75,42 @@
 **Downstream agents MUST read these before planning or implementing.**
 
 ### Каркас и решения
-- `docs/design-system/patterns.md` — эталон секций (canonical)
-- `.planning/ROADMAP.md` — Phase 2 SC-1…4 (канон структуры, «Работы/Отзывы скрыты»)
-- `.planning/phases/01-dannye-i-karkas-uslug/01-CONTEXT.md` — контекст Phase 1 (правило цен, содержимого)
-- `docs/adr/ADR-003-static-website-no-build.md` — статический каркас
-- `docs/adr/ADR-005-design-system-ayocin.md` — тема AYOCIN
-- `docs/adr/ADR-006-design-os.md` — токены + 5 линтеров
-- `docs/adr/ADR-008-quality-gates.md` — гейты + ручной слой приёмки
-- `docs/memory.md` — честный копирайтинг (средний уровень достоверности)
-- `.planning/WINDOWS.md` — cross-wave ledger (WR-01, deferred наблюдения)
-- `.planning/REQUIREMENTS.md` — REQ-premium-positioning scope
+- [docs/design-system/patterns.md](../../../docs/design-system/patterns.md) — эталон секций (canonical)
+- [.planning/ROADMAP.md](../../ROADMAP.md) — Phase 2 SC-1…4 (канон структуры, «Работы/Отзывы скрыты»)
+- [01-CONTEXT.md](../01-dannye-i-karkas-uslug/01-CONTEXT.md) — контекст Phase 1 (правило цен, содержимого)
+- [ADR-003](../../../docs/adr/ADR-003-static-website-no-build.md) — статический каркас
+- [ADR-005](../../../docs/adr/ADR-005-design-system-ayocin.md) — тема AYOCIN
+- [ADR-006](../../../docs/adr/ADR-006-design-os.md) — токены + 5 линтеров
+- [ADR-008](../../../docs/adr/ADR-008-quality-gates.md) — гейты + ручной слой приёмки
+- [docs/memory.md](../../../docs/memory.md) — честный копирайтинг (средний уровень достоверности)
+- [.planning/WINDOWS.md](../../WINDOWS.md) — cross-wave ledger (WR-01, deferred наблюдения)
+- [.planning/REQUIREMENTS.md](../../REQUIREMENTS.md) — REQ-premium-positioning scope
 
 ### Инфраструктура проверки
-- `docs/qa.md` — чеклисты приёмки
-- `docs/test-case.md` — сценарии «что увидеть глазами»
-- `.planning/phases/01-dannye-i-karkas-uslug/01-VALIDATION.md` — Validation Architecture фазы 1
-- `.claude/skills/ssq-usability-heuristics/SKILL.md` — юзабилити-эвристики для страницы
+- [docs/qa.md](../../../docs/qa.md) — чеклисты приёмки
+- [docs/test-case.md](../../../docs/test-case.md) — сценарии «что увидеть глазами»
+- [01-VALIDATION.md](../01-dannye-i-karkas-uslug/01-VALIDATION.md) — Validation Architecture фазы 1
+- [ssq-usability-heuristics](../../../.claude/skills/ssq-usability-heuristics/SKILL.md) — юзабилити-эвристики для страницы
 </canonical_refs>
 
 <code_context>
 ## Existing Code Insights
 
 ### Reusable Assets
-- Живая главная `www/index.html` — все секции канона уже в вёрстке; правки структурные + ценовой слой
-- Эталон посадочной «Навигатор» `www/services/elektromontazh/index.html` — паттерн nav-<b>+span цен (Phase 1)
+- Живая главная [www/index.html](../../../www/index.html) — все секции канона уже в вёрстке; правки структурные + ценовой слой
+- Эталон посадочной [www/services/elektromontazh/index.html](../../../www/services/elektromontazh/index.html) — паттерн nav-<b>+span цен (Phase 1)
 - 5 линтеров Design OS + site-map-build — автоматический контроль
 - Design OS «логика → код» скиллы (ssq-section-spec / ssq-design-screen) — для секций, если вёрстка новая потребуется
 - Точные grep-формы Phase 1 (RESEARCH) — свёрки цен (`grep -rnoE 'от [0-9][^<]{0,15}₽' www/index.html` → 0)
 
 ### Established Patterns
 - Хедер/футер идентичны всем страницам (lint-parity)
-- Токены через `www/styles/tokens.css` (генерируемый; руками не править)
+- Токены через [www/styles/tokens.css](../../../www/styles/tokens.css) (генерируемый; руками не править)
 - Скрин-конвейер Chrome headless CLI (прецедент Phase 1, Playwright MCP недоступен)
 
 ### Integration Points
 - CTA-первый экран и CTA-футер сохраняются; ссылки на `/services/`, `/contacts/` не меняются
-- README карта URL↔файл не меняется (главная остаётся `www/index.html`)
+- README карта URL↔файл не меняется (главная остаётся [www/index.html](../../../www/index.html))
 </code_context>
 
 <specifics>
