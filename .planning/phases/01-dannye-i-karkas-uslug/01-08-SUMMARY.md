@@ -70,9 +70,9 @@ completed: 2026-12-21
 status: complete
 plan_head_before: 27dae9e6bfd8f1cafd8962093642bfa85cbde84f
 actuals:
-  tokens: 7000    # chars/4 по текстовому диффу (SUMMARY md); бинарные png исключены — 28×png не считаются текстом
+  tokens: 6434    # chars/4 по текстовому диффу (SUMMARY 25737 chars); бинарные png исключены — 28×png не считаются текстом; estimate 32000 — переоценка (доки + скрины CLI, без правок www/)
   tasks: 2
-  commits: 3      # Task 1 (screens+SUMMARY), Task 2 (UAT-разделы SUMMARY), финальный docs-коммит
+  commits: 3      # c2c4198 (Task 1: screens+SUMMARY), b72154d (Task 2: UAT-разделы), финальный docs-коммит
 ---
 
 # Phase 01 Plan 08: Финальный гейт-суит + скрин-набор D-12 + UAT-отчёт фазы Summary
@@ -129,7 +129,7 @@ actuals:
 ## Task Commits
 
 1. **Task 1: Полный гейт-суит + финальный скрин-набор** — `c2c4198` (feat: screens/01-08/ 28 png + SUMMARY с таблицей гейтов и инвентарём)
-2. **Task 2: UAT-отчёт фазы** — см. хеш ниже (docs: acceptance-строки, исход по главной, human-check, nyquist-строка)
+2. **Task 2: UAT-отчёт фазы** — `b72154d` (docs: acceptance-строки, исход по главной, human-check, nyquist-строка)
 
 ## Deviations from Plan
 
@@ -230,4 +230,16 @@ None — план не создаёт компонентов сайта; вых�
 
 ## Requirements
 
-- `requirements-completed` остаётся пустым при обоих REQ в requirements-фронмэттере плана: acceptance обеих REQ финализируется только подписью владельца по скринам (PROH-08-a) — отметка «complete» преждевременна до приёмки; тот же подход, что в [01-04-SUMMARY.md](01-04-SUMMARY.md) (verb-гейт mark-complete не отметит, пока требование не готово).
+- `requirements-completed` остаётся пустым при обоих REQ во фронмэттере плана: acceptance обеих REQ финализируется только подписью владельца по скринам (PROH-08-a) — отметка «complete» преждевременна до приёмки; тот же подход, что в [01-04-SUMMARY.md](01-04-SUMMARY.md) (verb-гейт mark-complete не отметит, пока требование не готово).
+
+## Self-Check: PASSED
+
+Проверка перед финализацией (2026-12-21):
+
+- screens/01-08/ — 28 png на диске ✓ (гейт ≥ 26, D-12)
+- 01-08-SUMMARY.md на диске ✓
+- Коммиты Task 1/Task 2 в истории ветки: c2c4198 ✓, b72154d ✓
+- md-link-check SUMMARY: exit 0, BROKEN нет ✓
+- Гейты финального прогона (Task 1): lint 5/5, --check 16 страниц, линкер 0 битых, цены 0/9-on-9 ✓
+- STATE.md / ROADMAP.md не изменялись (контракт оркестратора: `git status` — только screens/01-08/ и SUMMARY) ✓
+- 01-VALIDATION.md не повышался до validated — nyquist_compliant: false остаётся до подписи владельца ✓
