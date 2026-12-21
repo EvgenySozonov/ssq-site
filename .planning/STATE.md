@@ -5,15 +5,14 @@ milestone_name: (v1.1 и далее — будущие фазы)
 current_phase: 2
 current_phase_name: Премиальная главная
 status: planning
-stopped_at: Phase 01 complete, ready to plan Phase 2
-last_updated: "2026-12-21T21:09:51.146Z"
-state_head: 13b2459c9829a074905c29d15312729917750f78
+stopped_at: Phase 2 context gathered
+last_updated: "2026-12-21T21:33:40.219Z"
+state_head: faabfc3c109a82d927d4d9b14708693ded45c30d
 progress:
   total_phases: 4
   completed_phases: 1
   total_plans: 8
   completed_plans: 8
-  percent: 25
 last_activity: 2026-12-17
 last_activity_desc: актуализация planning-контракта под статический каркас (ADR-003); Phase 1 — перепланирование
 ---
@@ -90,6 +89,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-19T10:53:38.017Z
-Stopped at: Phase 01 complete, ready to plan Phase 2
-Resume file: .planning/phases/01-dannye-i-karkas-uslug/01-CONTEXT.md
+Last session: 2026-12-21T21:33:40.148Z
+Stopped at: Phase 2 context gathered
+Resume file: .planning/phases/02-premialnaya-glavnaya/02-CONTEXT.md
