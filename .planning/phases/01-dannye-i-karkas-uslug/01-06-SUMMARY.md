@@ -21,7 +21,7 @@ affects: [01-08 (финал фазы: отчёт, финальные скрин�
 actuals:
   tokens: 20000 # chars/4 по реализованному diff (скрины ~0.3 МБ + md ~11 кБ; правки www/ — 0)
   tasks: 2
-  commits: 2 # gsd-plan-head-before-01-06 (af1c699) .. HEAD
+  commits: 2 # MEASURED: gsd-plan-head-before-01-06 (af1c699) .. HEAD (b4fe899)
 
 # Tech tracking
 tech-stack:
@@ -139,10 +139,13 @@ status: complete
 
 ## Task Commits
 
-1. **Task 1: Tracer — посадочная umniy-dom (свёрка с эталоном, пред-image, гейты, скрины)** — `b1445a7` (feat)
-2. **Task 2: elektromontazh + обзорная + финальные свёртки (линкер, скрины, SUMMARY)** — `(см. ниже)` (feat)
+1. **Task 1: Tracer — посадочная umniy-dom (пред-image, гейты, скрины)** — `b1445a7` (feat)
+2. **Task 2: elektromontazh + обзорная + финальные свёртки (линкер, скрины, SUMMARY)** — `b4fe899` (feat)
 
 **Plan metadata:** финальный docs-коммит SUMMARY — `(см. git log)`.
+
+**plan_head_before:** af1c699ec66cc88b6e98d02d7dfd84028f7c54dc
+**plan_head_after:** b4fe899a43bba6daadd6db2ff4f6c72499d4a89b
 
 ## Files Created/Modified
 
@@ -208,6 +211,8 @@ None - no external service configuration required.
 
 None — no stubs created; ни одна страница не содержит placeholder-контента (правок не было).
 
-## Self-Check: PENDING
+## Self-Check: PASSED
 
-(заполняется финальным коммитом)
+- Файлы: screens/01-06/ (6 png) и 01-06-SUMMARY.md — существуют; 3 страницы www/ не изменялись (сверка без правок).
+- Коммиты: b1445a7, b4fe899 — оба в ancestry HEAD; план 2 Task-коммита (измерено: 2 от af1c699).
+- STATE.md / ROADMAP.md — не изменялись (владелец-оркестратор).
