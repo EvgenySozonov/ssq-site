@@ -5,6 +5,12 @@ description: "Деплой SSQ-site на Beget Shared: rsync www/ по SSH, от
 
 # Деплой SSQ-site на Beget Shared
 
+> ⚠️ **DEPRECATED (2026-12-22)**: ADR-001 Superseded →
+> [ADR-012](../../../docs/adr/ADR-012-vercel-hosting.md) — хостинг переезжает на Vercel,
+> rsync-деплой и CGI-контур закрываются. Актуальный скилл деплоя —
+> [ssq-deploy-vercel](../ssq-deploy-vercel/SKILL.md). Оставшееся ниже верно только
+> до завершения миграции (Beget обслуживает прод на переходный период).
+
 Источники решений: [ADR-001](../../../docs/adr/ADR-001-beget-hosting-rsync-deploy.md) (Beget Shared,
 rsync-деплой) и [ADR-003](../../../docs/adr/ADR-003-static-website-no-build.md) (снятие Astro,
 сайт = статика `www/`).
