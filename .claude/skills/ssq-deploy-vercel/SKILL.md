@@ -17,8 +17,8 @@ description: "Деплой SSQ-site на Vercel (ADR-012): Git-connect прод,
 - Прод подключён к GitHub (`EvgenySozonov/ssq-site`): push в `main` →
   авто-деплой; PR → превью-деплой. Ручной выкат не нужен.
 - Статика без сборки: **Framework Preset = Other**, **Build Command пустой**,
-  Output Directory — `www` (в `vercel.json`: `outputDirectory: "www"`;
-  файл создаётся в задаче миграции). Альтернатива — Root Directory `www/` в
+  Output Directory — `www` (в [vercel.json](../../../vercel.json):
+  `outputDirectory: "www"`). Альтернатива — Root Directory `www/` в
   Project Settings; при расхождении — проверять фактическое поведение деплоя.
 - Сборка/Node-рантайм в проде отсутствуют ([ADR-012](../../../docs/adr/ADR-012-vercel-hosting.md)).
 
@@ -32,9 +32,9 @@ description: "Деплой SSQ-site на Vercel (ADR-012): Git-connect прод,
    карте URL↔файл в README.
 4. Домен: Project → **Settings → Domains** → добавить `smart-square.ru` и
    `www.smart-square.ru`; рекомендованные DNS-записи Vercel выводит в
-   дашборде (не подставлять значения по памяти). Так как NS домена сейчас на
-   Beget — либо сменить NS на Vercel, либо внести A/CNAME у Beget; выбор
-   фиксируется в задаче миграции.
+   дашборде (не подставлять значения по памяти). Вариант по DNS: оставить NS
+   регистратора и заменить только A/CNAME записи у него (реализовано) или
+   сменить NS целиком на Vercel.
 5. Редирект `smart-sq.ru → smart-square.ru` воспроизвести в Vercel (Domains,
    Redirect to), пока домен `smart-sq.ru` жив у регистратора.
 6. Smoke: все страницы прод-домена отвечают 200; smoke-тест формы — после
@@ -55,15 +55,30 @@ description: "Деплой SSQ-site на Vercel (ADR-012): Git-connect прод,
 - Прод-секреты → Project Settings → Environment Variables (Vercel); значения
   вне git, не печатать.
 
+## Статус миграции с Beget
+
+- **Миграция завершена 2026-12-22.** Прод — `smart-square.ru` на Vercel,
+  проект `ssq-site-www` (имя с суффиксом `-www` — фактическое, после импорта).
+- DNS: NS остался на reg.ru (регистратор); в зоне reg.ru заменены записи:
+  `A @` → IP из дашборда Vercel, `CNAME www` → `cname.vercel-dns.com`,
+  TTL 3600. Значения A-записи сверять с кнопкой Copy в Vercel Domains — они
+  менялись со временем (старое значение 76.76.21.21 сейчас отдаёт 404).
+- Beget-скилл хранится как архив; хостинг и секреты `.env-ssq` Beget
+  отключаются вручную владельцем.
+
+## Проверка прода из окружения агентов
+
+- DNS прод-домена проверять через DoH, не через локальные resolvers:
+  `curl -H "accept: application/dns-json" "https://cloudflare-dns.com/dns-query?name=smart-square.ru&type=A"`.
+- HTTPS к прод-домену из локали может рваться (VPN-перехват DNS, direct к
+  Vercel-ингрессу блокируется). Рабочий канал по HTTP 80: запросы с
+  `Host`-заголовком на ингресс (`curl -H "Host: smart-square.ru"
+  http://76.76.21.241/…`) — 308 = редирект на HTTPS (норма), 404 = домен
+  не привязан. Полные HTTP(S)-контент-проверки — на `*.vercel.app`-домен
+  проекта (через VPN он достаётся).
+
 ## Откат (rollback)
 
 - Прод = git: откат — redeploy предыдущего деплоя из дашборда
   (Deployments → промоутить стабильный) или `git revert` + push.
 - Ручных резервных копий docroot больше нет; источник истины — git-история.
-
-## Статус миграции с Beget
-
-- Beget продолжает обслуживать прод до завершения переезда; ADR-001
-  архивирован статусом Superseded.
-- После переезда: DNS прод-домена смотрит на Vercel, хостинг Beget
-  отключается, скилл ssq-deploy-beget остаётся архивным.
