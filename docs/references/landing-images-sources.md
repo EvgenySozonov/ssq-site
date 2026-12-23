@@ -14,6 +14,7 @@
 | `process-smeta.jpg` | StockSnap UP9J4EZYNJ | CC0 | https://stocksnap.io/photo/office-work-UP9J4EZYNJ | шаг 2 «Смета и договор» (2026-12-24) |
 | `process-montazh.jpg` | StockSnap 5OFPE51CY7 | CC0 | https://stocksnap.io/photo/electrician-electricity-5OFPE51CY7 | шаг 3 «Монтаж»; исходник 2832×4256 обрезан до 960×640 по рукам в щите (2026-12-24) |
 | `process-sdacha.jpg` | PxHere #619151 | CC0 | https://pxhere.com/en/photo/619151 | шаг 4 «Сдача»; CDN PxHere отдаёт максимум 800px по прямой ссылке (2026-12-24) |
+| `approach-smart-home.jpg` | Burst (Shopify) `female-homeowner-using-smart-home` | Burst License — royalty-free, без атрибуции, для коммерческого использования (НЕ CC0) | https://burst.shopifycdn.com/photos/female-homeowner-using-smart-home.jpg | главная, секция «Один подрядчик, две инженерии» (2026-12-24); 1200×800 → 960×640 |
 
 CC0 не требует атрибуции; источники записаны для прослеживаемости. Найдено через Openverse API
 (api.openverse.org, source=stocksnap, license=cc0), 2026-11-17. Скачаны версии 960w JPG
@@ -41,6 +42,16 @@ CC0 не требует атрибуции; источники записаны 
   одной серии StockSnap + кадр PxHere. Все четыре просмотрены вручную; отклонены: интерьеры
   «modern wooden interior» (датированный люкс), «quaint vintage interior» (лавка), светильник
   на белой стене (пустой кадр).
+- 2026-12-24, фото секции «Один подрядчик, две инженерии»: прежний `direction-umniy-dom.jpg`
+  дублировал карточку направления на `/services/` — заменён. Каналы на этот момент: поиск
+  Openverse исчерпан до 25.12, CirrusSearch Викисклада отдавал `cirrussearch-too-busy-error`,
+  StockSnap/rawpixel/Pexels закрыты. Единственный рабочий источник — Burst (Shopify):
+  sitemap `https://www.shopify.com/stock-photos/sitemap/photos.xml` (24 403 слага) даёт
+  прямой CDN `https://burst.shopifycdn.com/photos/<slug>.jpg?width=1200&format=pjpg`.
+  **Лицензия Burst — не CC0**, а royalty-free «free for commercial use, no attribution
+  required» (https://www.shopify.com/stock-photos/about-us): для проекта это расширение
+  конвенции CC0, решение владельца — при переходе на реальную съёмку вопрос снимается.
+  Осторожно: отдаваемое изображение не всегда соответствует смыслу слага (проверять глазами).
 - В вёрстке — hero (скрыт на мобильных, где и так плотный первый экран) и изображения карточек
   направлений с aspect-[4/3] + object-cover.
 
