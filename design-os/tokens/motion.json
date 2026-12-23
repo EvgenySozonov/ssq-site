@@ -1,3 +1,5 @@
 {
-  "durMicro": { "$type": "duration", "$value": "0.12s" }
+  "durMicro": { "$type": "duration", "$value": "0.12s" },
+  "durReveal": { "$type": "duration", "$value": "0.5s" },
+  "durStagger": { "$type": "duration", "$value": "0.035s" }
 }

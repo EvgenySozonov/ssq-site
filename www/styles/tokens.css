@@ -33,6 +33,8 @@
     --container: 1280px;
     --gutter: clamp(16px, 4vw, 64px);
     --dur-micro: 0.12s;
+    --dur-reveal: 0.5s;
+    --dur-stagger: 0.035s;
   }
   :root, :host {
     /* Механика Tailwind v4 — машинный слой, не дизайн-токены (design-os/tokens/tailwind-base.json) */
@@ -51,10 +53,20 @@
     --text-2xl--line-height: calc(2 / 1.5);
     --text-3xl: 1.875rem;
     --text-3xl--line-height: calc(2.25 / 1.875);
+    --text-4xl: 2.25rem;
+    --text-4xl--line-height: calc(2.5 / 2.25);
+    --text-5xl: 3rem;
+    --text-5xl--line-height: 1.1;
+    --text-6xl: 3.75rem;
+    --text-6xl--line-height: 1.05;
+    --text-7xl: 4.5rem;
+    --text-7xl--line-height: 1;
     --leading-relaxed: 1.625;
     --default-transition-duration: .15s;
     --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
+    --text-ghost: clamp(6rem, 14vw, 11rem);
+    --opacity-ghost: 0.06;
   }
 }

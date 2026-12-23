@@ -28,6 +28,44 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
 
 # Не-архитектурные решения
 
+## 2026-12-24. Секция «Как идёт работа» — v8 «фото-карточки ч/б → цвет»
+- Референс владельца — 21st.dev `vaib215/color-change-card`. `npx shadcn add` не применим:
+  реестр 21st.dev отдаёт 403 `authentication_required`, а в проекте нет React/сборки (ADR-003).
+  Исходник получен из превью-бандла `cdn.21st.dev/vaib215/color-change-card/default/bundle.*.html`.
+- Механика перенесена на CSS: сетка 1→2 колонки, карточка `min-height: 256px`, фото
+  `saturate(0)` → hover `saturate(1)` + `scale(1.1)`, ролл заголовка по словам и буквам
+  (сплит — `initProcessRoll()` в [gsap-anim.js](../www/js/gsap-anim.js), каскад — `--dur-stagger`).
+  Новые токены `--dur-reveal` (0.5s) и `--dur-stagger` (0.035s) в
+  [motion.json](../design-os/tokens/motion.json).
+- Бесконечная drag-карусель (v7) снята целиком: остров `initProcess`, классы `.process-*`,
+  подключение `Draggable.min.js` / `InertiaPlugin.min.js`. Файлы плагинов удалены из `www/js/`
+  2026-12-24 (решение владельца); в `www/js/` остались `gsap.min.js`, `ScrollTrigger.min.js`, `gsap-anim.js`.
+- Отклонения от референса (сознательные): стрелка `↗` заменена номером шага (стрелка на
+  неинтерактивной карточке обещает переход); добавлен скрим снизу — без него кремовый текст
+  на светлых фото даёт контраст ниже 2:1; заголовки шагов не сокращались (правки текста — за владельцем).
+- Фото — четыре новых CC0-снимка ([landing-images-sources.md](references/landing-images-sources.md)),
+  ни один не дублирует уже стоящие на сайте. Временный сток до реальной съёмки объектов.
+- Спека секции: [spec.md](../design-os/product-plan/sections/process-steps/spec.md); TDD-раннер
+  `node design-os/product-plan/sections/process-steps/run-tests.mjs` — 5/5.
+
+
+## 2026-12-23. Сторонний скилл ui-ux-pro-max: глобальная установка, роль справочная
+- Поставлен `ui-ux-pro-max` (nextlevelbuilder/ui-ux-pro-max-skill, MIT, тег v2.15.0)
+  командой `gh skill install … --agent claude-code --scope user --allow-hidden-dirs --pin v2.15.0`
+  → `~/.claude/skills/ui-ux-pro-max` (3.5 МБ, 70 файлов). В git проекта не попал,
+  `~/.claude/settings.json` установка не меняет, хуков не добавляет; удаление — сносом каталога.
+- Отклонено: установка в `.claude/skills/` проекта (3.9 МБ в коммите вместе с тест-фикстурами);
+  весь плагин через `/plugin marketplace` (тянет 7 скиллов, среди них конкурирующие с Design OS
+  `design-system` и `ui-styling`); npm-путь `npm i -g ui-ux-pro-max-cli` (лишний, `gh skill install` нативный).
+- Роль — справочник: стили, палитры, типографика, UX-эвристики. Токены и палитра остаются из
+  `design-os` (AYOCIN), приоритет у скиллов `ssq-design-system` / `ssq-design-screen`.
+  Правило закреплено в [CLAUDE.md](../CLAUDE.md):36, секция «Инструменты и среда».
+- Проверка содержимого: в рабочих `scripts/*.py` нет `requests` / `socket` / `subprocess` /
+  `os.system` / `eval` / `exec`; из сети только `urllib.parse` в `validate_data.py`; локальный
+  поиск (`scripts/search.py`) работает.
+- Риск: на запрос про умный дом / электромонтаж скилл рекомендует Glassmorphism, тёмный navy
+  `#0F172A` и кислотно-зелёный CTA `#22C55E` — расходится с AYOCIN; следить, чтобы не подменял токены.
+
 ## 2026-12-19. Карта URL↔файл генерируется, how-site-works.md удалён
 - `docs/how-site-works.md` удалён (решение владельца): дублировал дерево `www/` и устаревал первым.
 - Карта URL↔файл — генерируется скриптом [.claude/helpers/site-map-build.cjs](../.claude/helpers/site-map-build.cjs)
