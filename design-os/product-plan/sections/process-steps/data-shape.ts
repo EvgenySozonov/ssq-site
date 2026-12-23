@@ -20,7 +20,7 @@ export interface ProcessStep {
   title: string;
   /** Описание шага (текст под заголовком) */
   description: string;
-  /** Фото карточки: ч/б по умолчанию, раскрашивается на hover */
+  /** Фото карточки: в натуральном цвете, на hover приближается */
   image: ProcessStepImage;
 }
 

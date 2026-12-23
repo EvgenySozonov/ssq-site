@@ -1,5 +1,5 @@
 /**
- * TDD-раннер секции `process-steps` (вариант 8 «фото-карточки ч/б → цвет») —
+ * TDD-раннер секции `process-steps` (вариант 8b «фото-карточки в цвете») —
  * проверки 1–5 из tests.md против React-компонента (react-dom/server).
  * Запуск: node design-os/product-plan/sections/process-steps/run-tests.mjs
  */

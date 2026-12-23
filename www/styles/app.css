@@ -23,17 +23,18 @@
 .lg\:mt-2{margin-top:calc(var(--spacing) * 2)}
 @media (width>=64rem){.lg\:grid-cols-\[minmax\(0\,3fr\)_minmax\(0\,7fr\)\]{grid-template-columns:minmax(0,3fr) minmax(0,7fr)}}
 @media (width>=64rem){.lg\:grid{display:grid}}
-/* SSQ: process-steps v8 «фото-карточки ч/б → цвет» (решение 2026-12-24,
-   референс 21st.dev vaib215/color-change-card, ADR-011). Сетка 1 → 2 колонки,
-   карточка фикс. 256px, фото раскрашивается и приближается на hover (только
-   pointer-fine), заголовок — ролл по буквам. Сплит букв делает JS-остров
-   (process-roll в gsap-anim.js); без JS — обычный h3, без ролла. */
+/* SSQ: process-steps v8b «фото-карточки в цвете» (решение владельца 2026-12-24:
+   ч/б-старт v8 отменён, цвет натуральный без коррекции; референс 21st.dev
+   vaib215/color-change-card, ADR-011). Сетка 1 → 2 колонки, карточка фикс.
+   256px, фото приближается на hover (только pointer-fine), заголовок — ролл
+   по буквам. Сплит букв делает JS-остров (process-roll в gsap-anim.js);
+   без JS — обычный h3, без ролла. */
 .pflow{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(var(--spacing) * 4)}
 .pflow-card{position:relative;min-height:256px;overflow:hidden;background:var(--color-line)}
 /* Скрим: в референсе его нет, но у нас описания длиннее и фото светлее —
    без него кремовый текст на бумаге даёт контраст ниже 2:1. */
 .pflow-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,color-mix(in oklab, var(--color-espresso-surface) 78%, transparent),color-mix(in oklab, var(--color-espresso-surface) 34%, transparent) 42%,transparent 72%),linear-gradient(to bottom,color-mix(in oklab, var(--color-espresso-surface) 30%, transparent),transparent 28%)}
-.pflow-media{position:absolute;inset:0;transform:scale(1);transition:transform var(--dur-reveal) ease-out,filter var(--dur-reveal) ease-out}
+.pflow-media{position:absolute;inset:0;transform:scale(1);transition:transform var(--dur-reveal) ease-out}
 .pflow-media img{width:100%;height:100%;object-fit:cover}
 .pflow-body{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--spacing) * 4);min-height:inherit;padding:calc(var(--spacing) * 4);color:color-mix(in oklab, var(--color-bg) 84%, transparent);transition:color var(--dur-reveal) ease-out}
 .pflow-num{display:block;align-self:flex-end;font:500 var(--text-3xl)/1 var(--font-num)}
@@ -45,8 +46,7 @@
 .pflow-roll > span{display:block}
 @media (width>=48rem){.pflow{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--spacing) * 8)}}
 @media (hover:hover) and (pointer:fine){
-  .pflow-media{filter:saturate(0)}
-  .pflow-card:hover .pflow-media{filter:saturate(1);transform:scale(1.1)}
+  .pflow-card:hover .pflow-media{transform:scale(1.1)}
   .pflow-card:hover .pflow-body{color:var(--color-bg)}
   .pflow-card:hover .pflow-roll{transform:translateY(-50%)}
 }

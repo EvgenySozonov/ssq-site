@@ -1,0 +1,43 @@
+---
+title: "Фото карточек «Как идёт работа» — в цвете по умолчанию, hover только приближает"
+author: EvgenySozonov
+date: 2026-12-23
+branch: main
+cost: { minutes: 7, tokens: 1062880 }
+id: l-d9afbbb7
+scope: repo
+status: active
+src: agent
+touches:
+  - www/styles/app.css
+  - design-os/product-plan/sections/process-steps/spec.md
+  - docs/memory.md
+  - www/images/process-osmotr.jpg
+  - www/images/process-smeta.jpg
+  - www/images/process-montazh.jpg
+  - www/images/process-sdacha.jpg
+  - design-os/product-plan/preview/process-steps/screenshot-1280-hover.png
+  - design-os/product-plan/preview/process-steps/index.html
+  - design-os/product-plan/preview/process-steps/screenshot-1280.png
+---
+
+## Decided
+Владелец (2026-12-24) отменил ч/б-старт у фото-карточек секции: цвет натуральный, без палитровой коррекции; hover оставляет только scale(1.1) и ролл заголовка. Скрим (эспрессо-градиент на карточке) по решению владельца НЕ трогаем, даже если цвет под ним выглядит тёмным: контраст кремового текста важнее насыщенности. Объём правки — прод-CSS + спека/тесты/превью-комментарий + скриншоты превью + запись в логе решений.
+Проверять контраст текста, лежащего на фото со скримом, так: снять текстовый слой (`.pflow-body{visibility:hidden}`), сделать кроп карточки — это чистый фон; отдельно снять тот же кроп с текстом; в каждом пикселе, где покрытие штриха ≥0.5, посчитать WCAG-контраст между эффективным цветом текста (cream 84% `--color-bg` поверх фона) и этим же фоном. Отчитываться медианой и минимумом, а не одним числом. Сравнение «до/после» делать инъекцией `page.addStyleTag('.pflow-media{filter:saturate(0)}')` в живую страницу: файлы не меняются, состояние воспроизводится точно.
+
+## Tried and ruled out
+- Лёгкий палитровый грейд (saturate ≈0.9 + тёплый слой) — отклонён: владелец хочет честный цвет, риск «грязных» светлых фото.
+- Убрать hover-эффекты совсем — отклонён: теряется отклик на десктопе.
+- Точечное приглушение только «пёстрых» фото (синяя спецовка) — отклонено: разнобой между карточками одной сетки.
+- Перекомпоновка карточки (текст на сплошной эспрессо-плашке, фото сверху без затемнения) — отклонено: это другая композиция и правка разметки; скрим оставлен как есть.
+- Считать min по всему прямоугольнику бокса (`getBoundingClientRect` заголовка/описания) — отклонено: даёт 1.5–2.7:1 там, где текста нет (яркие пятна фото между строк), и завышает проблему.
+- Оценка «на глаз» по скриншоту и сравнение площадей — отклонено: не воспроизводится и не годится как приёмка.
+- PIL/numpy для пикселей — в системном python3 их нет; PNG разбирается stdlib-ом (zlib + распаковка фильтров строк), скрипт ставился в /tmp, не в репо.
+
+## Watch out
+Ч/б-состояние жило только в `@media (hover:hover) and (pointer:fine)` — на тач-устройствах фото уже были цветными, то есть правка выравнивает десктоп с мобилкой, а не меняет всю секцию.
+
+In the code: механика — `www/styles/app.css` (блок `@media (hover:hover) and (pointer:fine)`, правило `.pflow-media{filter:saturate(0)}` и hover `.pflow-card:hover .pflow-media`); эталон — `design-os/product-plan/preview/process-steps/` (тянет прод-CSS); спека — `design-os/product-plan/sections/process-steps/spec.md` таблица состояний и строка про transition; приёмка — `tests.md` п.6; лог — `docs/memory.md` запись 2026-12-24 про v8.
+Браузер Playwright MCP держит профиль `~/Library/Caches/ms-playwright-mcp/mcp-chrome-*` и при параллельной сессии отдаёт «Browser is already in use» — тогда запускать playwright из npx-кеша напрямую (пакет `~/.npm/_npx/*/node_modules/playwright`), но версию браузера сверять с `playwright-core/browsers.json`: у разных кешей chromium-сборки 1247/1254/1259, несовпадение даёт «Executable doesn't exist». Скрим секции не менялся, поэтому у карточек 2 и 3 («Смета», «Монтаж») контраст заголовка остаётся ~2.3–2.8:1 — это осознанный выбор владельца, а не недосмотр.
+
+In the code: прод-CSS — `www/styles/app.css` (`.pflow-card::after` — скрим, `.pflow-media`, `.pflow-body{color:color-mix(in oklab, var(--color-bg) 84%, transparent)}`); замер шёл на превью `design-os/product-plan/preview/process-steps/index.html` через `python3 -m http.server 8010 --directory <корень репо>`; локальные серверы после замеров гасить (`pkill -f "http.server 8010"`).
