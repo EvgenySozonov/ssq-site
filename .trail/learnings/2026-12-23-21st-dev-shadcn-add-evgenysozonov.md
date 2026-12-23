@@ -3,7 +3,7 @@ title: "Исходник компонента с 21st.dev берётся из п
 author: EvgenySozonov
 date: 2026-12-23
 branch: main
-cost: { minutes: 30, tokens: 5403011 }
+cost: { minutes: 45, tokens: 7260861 }
 id: l-90d0b654
 scope: repo
 status: active
@@ -28,12 +28,15 @@ touches:
 
 Пути в эталоне только относительные (../../../../www/…), because превью должно открываться и по http, и через file:// при передаче агенту.
 Единый стиль фото на сайте — ч/б по умолчанию, цвет только как отклик на наведение в кликабельных карточках. Причина: в ч/б перестают конфликтовать сами снимки — на /services/ рядом стоят электрик в синей спецовке (холодный кадр) и тёплая столовая (янтарный кадр), и именно это читалось как разнобой; фильтр был только у секции процесса и был тут ни при чём.
+Для стоковых фото в этом проекте есть резервный канал на случай, когда всё остальное закрыто: sitemap Burst `https://www.shopify.com/stock-photos/sitemap/photos.xml` (24 403 слага) даёт прямые CDN-ссылки `https://burst.shopifycdn.com/photos/<slug>.jpg?width=1200&format=pjpg&exif=0&iptc=0`, because 2026-12-24 одновременно отвалились все привычные источники: Openverse исчерпал анонимный лимит на сутки, CirrusSearch Викисклада отдавал cirrussearch-too-busy-error, поиск StockSnap/rawpixel/Pexels — 403 и таймауты, а images.pexels.com без знания ID бесполезен.
 
 ## Tried and ruled out
 - `curl https://21st.dev/r/<author>/<slug>` с браузерным User-Agent — 403 `authentication_required`; страница компонента отдаётся 200, но кода в SSR-payload нет.
 - WebFetch на 21st.dev — домен не проходит проверку безопасности у клиента.
 - Проверка глобального вида через правку файлов — отклонена: оба варианта (всё ч/б и всё цветное) снимаются инъекцией `<style>img{filter:saturate(0)!important}</style>` в живую страницу через CDP, файлы при этом не трогаются, поэтому до решения владельца в рабочем дереве ничего не меняется.
 - «Все фото цветные» — вариант живой, но снимает эффект секции процесса (серое → цвет при наведении), за которым владелец и шёл к референсу.
+- Категории Викисклада вместо поиска (`list=categorymembers`) — работают при живом API, но годного материала не дают: Category:Distribution boards забита историческими щитами электростанций.
+- PxHere по техническим запросам («switchboard», «home automation», «electrical panel») — отклонён: выдача не по теме, качество ниже планки сайта.
 
 ## Watch out
 - В бандле код минифицирован и перемешан с рантаймом: искать по имени компонента (`ColorChangeCards`, `Card`), пропсы читаются прямо из JSX-вызовов. Тайминги и классы Tailwind там точные — по ним и переносить.
@@ -54,3 +57,8 @@ In the code: эталон — design-os/product-plan/preview/process-steps/index
 - Скрим под текстом — это читаемость, а не приём стилизации фото: распространять его на кадры без текста не нужно, иначе получится уже другой стиль.
 
 In the code: инвентарь — фото живут на `www/index.html` (hero, «Один подрядчик», 4 шага процесса, финальный CTA) и `www/services/index.html` (2 карточки направлений); на страницах услуг фото нет. Фильтр — `.pflow-media` в `www/styles/app.css`; обводка — `.photo-frame img`.
+- Слаги Burst не соответствуют содержимому: `female-homeowner-using-smart-home` отдаёт руку с мотком кабелей или касание колонки, `hand-full-of-wires` — наоборот. Сопоставлять только по хешу скачанного файла и глазами, иначе в доку provenance попадает чужой URL.
+- Лицензия Burst — royalty-free «free for commercial use, no attribution required», но не CC0. Для проекта это расширение конвенции CC0: фиксировать в docs/references/landing-images-sources.md явно, а не как CC0.
+- Sitemap весит 18 МБ — качать один раз в /tmp и грепать слаги локально, а не в цикле запросов.
+
+In the code: приём и лицензии — docs/references/landing-images-sources.md; новый файл секции — www/images/approach-smart-home.jpg.
