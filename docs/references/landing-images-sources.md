@@ -9,7 +9,7 @@
 | `hero-pendant-lights.jpg` | StockSnap VN3XVDEZJS | CC0 | https://stocksnap.io/photo/pendant-lights-VN3XVDEZJS | hero главной — заменён 2026-11-18 (см. ниже) |
 | `direction-electromontazh.jpg` | StockSnap QJ55PI34SY | CC0 | https://stocksnap.io/photo/electrician-electricity-QJ55PI34SY | карточка «Электромонтаж» |
 | `direction-umniy-dom.jpg` | StockSnap DYTXNUKGP2 | CC0 | https://stocksnap.io/photo/dining-room-DYTXNUKGP2 | карточка «Умный дом» |
-| `hero-living-room.jpg` | rawpixel #6043312 | CC0 | https://www.rawpixel.com/image/6043312 | hero главной, с 2026-11-18 — «уютный люкс», гостиная с камином |
+| `hero-living-room.jpg` | не указан (файл предоставлен владельцем) | не указана | — | hero главной с 2026-12-24 — 3D-визуализация кухни-гостиной с сенсорным управлением на столешнице; исходник 5824×3264 сжат до 1920×1076 (q82, 304 КБ). Прежний кадр — rawpixel #6043312, CC0, гостиная с камином (2026-11-18 — 2026-12-24) |
 | `process-osmotr.jpg` | StockSnap 3A5FXM89OG | CC0 | https://stocksnap.io/photo/electrician-electricity-3A5FXM89OG | секция «Как идёт работа», шаг 1 «Заявка и осмотр» (2026-12-24) |
 | `process-smeta.jpg` | StockSnap UP9J4EZYNJ | CC0 | https://stocksnap.io/photo/office-work-UP9J4EZYNJ | шаг 2 «Смета и договор» (2026-12-24) |
 | `process-montazh.jpg` | StockSnap 5OFPE51CY7 | CC0 | https://stocksnap.io/photo/electrician-electricity-5OFPE51CY7 | шаг 3 «Монтаж»; исходник 2832×4256 обрезан до 960×640 по рукам в щите (2026-12-24) |
