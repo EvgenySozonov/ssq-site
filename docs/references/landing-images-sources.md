@@ -14,7 +14,7 @@
 | `process-smeta.jpg` | StockSnap UP9J4EZYNJ | CC0 | https://stocksnap.io/photo/office-work-UP9J4EZYNJ | шаг 2 «Смета и договор» (2026-12-24) |
 | `process-montazh.jpg` | StockSnap 5OFPE51CY7 | CC0 | https://stocksnap.io/photo/electrician-electricity-5OFPE51CY7 | шаг 3 «Монтаж»; исходник 2832×4256 обрезан до 960×640 по рукам в щите (2026-12-24) |
 | `process-sdacha.jpg` | PxHere #619151 | CC0 | https://pxhere.com/en/photo/619151 | шаг 4 «Сдача»; CDN PxHere отдаёт максимум 800px по прямой ссылке (2026-12-24) |
-| `approach-smart-home.jpg` | Burst (Shopify) `female-homeowner-using-smart-home` | Burst License — royalty-free, без атрибуции, для коммерческого использования (НЕ CC0) | https://burst.shopifycdn.com/photos/female-homeowner-using-smart-home.jpg | главная, секция «Один подрядчик, две инженерии» (2026-12-24); 1200×800 → 960×640 |
+| `approach-smart-home.jpg` | не указан (файл предоставлен владельцем) | не указана | — | главная, секция «Один подрядчик, две инженерии»; 3D-визуализация кухни с сенсорной панелью на столешнице. С 2026-12-24 — исходник 3584×5376 обрезан по центру до 4:3 и сжат до 1200×900 (q82, 215 КБ вместо 4,9 МБ). Прежний кадр — Burst `female-homeowner-using-smart-home`, royalty-free, 1200×800 |
 
 CC0 не требует атрибуции; источники записаны для прослеживаемости. Найдено через Openverse API
 (api.openverse.org, source=stocksnap, license=cc0), 2026-11-17. Скачаны версии 960w JPG
