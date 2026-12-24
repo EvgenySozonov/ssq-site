@@ -92,10 +92,17 @@ async function sendToTelegram(text) {
     });
     const data = await res.json().catch(() => null);
     if (!res.ok || !data || data.ok !== true) {
+      // подробности — только в лог Vercel: клиенту они не нужны, токен в лог не попадает
+      console.error('[contact] Telegram отклонил отправку', {
+        status: res.status,
+        description: data && data.description,
+        chat_id_masked: chatId.slice(0, 3) + '…(' + chatId.length + ' симв.)',
+      });
       return { ok: false, status: 502, error: 'Не удалось доставить заявку. Позвоните нам' };
     }
     return { ok: true };
   } catch (e) {
+    console.error('[contact] Telegram недоступен:', e && e.message);
     return { ok: false, status: 502, error: 'Не удалось доставить заявку. Позвоните нам' };
   } finally {
     clearTimeout(timer);
