@@ -25,7 +25,7 @@ ADR-012 закрыл CGI-контур и записал: «форма — JS-о�
 
 Доставка выполняется **единственной серверной функцией на том же Vercel**: [www/api/contact.js](../../www/api/contact.js)
 (Node-рантайм, URL `/api/contact`). Функция лежит внутри `www/`, потому что **Root Directory
-проекта Vercel — `www`**; корневой [vercel.json](../../vercel.json) в такой конфигурации не применяется, а статика
+проекта Vercel — `www`**; конфиг проекта — [www/vercel.json](../../www/vercel.json) (он и есть корень проекта), а статика
 `www/` раздаётся как выходной каталог проекта.
 
 - Контракт с клиентом не меняется: POST JSON `{name, phone, comment, source, agree, website}`
