@@ -6,7 +6,8 @@
 
 | Файл | Источник | Лицензия | Ссылка | Использование |
 |---|---|---|---|---|
-| `hero-pendant-lights.jpg` | StockSnap VN3XVDEZJS | CC0 | https://stocksnap.io/photo/pendant-lights-VN3XVDEZJS | hero главной — заменён 2026-11-18 (см. ниже) |
+| `closing-plan-review.jpg` | не указан (файл предоставлен владельцем) | не указана | — | секция «Обсудим ваш проект?» — двое рассматривают план дома на стене (2026-12-24); 1200×900 из исходника 3952×3952, 128 КБ |
+| `hero-pendant-lights.jpg` | StockSnap VN3XVDEZJS | CC0 | https://stocksnap.io/photo/pendant-lights-VN3XVDEZJS | 960×640; с 2026-12-24 — секция «Один подрядчик, две инженерии» (до этого — hero главной, 2026-11-18) |
 | `direction-electromontazh.jpg` | StockSnap QJ55PI34SY | CC0 | https://stocksnap.io/photo/electrician-electricity-QJ55PI34SY | карточка «Электромонтаж» |
 | `direction-umniy-dom.jpg` | StockSnap DYTXNUKGP2 | CC0 | https://stocksnap.io/photo/dining-room-DYTXNUKGP2 | карточка «Умный дом» |
 | `hero-living-room.jpg` | не указан (файл предоставлен владельцем) | не указана | — | hero главной с 2026-12-24 — 3D-визуализация кухни-гостиной с сенсорным управлением на столешнице; исходник 5824×3264 сжат до 1920×1076 (q82, 304 КБ). Прежний кадр — rawpixel #6043312, CC0, гостиная с камином (2026-11-18 — 2026-12-24) |
@@ -14,7 +15,7 @@
 | `process-smeta.jpg` | StockSnap UP9J4EZYNJ | CC0 | https://stocksnap.io/photo/office-work-UP9J4EZYNJ | шаг 2 «Смета и договор» (2026-12-24) |
 | `process-montazh.jpg` | StockSnap 5OFPE51CY7 | CC0 | https://stocksnap.io/photo/electrician-electricity-5OFPE51CY7 | шаг 3 «Монтаж»; исходник 2832×4256 обрезан до 960×640 по рукам в щите (2026-12-24) |
 | `process-sdacha.jpg` | PxHere #619151 | CC0 | https://pxhere.com/en/photo/619151 | шаг 4 «Сдача»; CDN PxHere отдаёт максимум 800px по прямой ссылке (2026-12-24) |
-| `approach-smart-home.jpg` | не указан (файл предоставлен владельцем) | не указана | — | главная, секция «Один подрядчик, две инженерии» — двое рассматривают план дома на стене (2026-12-24). Исходник 3952×3952 обрезан по центру до 4:3 и сжат до 1200×900 (q82, 128 КБ). Прежние кадры: 3D-визуализация кухни, до неё — Burst `female-homeowner-using-smart-home` |
+| ~~`approach-smart-home.jpg`~~ | не указан (файл предоставлен владельцем) | — | — | **удалён 2026-12-24**: план-фото переехало в `closing-plan-review.jpg`, в «Один подрядчик» встали светильники |
 
 CC0 не требует атрибуции; источники записаны для прослеживаемости. Найдено через Openverse API
 (api.openverse.org, source=stocksnap, license=cc0), 2026-11-17. Скачаны версии 960w JPG
