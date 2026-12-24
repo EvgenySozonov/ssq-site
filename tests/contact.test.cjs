@@ -52,9 +52,9 @@ const valid = { name: 'Иван', phone: '+7 (915) 000-11-22', comment: 'Нуж�
   process.env.TELEGRAM_BOT_TOKEN = 'test-token';
   process.env.TELEGRAM_CHAT_ID = '42';
 
-  const { __test } = require('../api/contact.js');
+  const { __test } = require('../www/api/contact.js');
   __test.rateHits.clear();
-  const handler = require('../api/contact.js');
+  const handler = require('../www/api/contact.js');
 
   const cases = [];
   const check = (name, fn) => cases.push({ name, fn });

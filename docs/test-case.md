@@ -48,7 +48,7 @@
 ## 7. Деплой и приёмка прода
 
 - Перед выкатом пройдены [qa.md](qa.md), [security-checklist.md](security-checklist.md) и гейты [ssq-deploy-beget](../.claude/skills/ssq-deploy-beget/SKILL.md).
-- Деплой — Vercel из GitHub без этапа сборки; CGI-контура больше нет, форма идёт через серверную функцию [api/contact.js](../api/contact.js) → Telegram ([ADR-013](adr/ADR-013-form-vercel-function-telegram.md)), секреты — в Environment Variables Vercel.
+- Деплой — Vercel из GitHub без этапа сборки; CGI-контура больше нет, форма идёт через серверную функцию [api/contact.js](../www/api/contact.js) → Telegram ([ADR-013](adr/ADR-013-form-vercel-function-telegram.md)), секреты — в Environment Variables Vercel.
 - После выката сайт открывается на `smart-square.ru`, тестовая заявка доставляется в Telegram, сбой доставки возвращает честный `502 {ok:false}`.
 - `smart-sq.ru` отвечает 301-редиректом на `smart-square.ru`.
 - `.env` отсутствует в git: `git check-ignore .env` возвращает путь; в репозитории допустим только [.env.example](../.env.example).

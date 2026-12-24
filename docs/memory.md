@@ -22,7 +22,7 @@
 | [ADR-010](adr/ADR-010-c4-docs.md) | Архдок — C4 в Structurizr DSL (модель требует ревизии после снятия Astro) | Accepted |
 | [ADR-011](adr/ADR-011-design-os-product-plan.md) | Design OS — процесс «логика → код» по модели Builder Methods: спека секции + TS data-shape до React-компонента; двухрежимный пакет (React / HTML-эталон); Product Planning остаётся у GSD | Accepted |
 | [ADR-012](adr/ADR-012-vercel-hosting.md) | Хостинг Vercel вместо Beget (ADR-001/002/004 superseded); форма — внешний сервис, выбор при реализации | Accepted (в части формы superseded ADR-013) |
-| [ADR-013](adr/ADR-013-form-vercel-function-telegram.md) | Форма заявок: серверная функция Vercel [api/contact.js](../api/contact.js) → Telegram; внешний форм-сервис отклонён (нет нативного Telegram, ломает JSON-контракт клиента) | Accepted |
+| [ADR-013](adr/ADR-013-form-vercel-function-telegram.md) | Форма заявок: серверная функция Vercel [api/contact.js](../www/api/contact.js) → Telegram; внешний форм-сервис отклонён (нет нативного Telegram, ломает JSON-контракт клиента) | Accepted |
 
 Удалённые устаревшие записи (Astro-стек «вариант A», ESLint-гейты, «Ночная медь»,
 lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории этого файла.

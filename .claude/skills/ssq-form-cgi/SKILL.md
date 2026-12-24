@@ -18,7 +18,7 @@ description: "Контракт формы заявок SSQ-site: поля/сос
 
 ## Текущее состояние (Vercel, один контур)
 
-- Эндпоинт — `/api/contact`, реализация [api/contact.js](../../../api/contact.js) (Node-рантайм Vercel).
+- Эндпоинт — `/api/contact`, реализация [api/contact.js](../../../www/api/contact.js) (Node-рантайм Vercel).
   Клиент на `/contacts/` шлёт POST JSON `{name, phone, comment, source, agree, website}`
   и ждёт `{ok:true}` либо `{ok:false, error}`.
 - Функция делает: валидацию полей, honeypot (боту — ответ как при успехе, отправки нет),

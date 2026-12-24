@@ -22,7 +22,7 @@
 |---|---|---|
 | Добавлен/удалён маршрут | § Экраны + § Рёбра переходов | `find www -name "index.html" | sort` |
 | Правка хедера/футера/меню | § Рёбра переходов | `grep -rn "href" www --include=index.html` + гейт `lint-parity` |
-| Правка формы или [api/contact.js](../api/contact.js) | § Состояния формы — только ссылка на контракт, без его дублирования | [qa.md](qa.md), «Форма» + [security-checklist.md](security-checklist.md) |
+| Правка формы или [api/contact.js](../www/api/contact.js) | § Состояния формы — только ссылка на контракт, без его дублирования | [qa.md](qa.md), «Форма» + [security-checklist.md](security-checklist.md) |
 | Добавлена/удалена страница услуги | § Экраны + § Путь заявки | `find www/services -name "index.html" | sort` |
 | `/portfolio/` встроен в навигацию | § Путь заявки + § Разрывы | `grep -rn 'href="/portfolio/"' www --include=index.html` |
 | Смена темы/токенов | Сюда не заносить — только [design-system/index.md](design-system/index.md) | [design-system/tokens.md](design-system/tokens.md) |

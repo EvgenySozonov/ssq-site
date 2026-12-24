@@ -76,7 +76,7 @@
 
 - **Скиллы** — `.claude/skills/`; один-лайнеры:
   - `ssq-design-system` — тема AYOCIN + Design OS: DTCG-источник, генерация токенов, паттерны-эталоны.
-  - `ssq-form-cgi` — контракт формы: поля, honeypot, rate-limit, 400/502, секреты; доставка — [api/contact.js](api/contact.js) → Telegram ([ADR-013](docs/adr/ADR-013-form-vercel-function-telegram.md)).
+  - `ssq-form-cgi` — контракт формы: поля, honeypot, rate-limit, 400/502, секреты; доставка — [www/api/contact.js](www/api/contact.js) → Telegram ([ADR-013](docs/adr/ADR-013-form-vercel-function-telegram.md)).
   - `ssq-deploy-vercel` — выкат/откат на Vercel: Git-connect, авто-деплой, preview по PR, env-секреты; `ssq-deploy-beget` — DEPRECATED ([ADR-012](docs/adr/ADR-012-vercel-hosting.md)).
   - `ssq-add-service-content` — добавление направления/услуги: страницы, карточки, цены «по смете», карта, гейты; субагент — `functional-admin` (`.claude/agents/`).
   - `ssq-section-spec` / `ssq-design-screen` / `ssq-export-product` — процесс Design OS «логика → код» ([ADR-011](docs/adr/ADR-011-design-os-product-plan.md)): спека → React-компонент → пакет; активация с Phase 2.
@@ -112,7 +112,7 @@ cd www && python3 -m http.server 8000   # → http://localhost:8000
 
 Деплой — Vercel: push в `main` (репозиторий `EvgenySozonov/ssq-site`) запускает авто-деплой статики `www/`; preview-деплои — по PR. Секреты (например `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` для формы) — в Environment Variables проекта Vercel, в git их нет. Порядок выката, откат и проверка — скилл [ssq-deploy-vercel](.claude/skills/ssq-deploy-vercel/SKILL.md); прежний Beget-контур снят ([ADR-012](docs/adr/ADR-012-vercel-hosting.md)).
 
-Форма заявок в локальном запуске не работает: `/api/contact` — серверная функция Vercel, `python3 -m http.server` её не исполняет (валидация и состояния проверяются в браузере, доставка — на preview-деплое; код — [api/contact.js](api/contact.js)).
+Форма заявок в локальном запуске не работает: `/api/contact` — серверная функция Vercel, `python3 -m http.server` её не исполняет (валидация и состояния проверяются в браузере, доставка — на preview-деплое; код — [www/api/contact.js](www/api/contact.js)).
 
 ## С чего начать
 
