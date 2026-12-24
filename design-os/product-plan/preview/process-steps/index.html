@@ -1,15 +1,15 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Preview: секция «Как идёт работа» — Умный квадрат</title><meta name="description" content="Preview-эталон секции process-steps (Design OS, ADR-011, dev-слой product-plan). В прод не выкатывается."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&family=Azeret+Mono:wght@500&display=swap"><link rel="stylesheet" href="../../../../www/styles/app.css"><!-- Отклонений от прод-разметки нет: та же секция, те же классы pflow-*, тот же
      остров (gsap-anim.js → initProcessRoll) вместо копии логики в превью.
      Отличаются только пути: ассеты и скрипты подключены относительно этого файла,
-     чтобы эталон открывался и по http, и через file://. --></head><!-- Preview-эталон секции `process-steps` (вариант 8c «фото-карточки в цвете, один сигнал»):
+     чтобы эталон открывался и по http, и через file://. --></head><!-- Preview-эталон секции `process-steps` (вариант 8d «фото-карточки в цвете»):
      конвертация components/ProcessSteps.tsx под живой класс-слой www/styles/app.css.
      Данные — sections/process-steps/sample-data.ts (тексты шагов = прод-контент,
      правки только владельцем). Фото — реальные ассеты проекта, CC0, провенанс:
      docs/references/landing-images-sources.md.
 
-     Механика (v8c, аудит Hallmark 2026-12-24): фото в цвете и неподвижно,
-     на pointer-fine уезжает вверх только заголовок (сплит делает остров);
-     скрим двухступенчатый, контраст под штрихами ≥4,5:1. На тач — статичные
+     Механика (v8d, решение владельца 2026-12-24): фото в цвете, на pointer-fine
+     scale(1.1) и ролл заголовка (сплит делает остров); под reduced-motion зума нет.
+     Скрим двухступенчатый, контраст под штрихами ≥4,5:1. На тач — статичные
      карточки. Без JS заголовок цельный, ролла нет.
      Правки www/ запрещены: в прод
      эталон попадает только через обычный контур (гейты ADR-008 + приёмка).
