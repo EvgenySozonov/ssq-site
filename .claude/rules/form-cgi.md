@@ -1,12 +1,12 @@
 ---
 paths:
-  - "www/cgi-bin/**"
+  - "api/**"
   - "www/contacts/**"
   - "www/index.html"
 ---
 
 # Контракт формы заявок
 
-- Следуй скиллу [ssq-form-cgi](../skills/ssq-form-cgi/SKILL.md) — он единственный источник контракта формы (поля, валидация, honeypot, rate-limit, доставка Telegram, 400/502); endpoint — `/cgi-bin/contact.py`, телефон из HTML `data-phone`/`data-phone-href`.
+- Следуй скиллу [ssq-form-cgi](../skills/ssq-form-cgi/SKILL.md) — он единственный источник контракта формы (поля, валидация, honeypot, rate-limit, доставка Telegram, 400/502); endpoint — `/api/contact` (функция [api/contact.js](../../api/contact.js) → Telegram), телефон из HTML `data-phone`/`data-phone-href`.
 - Гейты после правок формы: чек-лист «Форма» из [docs/qa.md](../../docs/qa.md) целиком.
-- `.env` не читается из docroot; секреты — вне него ([ssq-deploy-beget](../skills/ssq-deploy-beget/SKILL.md), [ADR-004](../../docs/adr/ADR-004-form-cgi-security.md)).
+- Секреты формы — только Environment Variables Vercel (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`); в git их нет ([ADR-013](../../docs/adr/ADR-013-form-vercel-function-telegram.md)).

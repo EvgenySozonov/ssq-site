@@ -1,6 +1,6 @@
 # ADR-012: Хостинг Vercel вместо Beget; форма — внешний сервис
 
-- **Статус**: Accepted
+- **Статус**: Accepted; **в части выбора доставки формы superseded** → [ADR-013](ADR-013-form-vercel-function-telegram.md) (2026-12-24)
 - **Дата**: 2026-12-22
 - **Supersedes**: [ADR-001](ADR-001-beget-hosting-rsync-deploy.md) (хостинг Beget + rsync-деплой), [ADR-002](ADR-002-form-cgi-python-telegram.md) (доставка заявок через CGI), [ADR-004](ADR-004-form-cgi-security.md) (безопасность CGI)
 
@@ -27,7 +27,8 @@
 - rsync-деплой и CGI-контур закрываются; скилл ssq-deploy-beget и CGI-часть
   ssq-form-cgi подлежат переработке (правило docs-truth — синхронно с ADR).
 - **Форма заявок**: JS-отправка на внешний сервис форм; выбор конкретного
-  сервиса — при реализации (сравнение cost/юрисдикция/интеграция). Отправка в
+  сервиса — при реализации. **Реализовано иначе** — см. [ADR-013](ADR-013-form-vercel-function-telegram.md):
+  серверная функция Vercel [api/contact.js](../../api/contact.js) → Telegram Bot API (сравнение cost/юрисдикция/интеграция). Отправка в
   Telegram сохраняется как требование к уведомлениям (см. Последствия).
 - Секреты формы: токен/ключи — в настройках Vercel (env) и/или внешнего
   сервиса, вне git ([ADR-007](ADR-007-agent-permissions.md)).

@@ -9,41 +9,42 @@
 
 - [ ] `.env` не в индексе git: `git check-ignore .env` возвращает путь. Только [.env.example](../.env.example).
 - [ ] В diff коммита нет токенов (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`), URL с ними, скриншотов `.env-ssq`.
-- [ ] Сгенерирован новый токен → не печатать, не коммитить, дать владельцу команду для ручной установки (скилл [ssq-deploy-beget](../.claude/skills/ssq-deploy-beget/SKILL.md), «Секреты»).
+- [ ] Сгенерирован новый токен → не печатать, не коммитить; владелец ставит его в Environment Variables Vercel (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) — скилл [ssq-form-cgi](../.claude/skills/ssq-form-cgi/SKILL.md), «Секреты формы».
 - [ ] В чате `.env` не читался даже «для проверки» ([.planning/codebase/CONCERNS.md](../.planning/codebase/CONCERNS.md), «Секреты»).
 
-## 2. CGI-эндпоинт `contact.py` (при правках эндпоинта)
+## 2. Серверная функция `/api/contact` (при правках доставки)
 
-Контракт целиком — [ssq-form-cgi](../.claude/skills/ssq-form-cgi/SKILL.md), §6.2; реализация — [www/cgi-bin/contact.py](../www/cgi-bin/contact.py). Здесь только чек-пункты:
+Контракт целиком — [ssq-form-cgi](../.claude/skills/ssq-form-cgi/SKILL.md); реализация — [api/contact.js](../api/contact.js); решение — [ADR-013](adr/ADR-013-form-vercel-function-telegram.md). Здесь только чек-пункты:
 
-- [ ] Метод только `POST`; JSON и form-encoded принимаются; остальные методы отклоняются.
-- [ ] Валидация: пустые обязательные, некорректный телефон РФ, несогласие с чекбоксом → `400 {ok: false, error: ...}`.
-- [ ] Length-валидация действует на сервере: `name` ≤ 100, `comment` ≤ 1000, `source` ≤ 60; превышение → `400` с дружелюбным текстом. Клиентские `maxlength` для имени и комментария в [www/contacts/index.html](../www/contacts/index.html) синхронны, источник выбирается из закрытого списка.
+- [ ] Метод только `POST`; остальные → `405`.
+- [ ] Origin проверяется: домены сайта и preview `*.vercel.app`; чужой → `403`.
+- [ ] Валидация на сервере (клиент обходится): имя ≥ 2 и ≤ 80, телефон РФ (8/7 → `7XXXXXXXXXX`), комментарий ≤ 2000 усекается, источник — закрытый список ≤ 60, `agree === true`.
 - [ ] Honeypot `website` заполнен → `{ok: true}` без доставки, реального отказа боту нет.
-- [ ] Rate-limit по IP: лимит `FORM_RATE_LIMIT_PER_HOUR` (10/ч по умолчанию), счётчик в `/tmp`; превышение — `400` с текстом ошибки.
-- [ ] Отказ доставки → честный `502 {ok: false}`; тихая потеря заявки недопустима (kpi-функция).
-- [ ] Только stdlib Python 3; таймаут Telegram 5 с.
+- [ ] Rate-limit: 5 заявок / 10 минут на IP (в памяти инстанса — ограничение честно записано в ADR-013; при росте трафика нужен внешний стор).
+- [ ] Telegram недоступен / токен отозван → `502 {ok: false}` + телефон в тексте; тихая потеря заявки недопустима (kpi-функция).
+- [ ] Переменные окружения не заданы → `500` с текстом «не настроена доставка» (не молчаливый успех).
+- [ ] Текст в Telegram экранируется (`& < > "`), `parse_mode: HTML`, таймаут 8 с через `AbortController`.
+- [ ] `node tests/contact.test.cjs` — 10/10.
 
 ## 3. Клиентская форма `/contacts/` и CTA (при правках формы)
 
 Ожидаемое поведение UI — [qa.md](qa.md), «Форма» (проверять после каждой правки). Безопасностные дополнения:
 
 - [ ] `novalidate` + собственная подсветка ошибок; состояния `idle → sending → ok / error` соответствуют инлайн-скрипту [www/contacts/index.html](../www/contacts/index.html).
-- [ ] Клиентская валидация не заменяет серверные проверки из блока 2.
+- [ ] Клиентская валидация не заменяет серверные проверки из блока 2; эндпоинт в разметке — `/api/contact` (`data-endpoint`).
 - [ ] Телефон и `tel:` хранятся инлайн в HTML и синхронны на всех 16 страницах `www/`, включая видимые контакты, `data-phone`/`data-phone-href` формы и фоллбек ошибки.
 - [ ] Ошибка эндпоинта → видимый текст ошибки + телефон, не «тихая» потеря.
 
-## 4. Деплой на Beget (перед rsync)
+## 4. Деплой на Vercel (перед push в `main`)
 
-- [ ] Источник выката — `www/`; в нём отсутствуют `.env`, любые `*.env` и другие секретные файлы. Список rsync проверен глазами до отправки.
-- [ ] Прод-секреты лежат в `/home/<user>/.env-ssq` вне docroot, путь `SSQ_ENV_PATH`, env-vars приоритетнее файла.
-- [ ] rsync секретный файл не трогает (создаётся вручную один раз).
-- [ ] [www/cgi-bin/.htaccess](../www/cgi-bin/.htaccess) с `AddHandler cgi-script .py` + `ExecCGI` входит в выкат; CGI для `.py` включён в панели Beget.
-- [ ] Права на [www/cgi-bin/contact.py](../www/cgi-bin/contact.py) позволяют исполнение (CGI-требование).
+- [ ] Источник выката — `www/` (статика) + `api/` (функции); секретных файлов в `www/` нет.
+- [ ] Секреты формы — только Environment Variables Vercel, не в файлах репозитория ([ADR-007](adr/ADR-007-agent-permissions.md), [ADR-013](adr/ADR-013-form-vercel-function-telegram.md)).
+- [ ] Push в `main` = прод; изменения, ломающие форму, проверяются на preview-деплое до merge.
+- [ ] Порядок и откат — скилл [ssq-deploy-vercel](../.claude/skills/ssq-deploy-vercel/SKILL.md). Beget-контур снят ([ADR-012](adr/ADR-012-vercel-hosting.md)).
 
 ## 5. 152-ФЗ (блокер выката формы)
 
-- [ ] Политика ПДн живёт на `/legal/privacy/`; форма на неё ссылается; чекбокс обязательный ([ssq-deploy-beget](../.claude/skills/ssq-deploy-beget/SKILL.md), гейт 3).
+- [ ] Политика ПДн живёт на `/legal/privacy/`; форма на неё ссылается; чекбокс обязательный (проверяется и в функции, `/api/contact`).
 - [ ] Реквизиты ИП на сайте присутствуют.
 - [ ] Форма не выходит в прод раньше политики и реквизитов.
 
@@ -54,9 +55,9 @@
 
 ## 7. Закрытые и принятые риски из CONCERNS.md (проверять статус на каждом релизе)
 
-История первичного аудита — [.planning/codebase/CONCERNS.md](../.planning/codebase/CONCERNS.md); решения — [ADR-004](adr/ADR-004-form-cgi-security.md). Статусы на 2026-10-29:
+История первичного аудита — [.planning/codebase/CONCERNS.md](../.planning/codebase/CONCERNS.md); решения — [ADR-004](adr/ADR-004-form-cgi-security.md) (CGI-контур, архив). Пункты ниже закрыты в CGI-реализации и перенесены по смыслу в функцию `/api/contact`: XFF-резолв у Vercel не нужен (IP приходит из платформы), Origin-гейт и лимиты длины живут в [api/contact.js](../api/contact.js). Статусы на 2026-10-29:
 
-- [x] `X-Forwarded-For` спуфится → rate-limit обходится. **Закрыто 2026-10-29**: `client_ip()` в [www/cgi-bin/contact.py](../www/cgi-bin/contact.py) резолвит правую публичную запись XFF за приватным `REMOTE_ADDR`, левые клиентские записи игнорируются; публичный `REMOTE_ADDR` — клиент напрямую.
+- [x] `X-Forwarded-For` спуфится → rate-limit обходится. **Закрыто 2026-10-29** для CGI; на Vercel IP приходит из платформы (`x-forwarded-for` ставит сама платформа), левые записи клиента не учитываются.
 - [x] Нет проверки `Origin`/`Referer`. **Закрыто 2026-10-29**: строгий гейт в `origin_violation()` (пустой/чужой → 400); переопределение для отладки — `SSQ_FORM_ALLOWED_ORIGINS`.
 - [x] Нет лимитов длины полей. **Закрыто 2026-10-29**: действующая серверная и клиентская проверка зафиксирована в блоке 2.
 - [x] `/tmp` недоступен → rate-limit молча исчезает. **Принято 2026-10-29**: fail-open сохранён, заявки не блокируются; предупреждение `rate-limit counter unavailable` уходит в stderr → error-log Beget.
