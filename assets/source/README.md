@@ -7,11 +7,15 @@
 | Файл | Размер | Что это | Куда идёт |
 |---|---|---|---|
 | [hero-living-room-full.jpg](hero-living-room-full.jpg) | 5824×3264, 4,7 МБ | 3D-визуализация кухни-гостиной с сенсорной панелью | hero главной: [hero-living-room.jpg](../../www/images/hero-living-room.jpg), 1920×1076 |
+| [IMG_0706.HEIC](IMG_0706.HEIC) | 4032×3024, 3,5 МБ | фото со своего объекта: щит с модулями автоматизации | секция «Один подрядчик, две инженерии»: [approach-panel-automation.jpg](../../www/images/approach-panel-automation.jpg), 1200×900 |
 | [approach-plan-review-full.jpg](approach-plan-review-full.jpg) | 3952×3952, 5,3 МБ | фото: двое рассматривают план дома на стене | секция «Обсудим ваш проект?»: [closing-plan-review.jpg](../../www/images/closing-plan-review.jpg), 1200×900 |
 
 ## Как получены рабочие файлы
 
 ```bash
+# щит (HEIC → JPEG): ширина 1200, качество 70 (кадр детальный, ниже качество роняет вес)
+sips -s format jpeg -Z 1200 -s formatOptions 70 IMG_0706.HEIC --out ../../www/images/approach-panel-automation.jpg
+
 # hero: ширина 1920, качество 82
 sips -Z 1920 -s format jpeg -s formatOptions 82 hero-living-room-full.jpg --out ../../www/images/hero-living-room.jpg
 
