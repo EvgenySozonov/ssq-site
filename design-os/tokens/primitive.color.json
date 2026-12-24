@@ -7,7 +7,7 @@
       "parchment": { "$type": "color", "$value": "#d3ccc3" },
       "washDay": { "$type": "color", "$value": "#fdf0c7" },
       "espressoCard": { "$type": "color", "$value": "#2c2722" },
-      "textMuted": { "$type": "color", "$value": "#8d7f72" },
+      "textMuted": { "$type": "color", "$value": "#6f635a" },
       "danger": { "$type": "color", "$value": "#9c3324" }
     }
   }

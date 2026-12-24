@@ -18,7 +18,8 @@
     "python3 design-os/lints/lint-visual.py",
     "python3 design-os/lints/lint-parity.py",
     "python3 design-os/lints/lint-adoption.py",
-    "python3 design-os/lints/lint-anatomy.py"
+    "python3 design-os/lints/lint-anatomy.py",
+    "node .claude/helpers/page-audit.cjs"
   ],
   "agentContract": {
     "правка значения токена": "design-os/tokens/*.json → npm run tokens:build && tokens:deploy → CHANGELOG (semver)",
