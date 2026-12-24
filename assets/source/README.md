@@ -13,8 +13,14 @@
 ## Как получены рабочие файлы
 
 ```bash
-# щит (HEIC → JPEG): ширина 1200, качество 70 (кадр детальный, ниже качество роняет вес)
+# щит (HEIC → JPEG): ширина 1200, качество 70 — фоллбэк для браузеров без WebP
 sips -s format jpeg -Z 1200 -s formatOptions 70 IMG_0706.HEIC --out ../../www/images/approach-panel-automation.jpg
+
+# щит → WebP через libwebp (установлен в систему: brew install webp → cwebp 1.6.0)
+cwebp -q 82 -m 6 -sharp_yuv ../../www/images/approach-panel-automation.jpg \
+      -o ../../www/images/approach-panel-automation.webp
+# Результат: 1200×900, 281 КБ (−42% к JPEG). sips писать webp не умеет;
+# запасной путь без cwebp — canvas.toDataURL('image/webp', 0.82) в Chromium (даёт 294 КБ).
 
 # hero: ширина 1920, качество 82
 sips -Z 1920 -s format jpeg -s formatOptions 82 hero-living-room-full.jpg --out ../../www/images/hero-living-room.jpg
