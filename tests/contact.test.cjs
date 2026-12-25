@@ -11,6 +11,19 @@ const http = require('http');
 const assert = require('assert');
 
 let mockPort;
+let apiPort;
+let apiReceived = [];
+let apiStatus = 201;
+
+const apiMock = http.createServer((req, res) => {
+  let body = '';
+  req.on('data', c => { body += c; });
+  req.on('end', () => {
+    apiReceived.push({ url: req.url, body: body ? JSON.parse(body) : null, key: req.headers['x-site-key'] });
+    res.writeHead(apiStatus, { 'content-type': 'application/json' });
+    res.end(JSON.stringify(apiStatus < 300 ? { id: '018f0000-0000-7000-8000-000000000999' } : { code: 'error', message: 'mocked' }));
+  });
+});
 let received = [];
 let mockStatus = 200;
 
@@ -48,9 +61,12 @@ const valid = { name: 'Иван', phone: '+7 (915) 000-11-22', comment: 'Нуж�
 (async () => {
   await new Promise(r => mock.listen(0, '127.0.0.1', r));
   mockPort = mock.address().port;
+  await new Promise(r => apiMock.listen(0, '127.0.0.1', r));
+  apiPort = apiMock.address().port;
   process.env.TELEGRAM_API_BASE = `http://127.0.0.1:${mockPort}`;
   process.env.TELEGRAM_BOT_TOKEN = 'test-token';
   process.env.TELEGRAM_CHAT_ID = '42';
+  process.env.SITE_KEY = 'test-site-key';
 
   const { __test } = require('../www/api/contact.js');
   __test.rateHits.clear();
@@ -134,12 +150,57 @@ const valid = { name: 'Иван', phone: '+7 (915) 000-11-22', comment: 'Нуж�
     assert.match(r.body.error, /не настроена доставка/);
   });
 
+  check('заявка уходит в API контура, Telegram не трогаем', async () => {
+    process.env.SSQ_API_URL = `http://127.0.0.1:${apiPort}`;
+    apiReceived = [];
+    received = [];
+    apiStatus = 201;
+    __test.rateHits.clear();
+    const r = await call(handler, { body: valid, ip: '10.1.0.1' });
+    delete process.env.SSQ_API_URL;
+    assert.strictEqual(r.statusCode, 200);
+    assert.strictEqual(apiReceived.length, 1);
+    assert.match(apiReceived[0].url, /\/v1\/leads$/);
+    assert.strictEqual(apiReceived[0].key, 'test-site-key');
+    assert.strictEqual(apiReceived[0].body.consent, true);
+    assert.strictEqual(apiReceived[0].body.phone, '+79150001122');
+    assert.strictEqual(received.length, 0);
+  });
+
+  check('API недоступен — заявка уходит в Telegram', async () => {
+    process.env.SSQ_API_URL = `http://127.0.0.1:${apiPort}`;
+    apiStatus = 503;
+    received = [];
+    apiReceived = [];
+    __test.rateHits.clear();
+    const r = await call(handler, { body: valid, ip: '10.1.0.2' });
+    delete process.env.SSQ_API_URL;
+    apiStatus = 201;
+    assert.strictEqual(r.statusCode, 200);
+    assert.strictEqual(apiReceived.length, 1);
+    assert.strictEqual(received.length, 1);
+  });
+
+  check('оба канала упали — 502', async () => {
+    process.env.SSQ_API_URL = `http://127.0.0.1:${apiPort}`;
+    apiStatus = 503;
+    mockStatus = 500;
+    __test.rateHits.clear();
+    const r = await call(handler, { body: valid, ip: '10.1.0.3' });
+    delete process.env.SSQ_API_URL;
+    apiStatus = 201;
+    mockStatus = 200;
+    assert.strictEqual(r.statusCode, 502);
+    assert.match(r.body.error, /Позвоните/);
+  });
+
   let failed = 0;
   for (const c of cases) {
     try { await c.fn(); console.log('ok   ' + c.name); }
     catch (e) { failed++; console.log('FAIL ' + c.name + ' — ' + e.message); }
   }
   mock.close();
+  apiMock.close();
   console.log(`\ncontact: ${cases.length - failed}/${cases.length} ok`);
   process.exit(failed ? 1 : 0);
 })().catch(e => { console.error('сбой теста:', e); process.exit(2); });

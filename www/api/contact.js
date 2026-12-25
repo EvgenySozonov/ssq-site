@@ -15,8 +15,13 @@
  *             502 { ok: false, error }     Telegram не принял заявку
  *             500 { ok: false, error }     не настроены переменные окружения
  *
+ * Доставка: основной канал — контур (POST /v1/leads), резервный — Telegram.
+ * Если SSQ_API_URL не задан, работает только Telegram (поведение ADR-013).
+ *
  * Переменные окружения (Vercel → Settings → Environment Variables):
- *   TELEGRAM_BOT_TOKEN — токен бота
+ *   SSQ_API_URL        — база API контура, например https://api.smart-square.ru
+ *   SITE_KEY           — общий секрет сайта (заголовок X-Site-Key)
+ *   TELEGRAM_BOT_TOKEN — токен бота (резервный канал)
  *   TELEGRAM_CHAT_ID   — чат/канал получателя
  *   TELEGRAM_API_BASE  — необязательно, только для тестов (мок API)
  */
@@ -74,6 +79,36 @@ function buildMessage({ name, phone, comment, source }) {
   if (source) lines.push(`Источник: ${escapeHtml(source)}`);
   lines.push(`Страница: ${escapeHtml('smart-square.ru')}`);
   return lines.join('\n');
+}
+
+async function sendToApi({ name, phone, comment, source }) {
+  const base = process.env.SSQ_API_URL;
+  if (!base) return { ok: false, skipped: true, status: 0 };
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 5000);
+  try {
+    const res = await fetch(`${base.replace(/\/$/, '')}/v1/leads`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-site-key': process.env.SITE_KEY || '' },
+      body: JSON.stringify({
+        name,
+        phone: `+${phone}`,
+        message: comment,
+        source: source || 'site',
+        consent: true,
+        honeypot: '',
+      }),
+      signal: ctrl.signal,
+    });
+    if (res.ok) return { ok: true };
+    console.error('[contact] API контура отклонил заявку', { status: res.status });
+    return { ok: false, status: res.status };
+  } catch (e) {
+    console.error('[contact] API контура недоступен:', e && e.message);
+    return { ok: false, status: 0 };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function sendToTelegram(text) {
@@ -142,11 +177,15 @@ module.exports = async function handler(req, res) {
     return reply(res, 400, { ok: false, error: 'Некорректный источник' });
   }
 
-  const result = await sendToTelegram(buildMessage({ name, phone, comment, source }));
-  if (!result.ok) {
-    return reply(res, result.status, { ok: false, error: result.error });
+  const viaApi = await sendToApi({ name, phone, comment, source });
+  if (viaApi.ok) return reply(res, 200, { ok: true });
+
+  const viaTelegram = await sendToTelegram(buildMessage({ name, phone, comment, source }));
+  if (viaTelegram.ok) {
+    if (!viaApi.skipped) console.error('[contact] заявка доставлена резервным каналом (Telegram)');
+    return reply(res, 200, { ok: true });
   }
-  return reply(res, 200, { ok: true });
+  return reply(res, viaTelegram.status, { ok: false, error: viaTelegram.error });
 };
 
-module.exports.__test = { normalizePhone, originAllowed, rateLimited, buildMessage, rateHits };
+module.exports.__test = { normalizePhone, originAllowed, rateLimited, buildMessage, sendToApi, rateHits };
