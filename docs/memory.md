@@ -29,6 +29,21 @@ lines.json, ядро v1.0 от 2026-11-17 и пр.) — в git-истории э
 
 # Не-архитектурные решения
 
+## 2026-12-25. Строгий CSP без unsafe-inline; заголовки безопасности на Vercel
+- В [www/vercel.json](../www/vercel.json) включены заголовки: CSP
+  (`default-src 'self'`, `script-src 'self'`, `style-src 'self' https://fonts.googleapis.com`,
+  `font-src https://fonts.gstatic.com`, `connect-src 'self'`, `frame-ancestors 'self'`,
+  `object-src 'none'`), nosniff, X-Frame-Options SAMEORIGIN, Referrer-Policy
+  strict-origin-when-cross-origin, HSTS на год без preload, Permissions-Policy без камеры/микрофона/
+  геолокации/платежей/USB.
+- Чтобы убрать `'unsafe-inline'`: скрипт формы вынесен в [www/js/contact-form.js](../www/js/contact-form.js),
+  32 инлайновых `style="border-radius: var(--radius-pill)"` заменены классом `.radius-pill`,
+  высота hero — классом `.hero-photo`, пропорция фото — классом `aspect-[4/3]`.
+- `element.style`, который пишет GSAP, CSP не блокирует (это CSSOM, не разметка) — анимации
+  работают без исключений.
+- Проверка: пиксельный диф главной, /contacts/ и /services/ до/после — 0 отличий; на проде
+  5 страниц без единой ошибки в консоли, форма отправляется, заявка приходит в канал.
+
 ## 2026-12-25. Форма заявок на Vercel принята в работу: заявки доходят в канал
 - Контур: `/contacts/` → POST `/api/contact` ([www/api/contact.js](../www/api/contact.js)) → Telegram Bot API →
   канал «Умный квадрат Канал». Root Directory проекта Vercel — `www`, поэтому функция лежит в `www/api`,
