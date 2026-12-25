@@ -5,8 +5,8 @@ description: "Деплой SSQ-site на Vercel (ADR-012): Git-connect прод,
 
 # Деплой SSQ-site на Vercel
 
-Источники решений: [ADR-012](../../../docs/adr/ADR-012-vercel-hosting.md) (Vercel вместо Beget,
-форма — внешний сервис), [ADR-003](../../../docs/adr/ADR-003-static-website-no-build.md) (статика
+Источники решений: [ADR-012](../../../docs/adr/site/ADR-012-vercel-hosting.md) (Vercel вместо Beget,
+форма — внешний сервис), [ADR-003](../../../docs/adr/site/ADR-003-static-website-no-build.md) (статика
 `www/` без сборки). rsync-выкат Beget закрыт — шапка deprecated в
 [ssq-deploy-beget](../ssq-deploy-beget/SKILL.md). Форма —
 [ssq-form-cgi](../ssq-form-cgi/SKILL.md) (CGI-часть deprecated). Карта страниц — README
@@ -20,9 +20,9 @@ description: "Деплой SSQ-site на Vercel (ADR-012): Git-connect прод,
   **Root Directory = `www`** (так настроено в проекте). Поэтому:
   - статика раздаётся из корня проекта, конфиг — [www/vercel.json](../../../www/vercel.json);
   - серверные функции собираются из `www/api/` — там живёт форма
-    [www/api/contact.js](../../../www/api/contact.js) → `/api/contact` ([ADR-013](../../../docs/adr/ADR-013-form-vercel-function-telegram.md));
+    [www/api/contact.js](../../../www/api/contact.js) → `/api/contact` ([ADR-013](../../../docs/adr/site/ADR-013-form-vercel-function-telegram.md));
   - файл `vercel.json` в корне репозитория не читается (перенесён в `www/`, 2026-12-25).
-- Сборка/Node-рантайм — только функции в `www/api/` ([ADR-013](../../../docs/adr/ADR-013-form-vercel-function-telegram.md)); страницы без сборки ([ADR-012](../../../docs/adr/ADR-012-vercel-hosting.md)).
+- Сборка/Node-рантайм — только функции в `www/api/` ([ADR-013](../../../docs/adr/site/ADR-013-form-vercel-function-telegram.md)); страницы без сборки ([ADR-012](../../../docs/adr/site/ADR-012-vercel-hosting.md)).
 
 ## Шаги первичной настройки проекта (при миграции с Beget)
 
@@ -46,7 +46,7 @@ description: "Деплой SSQ-site на Vercel (ADR-012): Git-connect прод,
 ## Гейты (до push)
 
 1. Локально (`cd www && python3 -m http.server 8000`) правленные страницы
-   открываются, внутренние ссылки живые — чек-лист [docs/qa.md](../../../docs/qa.md).
+   открываются, внутренние ссылки живые — чек-лист [docs/common/qa.md](../../../docs/common/qa.md).
 2. Хедер/футер идентичны во всех правленых страницах.
 3. claude-security:scan перед релизом; CONFIRMED-находки = блокер.
 4. Форма — по контракту [ssq-form-cgi](../ssq-form-cgi/SKILL.md): без политики

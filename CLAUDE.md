@@ -32,7 +32,8 @@
 - Notion / Confluence — задачи и документация.
 - Jira — управление задачами проекта.
 - VSCode, ZED, XCode - просмотр и редактирование остальных файлов, IDE.
-- Проектные команды/гейты (см. также [docs/qa.md](docs/qa.md)): проверка ссылок в md — `node .claude/helpers/md-link-check.cjs <файл>`; линтеры Design OS — `cd design-os && npm run lint`; генерация токенов — `cd design-os && npm run tokens:build && npm run tokens:deploy`; локальный запуск сайта — `cd www && python3 -m http.server 8000`; контекст кода — `trail ask "<вопрос>"`.
+- Проектные команды/гейты (см. также [docs/common/qa.md](docs/common/qa.md)): проверка ссылок в md — `node .claude/helpers/md-link-check.cjs <файл>`; линтеры Design OS — `cd design-os && npm run lint`; генерация токенов — `cd design-os && npm run tokens:build && npm run tokens:deploy`; локальный запуск сайта — `cd www && python3 -m http.server 8000`; контекст кода — `trail ask "<вопрос>"`.
+- Сторонние дизайн-скиллы — справочные: `ui-ux-pro-max` (стоит глобально в `~/.claude/skills/`), `hallmark`, `frontend-design`. Из них берутся только идеи по стилям, палитрам, типографике и UX-эвристикам. Цвет, типографика и токены — только из `design-os` (тема AYOCIN), процесс секций — `ssq-design-system` / `ssq-design-screen`; расхождение со справочником решается в пользу проекта.
 
 # Правило нейминга файлов в проектах:
 
@@ -85,7 +86,7 @@
 
 # Что это за проект
 
-- Описание приведено в docs/product.md
+- Описание приведено в docs/common/product.md
 
 # Запуск для проверки
 
@@ -99,8 +100,10 @@
 
 - Описание приведено в [.planning/codebase/ARCHITECTURE.md](.planning/codebase/ARCHITECTURE.md)
   ⚠️ Каркас с 2026-12-09 статический (www/, без Astro) — часть доков под каркасом Astro
-  частично устарела, см. шапки доков и [docs/adr/](docs/adr/).
+  частично устарела, см. шапки доков и [docs/adr/site/](docs/adr/site/).
   Текущая истина о структуре — карта URL↔файл в [README.md](README.md)
   (генерируется `site-map-build.cjs`),
-  лог не-архитектурных решений — [docs/memory.md](docs/memory.md),
-  архитектурные решения — [docs/adr/](docs/adr/).
+  лог не-архитектурных решений — [docs/common/memory.md](docs/common/memory.md),
+  архитектурные решения сайта — [docs/adr/site/](docs/adr/site/),
+  контура (репозиторий `ssq-platform`) — [docs/adr/platform/](docs/adr/platform/);
+  карта групп документации — [docs/README.md](docs/README.md).

@@ -17,8 +17,8 @@
   (Tailwind-подобные утилиты + компонентные классы `shell`, `band`, `band-day`,
   `band-espresso`, `card`, `btn`/`btn-primary`/`btn-secondary`/`btn-light`,
   `price-row`, `field`, `small-print`, `photo-frame`).
-- Карта классов и правил: [docs/design-system/guidelines.md](../../../docs/design-system/guidelines.md).
-- Эталоны паттернов (что у какого элемента сверять): [docs/design-system/patterns.md](../../../docs/design-system/patterns.md).
+- Карта классов и правил: [docs/common/design-system/guidelines.md](../../../docs/common/design-system/guidelines.md).
+- Эталоны паттернов (что у какого элемента сверять): [docs/common/design-system/patterns.md](../../../docs/common/design-system/patterns.md).
 - Каркас и anatomy страниц: [design-os/os.json](../../os.json) (гейт lint-anatomy).
 
 ## Ограничения

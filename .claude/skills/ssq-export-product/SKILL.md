@@ -5,7 +5,7 @@ description: "Сборка handoff-пакета design-os/product-plan/ по п�
 
 # Экспорт пакета / конвертация в HTML (Export)
 
-Правила: [ADR-011](../../../docs/adr/ADR-011-design-os-product-plan.md); структура
+Правила: [ADR-011](../../../docs/adr/site/ADR-011-design-os-product-plan.md); структура
 пакета — [product-plan/README.md](../../../design-os/product-plan/README.md).
 Аналог `/export-product` Builder Methods. Требование: секции уже прошли
 `ssq-section-spec` → `ssq-design-screen`.
@@ -36,7 +36,7 @@ description: "Сборка handoff-пакета design-os/product-plan/ по п�
    [tokens.css-роли](../../../www/styles/tokens.css) (по правилам
    [style-tokens](../../../.claude/rules/style-tokens.md)), sample-данные из `sample-data.ts`.
 2. Проверки preview: линтеры Design OS НЕ обязаны проходить (dev-слой), но
-   контраст/reduced-motion/семантика — по [qa.md](../../../docs/qa.md) вручную.
+   контраст/reduced-motion/семантика — по [qa.md](../../../docs/common/qa.md) вручную.
 3. Правки `www/` — НЕ в этом скилле: попадание эталона в прод идёт через обычный
    контур (скилл ssq-add-service-content для услуг / фазовая правка + гейты ADR-008 +
    приёмка владельца по скриншотам).

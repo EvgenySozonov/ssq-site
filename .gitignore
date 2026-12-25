@@ -12,7 +12,7 @@
 www/cgi-bin/__pycache__/
 tmp/
 # Structurizr Lite runtime artifacts
-/docs/architecture/c4/.structurizr/
+/docs/architecture/site/c4/.structurizr/
 
 # macOS / runtime artifacts
 .DS_Store

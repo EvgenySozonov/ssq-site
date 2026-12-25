@@ -5,7 +5,7 @@ description: "React-компонент экрана секции SSQ-site по �
 
 # Компонент экрана (Section Design, этап 2 из 2)
 
-Правила процесса: [ADR-011](../../../docs/adr/ADR-011-design-os-product-plan.md);
+Правила процесса: [ADR-011](../../../docs/adr/site/ADR-011-design-os-product-plan.md);
 структура — [product-plan/README.md](../../../design-os/product-plan/README.md).
 Аналог команды `/design-screen` Builder Methods. Требование процесса: спека секции
 (`sections/<id>/spec.md` + `data-shape.ts` + `sample-data.ts`) уже создана
@@ -18,7 +18,7 @@ description: "React-компонент экрана секции SSQ-site по �
    данные — пропом по интерфейсам `data-shape.ts`; sample-data передавать из
    `sample-data.ts` (в рендере не хардкодить).
 3. **Значения** — только токены AYOCIN (ссылки на [tokens/](../../../design-os/tokens/),
-   CSS-переменные), hex-значения запрещены ([ADR-006](../../../docs/adr/ADR-006-design-os.md)).
+   CSS-переменные), hex-значения запрещены ([ADR-006](../../../docs/adr/site/ADR-006-design-os.md)).
    Tailwind-слой у сайта уже Tailwind-подобен ([app.css](../../../www/styles/app.css)) —
    классы компонента сверять с существующим класс-слоем, чтобы конвертация в HTML
    была прямой.

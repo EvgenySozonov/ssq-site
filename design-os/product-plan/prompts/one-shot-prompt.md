@@ -8,14 +8,14 @@ TDD-спека, React-компонент, HTML-эталон и инструкц�
 
 1. **Сначала прочитай, потом код.** Для секции `<section-id>`:
    `sections/<section-id>/spec.md`, `data-shape.ts`, `sample-data.ts`, `tests.md`.
-   Контекст: [ADR-011](../../../docs/adr/ADR-011-design-os-product-plan.md),
+   Контекст: [ADR-011](../../../docs/adr/site/ADR-011-design-os-product-plan.md),
    указатели дизайн-системы: [design-system/README.md](../design-system/README.md).
 2. **Задай уточняющие вопросы** до кода. Если данных не хватает (контент, цены,
    состояния) — спроси владельца; НЕ додумывай и не пиши заглушки (мотив ADR-011).
 3. **Значения — только токены AYOCIN** (CSS-переменные; hex запрещён, ADR-006).
    Классы сверяй с класс-слоем [www/styles/app.css](../../../www/styles/app.css)
-   и эталонами [docs/design-system/patterns.md](../../../docs/design-system/patterns.md).
-4. **Честный копирайтинг** ([docs/memory.md](../../../docs/memory.md)):
+   и эталонами [docs/common/design-system/patterns.md](../../../docs/common/design-system/patterns.md).
+4. **Честный копирайтинг** ([docs/common/memory.md](../../../docs/common/memory.md)):
    пустые данные → секция/блок НЕ рендерится; неподтверждённые цены — «по смете».
 5. Проверь себя по `sections/<section-id>/tests.md` (кодовые проверки + чек-лист
    скриншот-приёмки) и сдай отчёт со списком затронутых файлов.

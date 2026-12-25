@@ -6,13 +6,13 @@ description: "Деплой SSQ-site на Beget Shared: rsync www/ по SSH, от
 # Деплой SSQ-site на Beget Shared
 
 > ⚠️ **DEPRECATED (2026-12-22)**: ADR-001 Superseded →
-> [ADR-012](../../../docs/adr/ADR-012-vercel-hosting.md) — хостинг переезжает на Vercel,
+> [ADR-012](../../../docs/adr/site/ADR-012-vercel-hosting.md) — хостинг переезжает на Vercel,
 > rsync-деплой и CGI-контур закрываются. Актуальный скилл деплоя —
 > [ssq-deploy-vercel](../ssq-deploy-vercel/SKILL.md). Оставшееся ниже верно только
 > до завершения миграции (Beget обслуживает прод на переходный период).
 
-Источники решений: [ADR-001](../../../docs/adr/ADR-001-beget-hosting-rsync-deploy.md) (Beget Shared,
-rsync-деплой) и [ADR-003](../../../docs/adr/ADR-003-static-website-no-build.md) (снятие Astro,
+Источники решений: [ADR-001](../../../docs/adr/site/ADR-001-beget-hosting-rsync-deploy.md) (Beget Shared,
+rsync-деплой) и [ADR-003](../../../docs/adr/site/ADR-003-static-website-no-build.md) (снятие Astro,
 сайт = статика `www/`).
 Карта страниц — README (секция «Карта URL↔файл», генерируется `site-map-build.cjs`); добавление страниц — скилл [ssq-add-service-content](../ssq-add-service-content/SKILL.md).
 
@@ -39,10 +39,10 @@ CGI для `.py` в панели Beget был включён при первом
 ## Гейты выката (последовательность)
 
 1. Правленные страницы открываются локально (`cd www && python3 -m http.server 8000`),
-   внутренние ссылки живые — чек-лист [docs/qa.md](../../../docs/qa.md) зелёный.
+   внутренние ссылки живые — чек-лист [docs/common/qa.md](../../../docs/common/qa.md) зелёный.
 2. Хедер/футер идентичны во всех правленых страницах.
 3. Форма не выкатывается без политики ПДн и реквизитов ИП (152-ФЗ) — правило
-   [docs/security-checklist.md](../../../docs/security-checklist.md); политика на `/legal/privacy/`, форма ссылается, чекбокс обязателен.
+   [docs/common/security-checklist.md](../../../docs/common/security-checklist.md); политика на `/legal/privacy/`, форма ссылается, чекбокс обязателен.
 4. claude-security:scan перед релизом; CONFIRMED-находки = блокер.
 
 ## Секреты
@@ -72,6 +72,6 @@ CGI для `.py` в панели Beget был включён при первом
 
 ## После выката — smoke-тест из прода
 
-- Тестовая заявка через форму из прода реально доходит до Telegram ([docs/test-case.md](../../../docs/test-case.md)). Сбой доставки виден сразу:
+- Тестовая заявка через форму из прода реально доходит до Telegram ([docs/common/test-case.md](../../../docs/common/test-case.md)). Сбой доставки виден сразу:
   эндпоинт отвечает честным `502 {ok:false}`, а не маскирует успех.
 - `smart-sq.ru` отвечает 301-редиректом на smart-square.ru.

@@ -1,16 +1,17 @@
 ---
 name: ssq-form-cgi
-description: "Контракт формы заявок SSQ-site: поля/состояния/honeypot на /contacts/ и CTA-секциях; доставка — серверная функция Vercel api/contact.js → Telegram (ADR-013), CGI закрыт (ADR-012). Использовать ВСЕГДА при правке формы, CTA-секций с формой, полей/валидации, вопросов доставки заявок в Telegram, honeypot/секретов формы — даже если пользователь сказал просто «форма» или «заявки не доходят»."
+description: "Контракт формы заявок SSQ-site: поля/состояния/honeypot на /contacts/ и CTA-секциях; доставка — функция Vercel api/contact.js → API контура, резерв — Telegram (ADR-016, ADR-013), CGI закрыт (ADR-012). Использовать ВСЕГДА при правке формы, CTA-секций с формой, полей/валидации, вопросов доставки заявок в Telegram, honeypot/секретов формы — даже если пользователь сказал просто «форма» или «заявки не доходят»."
 ---
 
 # Форма заявок SSQ-site — контракт
 
-Источники решений: [ADR-013](../../../docs/adr/ADR-013-form-vercel-function-telegram.md) (форма —
-серверная функция Vercel → Telegram; отменяет «внешний сервис» из [ADR-012](../../../docs/adr/ADR-012-vercel-hosting.md))
-— **докс главнее скилла**; архив: [ADR-002](../../../docs/adr/ADR-002-form-cgi-python-telegram.md),
-[ADR-004](../../../docs/adr/ADR-004-form-cgi-security.md) (CGI-контур, Superseded). Карта формы —
+Источники решений: [ADR-016](../../../docs/adr/site/ADR-016-site-form-proxy-to-api.md) (функция Vercel — прокси
+в API контура, Telegram — резервный канал), [ADR-013](../../../docs/adr/site/ADR-013-form-vercel-function-telegram.md)
+(функция вместо внешнего сервиса), [ADR-012](../../../docs/adr/site/ADR-012-vercel-hosting.md)
+— **докс главнее скилла**; архив: [ADR-002](../../../docs/adr/site/ADR-002-form-cgi-python-telegram.md),
+[ADR-004](../../../docs/adr/site/ADR-004-form-cgi-security.md) (CGI-контур, Superseded). Карта формы —
 секция «Карта URL↔файл» [README.md](../../../README.md). Проверки формы после любых правок:
-[docs/qa.md](../../../docs/qa.md), раздел «Форма».
+[docs/common/qa.md](../../../docs/common/qa.md), раздел «Форма».
 
 Критичность: форма — kpi-функция (заявки = деньги проекта). Имя скилла
 историческое (`ssq-form-cgi`): переименование папок — за рамками разрешённого,
@@ -28,7 +29,7 @@ description: "Контракт формы заявок SSQ-site: поля/сос
   502 Telegram не принял, 500 нет переменных окружения.
 - Секреты — Environment Variables Vercel: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`;
   `TELEGRAM_API_BASE` — только для тестов (мок API).
-- CGI-контур снят: `www/cgi-bin/` удалён, Beget-деплой закрыт ([ADR-012](../../../docs/adr/ADR-012-vercel-hosting.md)).
+- CGI-контур снят: `www/cgi-bin/` удалён, Beget-деплой закрыт ([ADR-012](../../../docs/adr/site/ADR-012-vercel-hosting.md)).
 - Тесты контура — [`tests/contact.test.cjs`](../../../tests/contact.test.cjs): `node tests/contact.test.cjs`
   (мок Telegram, секреты не нужны). Локальный `python3 -m http.server` функцию не исполняет —
   доставка проверяется на preview/prod деплое.
@@ -55,7 +56,9 @@ description: "Контракт формы заявок SSQ-site: поля/сос
 
 ## Требования к доставке (действуют)
 
-- Уведомления о заявке — в Telegram (канал владельца сохраняется).
+- Основной канал — API контура (`POST /v1/leads`, заголовок `X-Site-Key`, таймаут 5 с).
+- Резервный канал — Telegram: срабатывает, если API недоступен или ответил ошибкой.
+- Уведомления о заявке — в Telegram (канал владельца сохраняется), в том числе дублем из контура.
 - Секреты (токен бота, chat id) вне клиентского кода и git; в проде — env Vercel.
 - Валидация и обязательный чекбокс ПДн — на клиенте **и** на сервере (клиент обходится).
 - Honeypot `website`: ответ как при успехе, отправки нет — маскировка сохраняется.

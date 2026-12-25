@@ -1,6 +1,6 @@
 # Design OS product-plan — процесс «логика → код» по модели Builder Methods
 
-Решение: [docs/adr/ADR-011-design-os-product-plan.md](../../docs/adr/ADR-011-design-os-product-plan.md).
+Решение: [docs/adr/site/ADR-011-design-os-product-plan.md](../../docs/adr/site/ADR-011-design-os-product-plan.md).
 Референс: [buildermethods/design-os](https://github.com/buildermethods/design-os) (MIT).
 Дев-слой, в прод не выкатывается.
 
@@ -9,7 +9,7 @@
 | Фаза Builder Methods | Здесь | Носитель |
 |---|---|---|
 | 1. Product Planning (`/product-vision`, `/product-roadmap`) | GSD-discuss | [.claude/commands/](../../.claude/commands/), `01-CONTEXT.md` фаз (не заводить повторно) |
-| 2. Design System (`/design-tokens`, `/design-shell`) | выполнено | [ADR-005](../../docs/adr/ADR-005-design-system-ayocin.md), [ADR-006](../../docs/adr/ADR-006-design-os.md), токены [tokens/](../tokens/) |
+| 2. Design System (`/design-tokens`, `/design-shell`) | выполнено | [ADR-005](../../docs/adr/site/ADR-005-design-system-ayocin.md), [ADR-006](../../docs/adr/site/ADR-006-design-os.md), токены [tokens/](../tokens/) |
 | 3. Section Design (`/shape-section`, `/design-screen`) | скиллы | `ssq-section-spec` → `ssq-design-screen` |
 | 4. Export (`/export-product`) | скилл | `ssq-export-product` |
 
@@ -34,7 +34,7 @@ product-plan/
    `design-system/`-указатели, hex в компонентах запрещён (как в www/).
 4. Режим статического сайта: компонент конвертируется агентом в HTML-эталон под
    класс-слой [www/styles/app.css](../../www/styles/app.css); правки `www/` — только
-   через гейты [qa.md](../../docs/qa.md). В `product-plan/` правки www/ не производятся.
+   через гейты [qa.md](../../docs/common/qa.md). В `product-plan/` правки www/ не производятся.
 5. Пакет собирается на экспорт целиком: инструкция + промпты всегда в комплекте
    (агент-исполнитель должен получать их без ручного пересказа).
 6. Имя секции: `sections/<section-id>/` — kebab-case; доки внутри —

@@ -2,12 +2,12 @@
 
 Полный индустриальный стек управления дизайном — учебный проект по заказу
 владельца (2026-12-11). Дизайн-док:
-[docs/specs/2026-12-11-design-os-design.md](../docs/specs/2026-12-11-design-os-design.md).
+[docs/site/specs/2026-12-11-design-os-design.md](../docs/site/specs/2026-12-11-design-os-design.md).
 С 2026-12-19 Design OS расширен процессом планирования секций «логика → код»
 (модель [Builder Methods](https://github.com/buildermethods/design-os)): спека
 секции + TS data-shape + sample data до компонентов; скиллы `ssq-section-spec` →
 `ssq-design-screen` → `ssq-export-product`, пакет — [product-plan/](product-plan/README.md),
-решение — [ADR-011](../docs/adr/ADR-011-design-os-product-plan.md).
+решение — [ADR-011](../docs/adr/site/ADR-011-design-os-product-plan.md).
 
 ## Что здесь работает, а что — вхолостую
 

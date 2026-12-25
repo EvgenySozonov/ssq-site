@@ -6,15 +6,15 @@ description: "Добавление нового направления или у
 # Добавление направления/услуги на сайт SSQ-site
 
 Роль-исполнитель — субагент «функциональный администратор» (`.claude/agents/functional-admin.md`).
-Решение «расширение — вручную, без сборки»: [ADR-003](../../../docs/adr/ADR-003-static-website-no-build.md).
+Решение «расширение — вручную, без сборки»: [ADR-003](../../../docs/adr/site/ADR-003-static-website-no-build.md).
 Контекст фазы процедур: [01-CONTEXT.md](../../../.planning/phases/01-dannye-i-karkas-uslug/01-CONTEXT.md) (D-05…D-08).
 
 ## Шаг 0. Контекст и образцы (обязательно до правок)
 
 1. Структура сайта: карта URL↔файл генерируется в [README.md](../../../README.md)
    (секция `site-map:begin`); пересоздать и сверить: `node .claude/helpers/site-map-build.cjs --check`.
-2. Эталон формы страниц — [docs/design-system/patterns.md](../../../docs/design-system/patterns.md).
-3. Гейты и ручные проверки — [docs/qa.md](../../../docs/qa.md); пять линтеров Design OS
+2. Эталон формы страниц — [docs/common/design-system/patterns.md](../../../docs/common/design-system/patterns.md).
+3. Гейты и ручные проверки — [docs/common/qa.md](../../../docs/common/qa.md); пять линтеров Design OS
    — `cd design-os && npm run lint`.
 4. Ценовое правило: без подтверждённой владельцем цифры — только «по смете»
    (правило честного копирайтинга, D-01). Формы «от N ₽» на новых страницах запрещены.
@@ -73,7 +73,7 @@ node .claude/helpers/site-map-build.cjs        # обновляет README-ка�
 
 1. `cd design-os && npm run lint` — 5 линтеров (токены-синхрон, хардкод цветов, паритет хедера/футера, adoption, контракт структуры).
 2. `node .claude/helpers/site-map-build.cjs --check` — карта README и sitemap свежие.
-3. qa-чек-лист [docs/qa.md](../../../docs/qa.md) «Глобальные проверки» п.1–2: сервер `cd www && python3 -m http.server 8000`, все внутренние ссылки живые
+3. qa-чек-лист [docs/common/qa.md](../../../docs/common/qa.md) «Глобальные проверки» п.1–2: сервер `cd www && python3 -m http.server 8000`, все внутренние ссылки живые
    (`grep -rn 'href="/' www --include=index.html` — каждая ссылка ведёт на существующий файл).
 4. Изменённые `.md` — линкер `node .claude/helpers/md-link-check.cjs <файл>`.
 5. Скриншоты до/после: локальный сервер + Playwright MCP (скилл webapp-testing), desktop (~1280px) и мобильная (~400px) ширины; прикладываются к отчёту.

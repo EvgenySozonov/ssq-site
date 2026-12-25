@@ -1,5 +1,5 @@
 // Витрина паттернов SSQ. Статус: educational — истина в живых страницах
-// (docs/design-system/patterns.md), здесь же — изолированные экземпляры.
+// (docs/common/design-system/patterns.md), здесь же — изолированные экземпляры.
 // Эталон: www/contacts/index.html (.btn-primary), www/index.html (.btn-light).
 
 const primary = (label) => `

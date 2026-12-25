@@ -37,4 +37,4 @@ sips -Z 1200 -s format jpeg -s formatOptions 82 /tmp/crop.jpg --out ../../www/im
 
 - Сюда кладём только исходники для пересборки кадров; рабочие версии — в `www/images/`.
 - Не ссылаться на этот каталог из HTML/CSS: файлы не обслуживаются сайтом.
-- Источники и лицензии — [docs/references/landing-images-sources.md](../../docs/references/landing-images-sources.md).
+- Источники и лицензии — [docs/site/references/landing-images-sources.md](../../docs/site/references/landing-images-sources.md).
