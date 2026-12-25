@@ -1,13 +1,13 @@
 # ADOPTION — покрытие страниц дизайн-системой
 
-СГЕНЕРИРОВАНО lints/lint-adoption.py 2026-12-22. Не редактировать.
+СГЕНЕРИРОВАНО lints/lint-adoption.py 2026-12-25. Не редактировать.
 
 **Adoption: 100% (16/16 страниц)**
 
 | Страница | В системе | Маркеры |
 |---|---|---|
 | www/contacts/index.html | да | btn-primary, card, field, shell, small-print |
-| www/index.html | да | band-day, band-espresso, btn-light, btn-primary, card, photo-frame, price-row, shell, small-print |
+| www/index.html | да | band-day, band-espresso, btn-light, btn-primary, card, hero, photo-frame, price-row, shell, small-print |
 | www/legal/privacy/index.html | да | shell, small-print |
 | www/portfolio/index.html | да | shell, small-print |
 | www/services/elektromontazh/index.html | да | btn-primary, card, price-row, shell, small-print |

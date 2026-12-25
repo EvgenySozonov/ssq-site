@@ -5,9 +5,9 @@ milestone_name: (v1.1 и далее — будущие фазы)
 current_phase: 2
 current_phase_name: Премиальная главная
 status: planning
-stopped_at: Phase 2 context gathered
-last_updated: "2026-12-21T21:33:40.219Z"
-state_head: faabfc3c109a82d927d4d9b14708693ded45c30d
+stopped_at: context exhaustion at 100% (2026-12-24)
+last_updated: "2026-12-24T07:22:43.323Z"
+state_head: c00adbaf9d5a816a5b68cec00691555e5c8f071c
 progress:
   total_phases: 4
   completed_phases: 1
@@ -89,6 +89,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-21T21:33:40.148Z
-Stopped at: Phase 2 context gathered
+Last session: 2026-12-24T07:22:43.223Z
+Stopped at: context exhaustion at 100% (2026-12-24)
 Resume file: .planning/phases/02-premialnaya-glavnaya/02-CONTEXT.md
