@@ -38,8 +38,11 @@ jobs:
           node .claude/helpers/site-map-build.cjs
           git diff --exit-code -- README.md
 
-      - name: Design OS — линтеры
+      - name: Design OS — токены и линтеры
         run: |
           cd design-os
           npm ci --no-audit --no-fund
+          npm run tokens:build
+          npm run tokens:deploy
+          git diff --exit-code -- ../www/styles/tokens.css
           npm run lint
