@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: design-os/package-lock.json
+
+      - name: форма заявок — тесты
+        run: node tests/contact.test.cjs
+
+      - name: ссылки в markdown (изменённые файлы)
+        run: |
+          base="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            echo "нет базы для сравнения — проверяем все md"
+            git ls-files -z '*.md' | xargs -0 -r node .claude/helpers/md-link-check.cjs --strict
+          else
+            git diff --name-only -z --diff-filter=ACMR "$base" HEAD -- '*.md' \
+              | xargs -0 -r node .claude/helpers/md-link-check.cjs --strict
+          fi
+
+      - name: карта URL↔файл актуальна
+        run: |
+          node .claude/helpers/site-map-build.cjs
+          git diff --exit-code -- README.md
+
+      - name: Design OS — линтеры
+        run: |
+          cd design-os
+          npm ci --no-audit --no-fund
+          npm run lint
