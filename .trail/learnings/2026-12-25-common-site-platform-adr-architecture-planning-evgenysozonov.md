@@ -3,7 +3,7 @@ title: "Документация по группам common/site/platform, ADR �
 author: EvgenySozonov
 date: 2026-12-25
 branch: main
-cost: { minutes: 19, tokens: 947934 }
+cost: { minutes: 20, tokens: 949235 }
 id: l-3e0b2119
 scope: repo
 status: active
@@ -38,6 +38,9 @@ touches:
 - Линт — один корневой flat config ESLint 10 (js + typescript-eslint + react-hooks), без type-aware правил: они требуют project-service и замедляют прогон; типы проверяет отдельный `tsc --noEmit`.
 - Корневой скрипт `check` = lint + typecheck + tests — один гейт для локальной работы и CI.
 - `actions/checkout@v5` и `actions/setup-node@v5`: v4 тянут Node 20, а он в раннерах объявлен устаревшим.
+- GitHub Actions для сайта: тесты формы, строгая проверка ссылок, регенерация карты README, линтеры Design OS — because до сих пор гейты запускались только руками и забываются перед выкатом.
+- Сначала `tokens:build` и `tokens:deploy`, потом сверка `www/styles/tokens.css` и `npm run lint` — because lint-tokens fails with «нет файла design-os/build/tokens.css», а build/ в gitignore.
+- Ссылки — только в изменённых файлах (база PR или previous push) — because в старых docs есть предупреждения о `.env`, и полный прогон краснеет на легаси.
 
 ## Tried and ruled out
 - Разложить .planning по common/site/platform — отклонено: ломает все /gsd-* команды, а чинить пути в ~/.claude/skills пришлось бы вне проекта.
@@ -47,6 +50,8 @@ touches:
 - Убирать `--env-file` без замены — нельзя: тогда `.env` не читается вообще.
 - Testcontainers в CI — оставлены только для локальной машины с Docker: в workflow дешевле и стабильнее сервис-контейнер.
 - Type-aware ESLint (`recommendedTypeChecked`) — отклонён на этом этапе: двойной прогон TypeScript и шум на типах Prisma-подобных билдеров Kysely.
+- Строгий прогон md-link по всему репозиторию — отклонён: fails with историческими предупреждениями о `.env`.
+- Линт без сборки токенов — отклонён: fails with отсутствием build/tokens.css.
 
 ## Watch out
 - www/styles/tokens.css генерируется из design-os/tokens/config.mjs: путь в шапке правится в конфиге, иначе следующая сборка вернёт старый.
@@ -66,3 +71,7 @@ In the code: ssq-platform/apps/api/src/platform/env-file.ts, apps/api/src/seed/c
 - `npm ci` в CI требует закоммиченного `package-lock.json`; он в репозитории.
 
 In the code: ssq-platform/.github/workflows/ci.yml, eslint.config.mjs, package.json, apps/api/test/helpers/db.ts
+- `tokens:deploy` меняет отслеживаемый файл — иначе рассинхрон пройдёт молча без `git diff --exit-code`.
+- `site-map-build.cjs` перезаписывает README — гейт работает через последующий diff.
+
+In the code: .github/workflows/ci.yml, design-os/package.json, .claude/helpers/site-map-build.cjs, .claude/helpers/md-link-check.cjs
