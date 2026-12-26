@@ -3,7 +3,7 @@ title: "Документация по группам common/site/platform, ADR �
 author: EvgenySozonov
 date: 2026-12-25
 branch: main
-cost: { minutes: 14, tokens: 936643 }
+cost: { minutes: 19, tokens: 947934 }
 id: l-3e0b2119
 scope: repo
 status: active
@@ -34,6 +34,10 @@ touches:
 - Локальные скрипты API (server, seed, migrate) сами читают `.env` из корня репозитория через `loadEnvFile()` и **переопределяют** process.env. Node-флаг `--env-file` этого не делает: уже экспортированные переменные побеждают.
 - Сид печатает целевую базу (`host:port/db`) до записи — ошибка «не та база» видна сразу.
 - Postgres 18 в docker-compose: том монтируется в `/var/lib/postgresql`, не в `/var/lib/postgresql/data`, иначе контейнер падает с подсказкой про pg_upgrade.
+- В GitHub Actions PostgreSQL поднимается сервисом `postgres:18` с healthcheck `pg_isready`, а тесты идут через `TEST_DATABASE_URL` — helper сам выбирает этот путь вместо Testcontainers.
+- Линт — один корневой flat config ESLint 10 (js + typescript-eslint + react-hooks), без type-aware правил: они требуют project-service и замедляют прогон; типы проверяет отдельный `tsc --noEmit`.
+- Корневой скрипт `check` = lint + typecheck + tests — один гейт для локальной работы и CI.
+- `actions/checkout@v5` и `actions/setup-node@v5`: v4 тянут Node 20, а он в раннерах объявлен устаревшим.
 
 ## Tried and ruled out
 - Разложить .planning по common/site/platform — отклонено: ломает все /gsd-* команды, а чинить пути в ~/.claude/skills пришлось бы вне проекта.
@@ -41,6 +45,8 @@ touches:
 - Проверка дедупликации на уже существующем клиенте — ложное падение: `find` отдаёт самого старого клиента с этим телефоном; тест на уникальный номер.
 - `tsx --env-file=../../.env` — не помог: в оболочке был экспортирован `DATABASE_URL` другого проекта, и сид применил миграции и создал 4 учётки в чужой локальной базе `mission_control`.
 - Убирать `--env-file` без замены — нельзя: тогда `.env` не читается вообще.
+- Testcontainers в CI — оставлены только для локальной машины с Docker: в workflow дешевле и стабильнее сервис-контейнер.
+- Type-aware ESLint (`recommendedTypeChecked`) — отклонён на этом этапе: двойной прогон TypeScript и шум на типах Prisma-подобных билдеров Kysely.
 
 ## Watch out
 - www/styles/tokens.css генерируется из design-os/tokens/config.mjs: путь в шапке правится в конфиге, иначе следующая сборка вернёт старый.
@@ -56,3 +62,7 @@ In the code: ssq-platform/apps/api/src/platform/db-types.ts, apps/api/src/module
 - Монтирование `pgdata` в старый путь оставляет несовместимый том: при смене пути данные из него не видны.
 
 In the code: ssq-platform/apps/api/src/platform/env-file.ts, apps/api/src/seed/cli.ts, infra/docker-compose.yml, README.md
+- Тесты дропают схемы в базе из `TEST_DATABASE_URL` — указывать только одноразовую базу, не рабочую.
+- `npm ci` в CI требует закоммиченного `package-lock.json`; он в репозитории.
+
+In the code: ssq-platform/.github/workflows/ci.yml, eslint.config.mjs, package.json, apps/api/test/helpers/db.ts
