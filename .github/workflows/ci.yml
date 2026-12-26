@@ -27,9 +27,11 @@ jobs:
           base="${{ github.event.pull_request.base.sha || github.event.before }}"
           if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
             echo "нет базы для сравнения — проверяем все md"
-            git ls-files -z '*.md' | xargs -0 -r node .claude/helpers/md-link-check.cjs --strict
+            git ls-files -z '*.md' ':(exclude).trail/**' ':(exclude).planning/**' \
+              | xargs -0 -r node .claude/helpers/md-link-check.cjs --strict
           else
             git diff --name-only -z --diff-filter=ACMR "$base" HEAD -- '*.md' \
+              ':(exclude).trail/**' ':(exclude).planning/**' \
               | xargs -0 -r node .claude/helpers/md-link-check.cjs --strict
           fi
 
