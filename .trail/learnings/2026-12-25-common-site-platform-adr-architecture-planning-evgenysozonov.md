@@ -3,7 +3,7 @@ title: "Документация по группам common/site/platform, ADR �
 author: EvgenySozonov
 date: 2026-12-25
 branch: main
-cost: { minutes: 20, tokens: 949235 }
+cost: { minutes: 24, tokens: 954580 }
 id: l-3e0b2119
 scope: repo
 status: active
@@ -41,6 +41,7 @@ touches:
 - GitHub Actions для сайта: тесты формы, строгая проверка ссылок, регенерация карты README, линтеры Design OS — because до сих пор гейты запускались только руками и забываются перед выкатом.
 - Сначала `tokens:build` и `tokens:deploy`, потом сверка `www/styles/tokens.css` и `npm run lint` — because lint-tokens fails with «нет файла design-os/build/tokens.css», а build/ в gitignore.
 - Ссылки — только в изменённых файлах (база PR или previous push) — because в старых docs есть предупреждения о `.env`, и полный прогон краснеет на легаси.
+- Ссылки — только в изменённых файлах и без `.trail/**` и `.planning/**` — because learnings и состояние GSD содержат бэктик-рефы по смыслу, и строгий прогон краснеет на них (проверено прогоном на коммите с learning).
 
 ## Tried and ruled out
 - Разложить .planning по common/site/platform — отклонено: ломает все /gsd-* команды, а чинить пути в ~/.claude/skills пришлось бы вне проекта.
@@ -52,6 +53,7 @@ touches:
 - Type-aware ESLint (`recommendedTypeChecked`) — отклонён на этом этапе: двойной прогон TypeScript и шум на типах Prisma-подобных билдеров Kysely.
 - Строгий прогон md-link по всему репозиторию — отклонён: fails with историческими предупреждениями о `.env`.
 - Линт без сборки токенов — отклонён: fails with отсутствием build/tokens.css.
+- Исключить из проверки только `.planning` — недостаточно: упал на `.trail/learnings/*.md`.
 
 ## Watch out
 - www/styles/tokens.css генерируется из design-os/tokens/config.mjs: путь в шапке правится в конфиге, иначе следующая сборка вернёт старый.
